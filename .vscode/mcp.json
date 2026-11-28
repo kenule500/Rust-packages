@@ -1,0 +1,23 @@
+{
+  "servers": {
+    "specdrive": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\starb\\OneDrive\\Documents\\Software devs\\my project\\Rust-packages\\.sdrive\\mcp\\server.js"
+      ]
+    },
+    "ux-ui-library": {
+      "type": "http",
+      "url": "https://ux-ui-library.vercel.app/api/mcp"
+    },
+    "stackwise": {
+      "type": "http",
+      "url": "https://stackwisehq.vercel.app/api/mcp"
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp"
+    }
+  }
+}

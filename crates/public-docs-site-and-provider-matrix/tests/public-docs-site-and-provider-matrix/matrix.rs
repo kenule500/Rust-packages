@@ -45,7 +45,7 @@ fn ac_002_matrix_is_generated_from_source_and_drift_fails() {
     let crates = read("docs/src/crates.md");
     let wirekit = table_row(&crates, "[`wirekit`]");
     assert!(
-        wirekit.contains("| 0.1.0 |"),
+        wirekit.contains("| 1.0.0 |"),
         "the crate index must report wirekit's declared version, got: {wirekit}"
     );
     assert!(

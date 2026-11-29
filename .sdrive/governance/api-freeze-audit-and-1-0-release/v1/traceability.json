@@ -1,0 +1,273 @@
+{
+  "feature": "api-freeze-audit-and-1-0-release",
+  "version": 1,
+  "rows": [
+    {
+      "requirementId": "FR-001",
+      "acceptanceCriteriaIds": [
+        "AC-001"
+      ],
+      "taskIds": [
+        "T1.3"
+      ],
+      "planSection": "P1 Baseline and tooling",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-002",
+      "acceptanceCriteriaIds": [
+        "AC-002"
+      ],
+      "taskIds": [
+        "T2.1"
+      ],
+      "planSection": "P2 Apply the audit decisions",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-003",
+      "acceptanceCriteriaIds": [
+        "AC-003"
+      ],
+      "taskIds": [
+        "T2.2"
+      ],
+      "planSection": "P2 Apply the audit decisions",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-004",
+      "acceptanceCriteriaIds": [
+        "AC-004",
+        "AC-005",
+        "AC-006"
+      ],
+      "taskIds": [
+        "T4.1",
+        "T4.2"
+      ],
+      "planSection": "P4 Stability contract and enforcement",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-005",
+      "acceptanceCriteriaIds": [
+        "AC-007",
+        "AC-008"
+      ],
+      "taskIds": [
+        "T1.1",
+        "T1.2",
+        "T4.3"
+      ],
+      "planSection": "P1 Baseline and tooling",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-006",
+      "acceptanceCriteriaIds": [
+        "AC-007",
+        "AC-009"
+      ],
+      "taskIds": [
+        "T1.1",
+        "T4.4",
+        "T6.2"
+      ],
+      "planSection": "P1 Baseline and tooling",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-007",
+      "acceptanceCriteriaIds": [
+        "AC-010"
+      ],
+      "taskIds": [
+        "T5.1"
+      ],
+      "planSection": "P5 1.0 versions and status",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-008",
+      "acceptanceCriteriaIds": [
+        "AC-011"
+      ],
+      "taskIds": [
+        "T4.2",
+        "T5.2"
+      ],
+      "planSection": "P4 Stability contract and enforcement",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-009",
+      "acceptanceCriteriaIds": [
+        "AC-002",
+        "AC-012"
+      ],
+      "taskIds": [
+        "T1.2",
+        "T2.3"
+      ],
+      "planSection": "P1 Baseline and tooling",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-010",
+      "acceptanceCriteriaIds": [
+        "AC-013"
+      ],
+      "taskIds": [
+        "T6.1"
+      ],
+      "planSection": "P6 Release readiness and verification",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "FR-011",
+      "acceptanceCriteriaIds": [
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ],
+      "taskIds": [
+        "T3.1",
+        "T3.2",
+        "T3.3",
+        "T3.4",
+        "T3.5",
+        "T3.6",
+        "T3.7"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-001",
+      "acceptanceCriteriaIds": [
+        "AC-005"
+      ],
+      "taskIds": [
+        "T4.1"
+      ],
+      "planSection": "P4 Stability contract and enforcement",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-002",
+      "acceptanceCriteriaIds": [
+        "AC-006"
+      ],
+      "taskIds": [
+        "T4.1"
+      ],
+      "planSection": "P4 Stability contract and enforcement",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-003",
+      "acceptanceCriteriaIds": [
+        "AC-009"
+      ],
+      "taskIds": [
+        "T4.4",
+        "T6.2"
+      ],
+      "planSection": "P4 Stability contract and enforcement",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-004",
+      "acceptanceCriteriaIds": [
+        "AC-008"
+      ],
+      "taskIds": [
+        "T1.1",
+        "T4.3",
+        "T6.2"
+      ],
+      "planSection": "P1 Baseline and tooling",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-005",
+      "acceptanceCriteriaIds": [
+        "AC-014"
+      ],
+      "taskIds": [
+        "T3.1"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-006",
+      "acceptanceCriteriaIds": [
+        "AC-015"
+      ],
+      "taskIds": [
+        "T3.2"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-007",
+      "acceptanceCriteriaIds": [
+        "AC-016"
+      ],
+      "taskIds": [
+        "T3.3"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-008",
+      "acceptanceCriteriaIds": [
+        "AC-017"
+      ],
+      "taskIds": [
+        "T3.4"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-009",
+      "acceptanceCriteriaIds": [
+        "AC-017"
+      ],
+      "taskIds": [
+        "T3.5"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-010",
+      "acceptanceCriteriaIds": [
+        "AC-018"
+      ],
+      "taskIds": [
+        "T3.6"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    },
+    {
+      "requirementId": "NFR-011",
+      "acceptanceCriteriaIds": [
+        "AC-018"
+      ],
+      "taskIds": [
+        "T3.7"
+      ],
+      "planSection": "P3 Security-relevant surface record",
+      "status": "not_started"
+    }
+  ]
+}

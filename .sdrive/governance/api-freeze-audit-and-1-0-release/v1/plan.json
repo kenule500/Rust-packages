@@ -1,0 +1,346 @@
+{
+  "feature": "api-freeze-audit-and-1-0-release",
+  "version": 1,
+  "architecture": {
+    "approach": "Freeze the surface by making it observable before changing it: capture the 0.1.0 public surface of all six crates from the branch's starting commit, classify every item (keep, remove, non_exhaustive, experimental), apply the decisions, then commit a 1.0.0 baseline per crate and enforce it with a CI check built on cargo public-api. The comparison mechanism is pinned (tool version and nightly) and normalised (sorted, banner-free, LF) so the check is a byte comparison.",
+    "components": [
+      {
+        "name": "scripts/api-surface.js",
+        "action": "create",
+        "description": "Node 20 script that runs cargo public-api per in-scope crate on a pinned nightly, normalises the output (drop banner and version lines, sort, force LF), and either checks the committed baseline, rewrites it with --update, or regenerates the inventory with --inventory. Default mode exits non-zero naming the crate and every differing item."
+      },
+      {
+        "name": "api/classification.json",
+        "action": "create",
+        "description": "One record per public item (crate, item path, classification, rationale). The script fails when a baseline item lacks a record or a record names an item the baseline does not contain."
+      },
+      {
+        "name": "api/0.1.0/<crate>.txt",
+        "action": "create",
+        "description": "Six 0.1.0 surface snapshots captured from the starting commit before any source edit; the input for the breaking-change list in docs/src/upgrading.md."
+      },
+      {
+        "name": "api/<crate>.txt",
+        "action": "create",
+        "description": "Six 1.0.0 baselines that the CI check enforces."
+      },
+      {
+        "name": "STABILITY.md",
+        "action": "create",
+        "description": "The written freeze contract: per-crate frozen surface, stable error codes, feature additivity, MSRV bump rule, and the modules explicitly marked experimental."
+      },
+      {
+        "name": "docs/src/stability.md",
+        "action": "create",
+        "description": "Book page summarising the contract and linking the root file, mirroring how upgrading.md links RELEASING.md."
+      },
+      {
+        "name": "docs/src/api-freeze-inventory.md",
+        "action": "create",
+        "description": "Generated per-crate classification tables and counts, followed by the hand-recorded security-relevant surface, one subsection per CON-51x control."
+      },
+      {
+        "name": ".github/workflows/ci.yml",
+        "action": "modify",
+        "description": "Add an api job: pinned nightly toolchain, pinned cargo-public-api, node scripts/api-surface.js in check mode, no credentials, separate from the test matrix."
+      },
+      {
+        "name": "crates/*/Cargo.toml",
+        "action": "modify",
+        "description": "Version 1.0.0 for dado-yaml, wirekit, platform-core, quota-ledger, hookgate and syncforge, with workspace metadata inherited (CON-102)."
+      },
+      {
+        "name": "crates/quota-ledger/Cargo.toml and crates/hookgate/Cargo.toml",
+        "action": "modify",
+        "description": "platform-core requirement raised from 0.1.0 to 1.0.0 so cargo package --workspace keeps resolving."
+      },
+      {
+        "name": "crates/*/src/**/*.rs",
+        "action": "modify",
+        "description": "The removals and #[non_exhaustive] applications decided by api/classification.json, with cargo build --workspace --all-features as the completion condition."
+      },
+      {
+        "name": "crates/{platform-core,quota-ledger,hookgate,syncforge}/CHANGELOG.md",
+        "action": "create",
+        "description": "First-release changelog, per RELEASING.md's rule that a crate's changelog is created with its first release."
+      },
+      {
+        "name": "crates/{dado-yaml,wirekit}/CHANGELOG.md",
+        "action": "modify",
+        "description": "1.0.0 entry."
+      },
+      {
+        "name": "docs/src/upgrading.md",
+        "action": "modify",
+        "description": "Replace the 'what 1.0 will promise' section with the confirmed freeze decision, and add the 0.1.0 to 1.0.0 breaking-change list that BP-032 consumes."
+      },
+      {
+        "name": "docs/src/SUMMARY.md",
+        "action": "modify",
+        "description": "Link the stability and inventory pages."
+      },
+      {
+        "name": "docs/src/crates.md and docs/src/provider-matrix.md",
+        "action": "modify",
+        "description": "Regenerated from the bumped manifests."
+      },
+      {
+        "name": "README.md",
+        "action": "modify",
+        "description": "Status and version table updated to 1.0.0."
+      },
+      {
+        "name": "RELEASING.md",
+        "action": "modify",
+        "description": "1.0 pre-flight plus the human publish, tag and announce steps, explicitly requiring no repository credential."
+      },
+      {
+        "name": ".gitattributes",
+        "action": "modify",
+        "description": "api/** text eol=lf so a Windows checkout cannot rewrite the baselines (NFR-004)."
+      }
+    ],
+    "referencedRequirementIds": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-004",
+      "FR-005",
+      "FR-006",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "FR-011",
+      "NFR-001",
+      "NFR-002",
+      "NFR-003",
+      "NFR-004",
+      "NFR-005",
+      "NFR-006",
+      "NFR-007",
+      "NFR-008",
+      "NFR-009",
+      "NFR-010",
+      "NFR-011"
+    ]
+  },
+  "dataModel": {
+    "entities": [
+      {
+        "name": "api/classification.json",
+        "action": "create",
+        "fields": [
+          {
+            "name": "crate",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          },
+          {
+            "name": "item",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          },
+          {
+            "name": "classification",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          },
+          {
+            "name": "rationale",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          }
+        ]
+      },
+      {
+        "name": "api/<crate>.txt baseline",
+        "action": "create",
+        "fields": [
+          {
+            "name": "item",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          }
+        ]
+      },
+      {
+        "name": "docs/src/api-freeze-inventory.md",
+        "action": "create",
+        "fields": [
+          {
+            "name": "crate",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          },
+          {
+            "name": "classification",
+            "type": "string",
+            "nullable": false,
+            "action": "add"
+          },
+          {
+            "name": "count",
+            "type": "integer",
+            "nullable": false,
+            "action": "add"
+          }
+        ]
+      }
+    ],
+    "flowDescription": "rustdoc JSON per crate feeds cargo public-api; the normalised lines become api/<crate>.txt; api/classification.json annotates every line; the script joins both into docs/src/api-freeze-inventory.md; CI regenerates and compares, so a public change without a baseline update fails the job."
+  },
+  "apiContracts": [],
+  "securityConsiderations": [
+    {
+      "requirementId": "NFR-005",
+      "description": "Audit every public auth entry point: list the flow, confirm Authorization Code + PKCE is the only browser flow, and confirm secret fields redact in Debug and Display (CON-511, CON-212, CON-214)."
+    },
+    {
+      "requirementId": "NFR-006",
+      "description": "Audit tenant and capability checks in platform-core, quota-ledger and hookgate; for each, name the argument a caller could use to bypass the check and record why it cannot (CON-512)."
+    },
+    {
+      "requirementId": "NFR-007",
+      "description": "Audit the token-bucket and shared-quota surfaces, including per-provider overrides, and confirm no public API disables limiting without an explicit documented call (CON-514)."
+    },
+    {
+      "requirementId": "NFR-008",
+      "description": "Audit every public parse entry point: record the error type returned and confirm no panic on malformed input (CON-515, CON-206)."
+    },
+    {
+      "requirementId": "NFR-009",
+      "description": "Audit query-shaped backend APIs and record the parameterization that keeps them injection-safe; fail the audit if any public API accepts a concatenated string (CON-516)."
+    },
+    {
+      "requirementId": "NFR-010",
+      "description": "Audit credential entry points, confirm they are caller-supplied, and confirm no public API reads process environment variables and no .env file is committed (CON-519)."
+    },
+    {
+      "requirementId": "NFR-011",
+      "description": "Audit every client constructor for non-HTTPS base-URL rejection and record where HSTS is the deployment edge's responsibility (CON-520)."
+    }
+  ],
+  "performanceConsiderations": [
+    {
+      "requirementId": "NFR-003",
+      "strategy": "One process per crate against a warm target directory, in a job separate from the test matrix, with a five-minute budget and no network credentials."
+    },
+    {
+      "requirementId": "NFR-004",
+      "strategy": "Pin the tool and nightly, strip banner and version lines, sort items, force LF, and mark api/** text eol=lf so the comparison stays a byte comparison."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "cargo-public-api",
+      "type": "external",
+      "action": "add",
+      "notes": "Pinned in the api job; installs on stable and builds rustdoc JSON through a nightly toolchain. No skill covers it: single CLI, documented in STABILITY.md and in the check's failure message."
+    },
+    {
+      "name": "nightly-2025-11-22 toolchain",
+      "type": "external",
+      "action": "add",
+      "notes": "Minimum nightly accepted by cargo-public-api; pinned in one workflow variable so a bump is deliberate."
+    },
+    {
+      "name": "rust 1.87 stable",
+      "type": "external",
+      "action": "no_change",
+      "notes": "MSRV floor unchanged (CON-102)."
+    },
+    {
+      "name": "node 20",
+      "type": "external",
+      "action": "no_change",
+      "notes": "Already installed in the docs jobs; the new script targets it."
+    },
+    {
+      "name": "scripts/docs-check.js and docs generators",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "The new script follows the same generate-and-compare shape and hooks into the same docs job."
+    },
+    {
+      "name": "workspace crates",
+      "type": "internal",
+      "action": "update",
+      "notes": "Six crates move to 1.0.0; quota-ledger and hookgate path requirements are raised."
+    },
+    {
+      "name": "wirekit auth surface (CON-511)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "PKCE helper and redacted secret type already exist; audited, not rebuilt."
+    },
+    {
+      "name": "platform-core capability checks (CON-512)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Checks are server-side today; audited for bypass arguments."
+    },
+    {
+      "name": "wirekit token bucket and quota-ledger shared quota (CON-514)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Per-provider overrides exist; audited."
+    },
+    {
+      "name": "positioned parse errors (CON-515)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "dado-yaml and provider parsers already return typed errors."
+    },
+    {
+      "name": "parameterized backend APIs (CON-516)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Optional backend APIs already take typed parameters."
+    },
+    {
+      "name": "caller-supplied configuration (CON-519)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "No public API reads the environment."
+    },
+    {
+      "name": "HTTPS enforcement (CON-520)",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Client constructors reject non-HTTPS base URLs."
+    }
+  ],
+  "risks": [
+    {
+      "description": "A removal breaks an external 0.1.0 user silently.",
+      "mitigation": "Every removal is recorded in the docs/src/upgrading.md breaking list and carries a rationale in the classification file."
+    },
+    {
+      "description": "The surface check becomes a tax maintainers disable.",
+      "mitigation": "The failure message prints the regeneration command, and only public-surface changes touch a baseline."
+    },
+    {
+      "description": "The freeze locks in an unintended item for all of 1.x.",
+      "mitigation": "Uncertain items are classified experimental rather than keep, and the classification file is reviewed at this gate."
+    },
+    {
+      "description": "Six crates bump together and one fails to package.",
+      "mitigation": "cargo package --workspace is part of the bump task's completion condition."
+    },
+    {
+      "description": "BP-030 adoption evidence never arrives.",
+      "mitigation": "Recorded as context, not a gate; docs/src/upgrading.md is corrected so it no longer promises an evidence gate."
+    },
+    {
+      "description": "A nightly bump changes rustdoc JSON output and every baseline diffs at once.",
+      "mitigation": "The nightly is pinned in one variable; bumping it is deliberate and regenerates all six baselines in one commit."
+    }
+  ]
+}

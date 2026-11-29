@@ -1229,6 +1229,64 @@
           ]
         }
       ]
+    },
+    {
+      "name": "api-freeze-audit-and-1-0-release",
+      "branch": "feature/BP-031",
+      "base": "main",
+      "productItems": [
+        "BP-031"
+      ],
+      "currentVersion": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "phase": "ongoing",
+          "currentStep": "implementation",
+          "gates": {
+            "specification": "approved",
+            "planning": "approved",
+            "implementation": "pending",
+            "review": "pending"
+          },
+          "history": [
+            {
+              "event": "Feature branch feature/BP-031 created from main",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-28T15:38:27Z"
+            },
+            {
+              "event": "Specification and traceability drafted for BP-031 (API freeze audit and 1.0 release); Gate 1 pending",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-28T15:38:27Z"
+            },
+            {
+              "event": "specification_approved",
+              "by": "kenule500",
+              "actor": "kenule500",
+              "previousValue": "pending",
+              "timestamp": "2026-11-28T15:40:35.358Z"
+            },
+            {
+              "event": "Technical plan, tasks and traceability links drafted; Gate 2 pending",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-29T10:04:09Z"
+            },
+            {
+              "event": "planning_approved",
+              "by": "kenule500",
+              "actor": "kenule500",
+              "previousValue": "pending",
+              "timestamp": "2026-11-29T10:20:03.049Z"
+            },
+            {
+              "event": "Feature moved from backlog to ongoing; implementation started on feature/BP-031",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-29T10:23:34Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

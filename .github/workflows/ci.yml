@@ -55,6 +55,46 @@ jobs:
           workspaces: .
       - run: cargo doc --workspace --all-features --no-deps
 
+  api:
+    name: Public API
+    runs-on: ubuntu-latest
+    # A cold rustdoc-JSON build for six crates is the slow path; a warm cache
+    # lands inside the five-minute budget (NFR-003). It is a job of its own so a
+    # slow surface check can never hold the test matrix.
+    timeout-minutes: 10
+    env:
+      # Pinned, per RISK-006. rustdoc JSON needs a nightly, and an unpinned one
+      # would rewrite every baseline without a code change. Bump this and
+      # CARGO_PUBLIC_API_VERSION together, and regenerate api/*.txt in the same
+      # commit.
+      API_TOOLCHAIN: nightly-2025-11-22
+      CARGO_PUBLIC_API_VERSION: 0.52.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ env.API_TOOLCHAIN }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: .
+      # Prebuilt binary. If cargo-public-api ever leaves install-action's
+      # manifest, replace this step with:
+      #   cargo install cargo-public-api --version "$CARGO_PUBLIC_API_VERSION" --locked
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-public-api@${{ env.CARGO_PUBLIC_API_VERSION }}
+      # The check names the crate and the item, and prints the command that
+      # regenerates the baseline, so a red job explains itself (RISK-002).
+      - name: Check the frozen surface
+        run: node scripts/api-surface.js
+      # The inventory is generated too: a page that disagrees with the
+      # classification file is drift, not documentation.
+      - name: Check the inventory page
+        run: node scripts/api-surface.js --inventory --check
+
   book:
     name: Docs site
     runs-on: ubuntu-latest

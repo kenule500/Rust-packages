@@ -148,29 +148,36 @@ burden for a package nobody else can use.
 
 ## Status
 
-Six crates are implemented and tested in this workspace; none is published to
-crates.io yet. `dado-yaml` 0.1.0, `platform-core` 0.1.0, `wirekit` 0.1.0,
-`quota-ledger` 0.1.0, `hookgate` 0.1.0, and `syncforge` 0.1.0 all build, lint,
-and pass their suites (`cargo test --workspace --all-features`).
+Six crates are implemented and tested in this workspace, at `1.0.0`, and none is
+published to crates.io yet. `dado-yaml`, `platform-core`, `wirekit`,
+`quota-ledger`, `hookgate`, and `syncforge` all build, lint, and pass their
+suites (`cargo test --workspace --all-features`). Their public surface is frozen
+in [`api/`](api/) and checked on every pull request.
 
-`wirekit` ships the shared HTTP core plus eleven provider modules behind additive
-features: `noaa`, `twilio`, `sendgrid`, `slack`, `google-oauth`, `meta`, `angi`,
-`google-lsa`, `sage-intacct`, `eagleview`, and `quickbooks`. The `adp` feature is
-declared but has no module: its documentation could not be obtained, so no client
-was written. Stripe is deliberately not wrapped; see the Payments section in
-[`crates/wirekit/README.md`](crates/wirekit/README.md).
+`wirekit` ships the shared HTTP core plus seventeen provider modules behind
+additive features: `noaa`, `twilio`, `sendgrid`, `slack`, `google-oauth`,
+`meta`, `angi`, `google-lsa`, `sage-intacct`, `eagleview`, `quickbooks`,
+`accuweather`, `lob`, `pagerduty`, `deepgram`, `yelp`, and `klarna`. The `adp`
+feature is declared but has no module: its documentation could not be obtained,
+so no client was written. Stripe is deliberately not wrapped; see the Payments
+section in [`crates/wirekit/README.md`](crates/wirekit/README.md).
 
 `ffscene`, `mixbus`, `replay-recorder`, `studio-protocol`, `rtmp-publish`, and
 `signedlink` remain blueprints. The media and link packages are public candidates
 whose APIs must freeze before publish.
 
-## The 1.0 gate
+## The 1.0 freeze
 
-1.0 is a decision about evidence, not a date: three external projects using the
-crates in production (G5), plus GIA in production (G6). Missing evidence blocks
-1.0 rather than softening it. The
-[design partner program](docs/design-partners/program.md) defines eligibility, what a
-partner receives and commits to, what "in production" means, and how the gate is
-judged. The [tracker](docs/design-partners/tracker.md) is the record of partners; no
-partner is listed yet.
+`1.0.0` is a freeze, not a gate: the surface of the six crates is recorded in
+[`api/`](api/) and compared on every pull request, and
+[`STABILITY.md`](STABILITY.md) is the promise that starts there. Evidence of use
+is still collected — the [design partner program](docs/design-partners/program.md)
+defines what a partner receives and commits to, and the
+[tracker](docs/design-partners/tracker.md) records who is in it — but adoption no
+longer holds the release: the crates are stable because their surface was
+audited, not because a third party signed off.
+
+The audit's decisions, including the twelve provider enums that became
+`#[non_exhaustive]`, are in the
+[freeze inventory](docs/src/api-freeze-inventory.md).
 

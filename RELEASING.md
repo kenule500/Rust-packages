@@ -11,6 +11,52 @@ Each crate has its own section and its own fixed tag name. Publish `dado-yaml` b
 The first section releases `dado-yaml` 0.1.0 with the tag `dado-yaml-v0.1.0`; the second
 releases `wirekit` 0.1.0 with the tag `wirekit-v0.1.0`.
 
+## The 1.0.0 release
+
+`1.0.0` is the first release that promises a stable API, and it ships all six
+released crates together so that no consumer can end up on a mixed set. The
+policy being promised is in [`STABILITY.md`](STABILITY.md).
+
+**Publish order.** `platform-core` first, because `quota-ledger` and `hookgate`
+declare a requirement on it; `wirekit` and `dado-yaml` are independent.
+
+| Order | Crate | Tag |
+|---|---|---|
+| 1 | `dado-yaml` | `dado-yaml-v1.0.0` |
+| 2 | `platform-core` | `platform-core-v1.0.0` |
+| 3 | `syncforge` | `syncforge-v1.0.0` |
+| 4 | `quota-ledger` | `quota-ledger-v1.0.0` |
+| 5 | `hookgate` | `hookgate-v1.0.0` |
+| 6 | `wirekit` | `wirekit-v1.0.0` |
+
+**Pre-flight, beyond the checks below.**
+
+```sh
+node scripts/api-surface.js                 # the frozen surface matches api/*.txt
+node scripts/api-surface.js --inventory --check
+node scripts/docs-check.js
+cargo package --workspace
+cargo audit
+```
+
+The first two must pass on the exact commit being released: a surface change that
+reached `main` without regenerating `api/*.txt` means the release would ship an
+API nobody audited.
+
+**Changelogs.** Every crate has a `CHANGELOG.md` with a `1.0.0` section that
+lists every break a `0.1.0` user must act on. The same list is in
+[`docs/src/upgrading.md`](docs/src/upgrading.md); if the two disagree, the release
+stops.
+
+**Credentials.** Publishing needs a crates.io token with publish scope for each
+crate. This repository does not hold one and no workflow publishes on its own:
+the token comes from the operator's secret store at run time, is never written to
+a file, and is never committed. Every step below that pushes, tags, or publishes
+is run by a person, on purpose.
+
+Sections 1–6 below walk through the per-crate mechanics as they were first written
+for `0.1.0`; they still apply, crate by crate, with `1.0.0` in place of `0.1.0`.
+
 ## 1. Pre-flight checks
 
 Run from the repository root unless a step says otherwise.

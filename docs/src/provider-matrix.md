@@ -56,5 +56,5 @@ contract for a provider; the status column is what the code ships.
 
 ```toml
 [dependencies]
-wirekit = { version = "0.1.0", features = ["twilio", "sendgrid"] }
+wirekit = { version = "1.0.0", features = ["twilio", "sendgrid"] }
 ```

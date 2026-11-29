@@ -22,7 +22,7 @@ Nothing is published to crates.io (`docs/src/upgrading.md`), so the 0.1.0 compar
 
 1. `scripts/api-surface.js` runs `cargo public-api` once per in-scope crate against a pinned nightly toolchain.
 2. Each run is normalised: banner and version-bearing lines are dropped, items are sorted, and line endings are forced to LF.
-3. Default mode compares the normalised output with the committed `api/<crate>.txt` and exits non-zero listing the crate and every differing item.
+3. Default mode compares the normalised output with the committed `api/1.0.0/<crate>.txt` and exits non-zero listing the crate and every differing item.
 4. `--update` rewrites the baseline files; `--inventory` regenerates `docs/src/api-freeze-inventory.md` from the baselines plus `api/classification.json`.
 5. CI installs the pinned nightly and the pinned `cargo-public-api`, then runs the script in check mode plus the existing docs drift check.
 
@@ -41,7 +41,7 @@ The baseline must be byte-stable across machines (NFR-004). Three things make it
 | `scripts/api-surface.js` | create | Generate, check and diff the per-crate public surface; regenerate the inventory page |
 | `api/classification.json` | create | One record per public item: classification plus rationale, reviewed at this gate |
 | `api/0.1.0/<crate>.txt` (6) | create | The 0.1.0 surface captured before any source edit; input for the breaking-change list |
-| `api/<crate>.txt` (6) | create | The 1.0.0 baseline the check enforces |
+| `api/1.0.0/<crate>.txt` (6) | create | The 1.0.0 baseline the check enforces |
 | `STABILITY.md` | create | The written freeze contract: semver scope, error codes, features, MSRV, experimental modules |
 | `docs/src/stability.md` | create | Book page summarising the contract and linking the root file, mirroring how `upgrading.md` links `RELEASING.md` |
 | `docs/src/api-freeze-inventory.md` | create | Generated classification tables and counts, plus the recorded security-relevant surface |

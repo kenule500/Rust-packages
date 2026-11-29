@@ -20,7 +20,7 @@
         "description": "Six 0.1.0 surface snapshots captured from the starting commit before any source edit; the input for the breaking-change list in docs/src/upgrading.md."
       },
       {
-        "name": "api/<crate>.txt",
+        "name": "api/1.0.0/<crate>.txt",
         "action": "create",
         "description": "Six 1.0.0 baselines that the CI check enforces."
       },
@@ -50,7 +50,12 @@
         "description": "Version 1.0.0 for dado-yaml, wirekit, platform-core, quota-ledger, hookgate and syncforge, with workspace metadata inherited (CON-102)."
       },
       {
-        "name": "crates/quota-ledger/Cargo.toml and crates/hookgate/Cargo.toml",
+        "name": "crates/quota-ledger/Cargo.toml",
+        "action": "modify",
+        "description": "platform-core requirement raised from 0.1.0 to 1.0.0 so cargo package --workspace keeps resolving."
+      },
+      {
+        "name": "crates/hookgate/Cargo.toml",
         "action": "modify",
         "description": "platform-core requirement raised from 0.1.0 to 1.0.0 so cargo package --workspace keeps resolving."
       },
@@ -80,7 +85,12 @@
         "description": "Link the stability and inventory pages."
       },
       {
-        "name": "docs/src/crates.md and docs/src/provider-matrix.md",
+        "name": "docs/src/crates.md",
+        "action": "modify",
+        "description": "Regenerated from the bumped manifests."
+      },
+      {
+        "name": "docs/src/provider-matrix.md",
         "action": "modify",
         "description": "Regenerated from the bumped manifests."
       },
@@ -152,42 +162,6 @@
           {
             "name": "rationale",
             "type": "string",
-            "nullable": false,
-            "action": "add"
-          }
-        ]
-      },
-      {
-        "name": "api/<crate>.txt baseline",
-        "action": "create",
-        "fields": [
-          {
-            "name": "item",
-            "type": "string",
-            "nullable": false,
-            "action": "add"
-          }
-        ]
-      },
-      {
-        "name": "docs/src/api-freeze-inventory.md",
-        "action": "create",
-        "fields": [
-          {
-            "name": "crate",
-            "type": "string",
-            "nullable": false,
-            "action": "add"
-          },
-          {
-            "name": "classification",
-            "type": "string",
-            "nullable": false,
-            "action": "add"
-          },
-          {
-            "name": "count",
-            "type": "integer",
             "nullable": false,
             "action": "add"
           }

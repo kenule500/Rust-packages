@@ -11,10 +11,7 @@
         "T1.3"
       ],
       "planSection": "P1 Baseline and tooling",
-      "status": "complete",
-      "testIds": [
-        "TEST-001"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-002",
@@ -25,10 +22,7 @@
         "T2.1"
       ],
       "planSection": "P2 Apply the audit decisions",
-      "status": "complete",
-      "testIds": [
-        "TEST-002"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-003",
@@ -39,10 +33,7 @@
         "T2.2"
       ],
       "planSection": "P2 Apply the audit decisions",
-      "status": "complete",
-      "testIds": [
-        "TEST-003"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-004",
@@ -56,12 +47,7 @@
         "T4.2"
       ],
       "planSection": "P4 Stability contract and enforcement",
-      "status": "complete",
-      "testIds": [
-        "TEST-004",
-        "TEST-005",
-        "TEST-006"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-005",
@@ -75,11 +61,7 @@
         "T4.3"
       ],
       "planSection": "P1 Baseline and tooling",
-      "status": "complete",
-      "testIds": [
-        "TEST-007",
-        "TEST-008"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-006",
@@ -93,11 +75,7 @@
         "T6.2"
       ],
       "planSection": "P1 Baseline and tooling",
-      "status": "complete",
-      "testIds": [
-        "TEST-007",
-        "TEST-009"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-007",
@@ -108,10 +86,7 @@
         "T5.1"
       ],
       "planSection": "P5 1.0 versions and status",
-      "status": "complete",
-      "testIds": [
-        "TEST-010"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-008",
@@ -123,10 +98,7 @@
         "T5.2"
       ],
       "planSection": "P4 Stability contract and enforcement",
-      "status": "complete",
-      "testIds": [
-        "TEST-011"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-009",
@@ -139,11 +111,7 @@
         "T2.3"
       ],
       "planSection": "P1 Baseline and tooling",
-      "status": "complete",
-      "testIds": [
-        "TEST-002",
-        "TEST-012"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-010",
@@ -154,10 +122,7 @@
         "T6.1"
       ],
       "planSection": "P6 Release readiness and verification",
-      "status": "complete",
-      "testIds": [
-        "TEST-013"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "FR-011",
@@ -178,14 +143,7 @@
         "T3.7"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-014",
-        "TEST-015",
-        "TEST-016",
-        "TEST-017",
-        "TEST-018"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-001",
@@ -196,10 +154,7 @@
         "T4.1"
       ],
       "planSection": "P4 Stability contract and enforcement",
-      "status": "complete",
-      "testIds": [
-        "TEST-005"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-002",
@@ -210,10 +165,7 @@
         "T4.1"
       ],
       "planSection": "P4 Stability contract and enforcement",
-      "status": "complete",
-      "testIds": [
-        "TEST-006"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-003",
@@ -225,10 +177,7 @@
         "T6.2"
       ],
       "planSection": "P4 Stability contract and enforcement",
-      "status": "complete",
-      "testIds": [
-        "TEST-009"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-004",
@@ -241,10 +190,7 @@
         "T6.2"
       ],
       "planSection": "P1 Baseline and tooling",
-      "status": "complete",
-      "testIds": [
-        "TEST-008"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-005",
@@ -255,10 +201,7 @@
         "T3.1"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-014"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-006",
@@ -269,10 +212,7 @@
         "T3.2"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-015"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-007",
@@ -283,10 +223,7 @@
         "T3.3"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-016"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-008",
@@ -297,10 +234,7 @@
         "T3.4"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-017"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-009",
@@ -311,10 +245,7 @@
         "T3.5"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-017"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-010",
@@ -325,10 +256,7 @@
         "T3.6"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-018"
-      ]
+      "status": "not_started"
     },
     {
       "requirementId": "NFR-011",
@@ -339,10 +267,7 @@
         "T3.7"
       ],
       "planSection": "P3 Security-relevant surface record",
-      "status": "complete",
-      "testIds": [
-        "TEST-018"
-      ]
+      "status": "not_started"
     }
   ]
 }

@@ -159,7 +159,7 @@ fn ac_032_package_metadata_resolves_to_real_values() {
     assert_contains_all(
         &manifest,
         &[
-            "version = \"0.1.0\"",
+            "version = \"1.0.0\"",
             "repository.workspace = true",
             "readme = \"README.md\"",
             "keywords = [",

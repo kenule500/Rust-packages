@@ -130,7 +130,11 @@ const CODE_EXTENSIONS = [
   // Manifests and docs that a plan legitimately declares as `modify` components. They
   // are not source, but "this feature changed Cargo.toml / README.md" is a real,
   // checkable claim, and reporting it as missing because of its extension is wrong.
-  ".toml", ".md", ".yml", ".yaml"
+  ".toml", ".md", ".yml", ".yaml",
+  // Frozen-surface baselines are plain text, and a plan declares them by the crate
+  // they snapshot (`api/1.0.0/<crate>.txt`). Without this they were invisible to the
+  // scanner and every baseline was reported Missing (api-freeze-audit-and-1-0-release).
+  ".txt"
 ];
 
 // Config files that are never feature components, even though they are JSON.
@@ -203,20 +207,39 @@ function walkDirectory(dir, files = []) {
   return files;
 }
 
-function scanCode() {
+function scanCode(planItems = []) {
   const roots = detectSourceRoots();
 
   if (roots.length === 0) {
-    console.warn("⚠️  No source folders detected.");
-    return { files: [], roots: [] };
+    console.warn("⚠️  No source folders detected; checking only the files the plan names.");
+  } else {
+    console.log(`🔍 Scanning roots: ${roots.join(", ")}\n`);
   }
-
-  console.log(`🔍 Scanning roots: ${roots.join(", ")}\n`);
 
   const files = [];
   roots.forEach((root) => {
     walkDirectory(path.join(projectRoot, root), files);
   });
+
+  // A plan also names files that live outside every source root: repository
+  // documents (README.md, STABILITY.md, .gitattributes), the scripts/ tree, and
+  // .github/. Walking those trees wholesale would report every sibling page as
+  // unplanned work, so only the files the plan itself names are added - and only
+  // when they exist, which is exactly the claim being checked.
+  const seen = new Set(files.map((file) => path.resolve(file)));
+
+  planItems
+    .filter((item) => item.type === "component" || item.type === "entity")
+    .map((item) => String(item.name || ""))
+    .filter((name) => name && !/[*<]/.test(name))
+    .forEach((name) => {
+      const full = path.resolve(projectRoot, name);
+
+      if (seen.has(full) || !fs.existsSync(full) || !fs.statSync(full).isFile()) return;
+
+      seen.add(full);
+      files.push(full);
+    });
 
   console.log(`📄 Found ${files.length} source files.\n`);
 
@@ -606,16 +629,60 @@ function diffPlanAgainstCode(planItems, code) {
       .map((part) => `${match[1]}${part.trim()}${match[3]}`);
   };
 
-  // A plan item matches a code component when the names are equal, when the
-  // plan names the file path directly, or when the plan uses a brace glob that
-  // expands to the file path.
-  const componentMatches = (item, c) => {
-    if (c.name === item.name || c.file === item.name) return true;
-    if (item.name.includes("{")) {
-      return expandBraces(item.name).some((p) => p === c.file || p === c.name);
+  // A plan names files the way a person would: `crates/*/Cargo.toml`,
+  // `api/<crate>.txt`, `crates/*/src/**/*.rs`. Comparing those strings literally
+  // reports every one of them as Missing even though every file exists, so a
+  // pattern is compiled to a regular expression: `*` stays inside one path
+  // segment, `**` crosses segments, and `<name>` is a plan placeholder for one
+  // segment (the crate name in the API baselines).
+  const globToRegExp = (pattern) => {
+    let source = "";
+
+    for (let i = 0; i < pattern.length; i += 1) {
+      const ch = pattern[i];
+
+      if (ch === "*" && pattern[i + 1] === "*") {
+        i += 1;
+
+        if (pattern[i + 1] === "/") {
+          i += 1;
+          source += "(?:.*/)?";
+        } else {
+          source += ".*";
+        }
+      } else if (ch === "*") {
+        source += "[^/]*";
+      } else if (ch === "<") {
+        const close = pattern.indexOf(">", i);
+
+        if (close === -1) {
+          source += "\\<";
+        } else {
+          source += "[^/]+";
+          i = close;
+        }
+      } else if ("\\^$+?.()|[]{}".includes(ch)) {
+        source += `\\${ch}`;
+      } else {
+        source += ch;
+      }
     }
-    return false;
+
+    return new RegExp(`^${source}$`);
   };
+
+  // A plan item matches a code component when the names are equal, when the
+  // plan names the file path directly, when a brace glob expands to the file
+  // path, or when a `*`/`**`/`<name>` pattern matches it.
+  const componentMatches = (item, c) =>
+    expandBraces(item.name).some((pattern) => {
+      if (pattern === c.file || pattern === c.name) return true;
+      if (!/[*<]/.test(pattern)) return false;
+
+      const matcher = globToRegExp(pattern);
+
+      return matcher.test(c.file) || matcher.test(c.name);
+    });
 
   planItems.forEach((item) => {
     // A descoped plan item is not missing work - it was decided not to exist. Reporting
@@ -682,23 +749,80 @@ function diffPlanAgainstCode(planItems, code) {
 
     if (item.type === "entity") {
       const found = codeEntities.find((e) => e.name === item.name);
+      // Some plans model a data document rather than a language type, naming it
+      // by path (api/classification.json). The document itself is the evidence:
+      // it exists, and its own records are checked field by field below.
+      const pathEntity = item.name.includes("/")
+        ? codeComponents.find(
+            (c) => c.isPath === true && componentMatches({ name: item.name }, c)
+          )
+        : null;
 
       if (found) {
         matched.push({ ...item, file: found.file });
+      } else if (pathEntity) {
+        matched.push({ ...item, file: pathEntity.file });
       } else {
         missing.push(item);
       }
     }
 
     if (item.type === "field") {
-      const found = codeFields.find(
-        (f) => f.entity === item.entity && f.name === item.name
-      );
+      const pathEntity = item.entity.includes("/")
+        ? codeComponents.find(
+            (c) => c.isPath === true && componentMatches({ name: item.entity }, c)
+          )
+        : null;
 
-      if (found) {
-        matched.push({ ...item, file: found.file });
+      if (pathEntity) {
+        // The entity is a document, so its fields are the document's own keys: a
+        // JSON record's property names, or a literal token in any other artifact.
+        const text = readFileContent(path.join(projectRoot, pathEntity.file));
+        let found = false;
+
+        if (/\.json$/i.test(pathEntity.file)) {
+          try {
+            const keys = new Set();
+            const collect = (value) => {
+              if (Array.isArray(value)) {
+                value.forEach(collect);
+              } else if (value && typeof value === "object") {
+                Object.keys(value).forEach((key) => {
+                  keys.add(key);
+                  collect(value[key]);
+                });
+              }
+            };
+
+            collect(JSON.parse(text));
+            found = keys.has(item.name);
+          } catch (error) {
+            found = false;
+          }
+        } else {
+          const token = item.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+          found = new RegExp(
+            `(^|[^A-Za-z0-9_])${token}([^A-Za-z0-9_]|$)`,
+            "i"
+          ).test(text);
+        }
+
+        if (found) {
+          matched.push({ ...item, file: pathEntity.file });
+        } else {
+          missing.push(item);
+        }
       } else {
-        missing.push(item);
+        const found = codeFields.find(
+          (f) => f.entity === item.entity && f.name === item.name
+        );
+
+        if (found) {
+          matched.push({ ...item, file: found.file });
+        } else {
+          missing.push(item);
+        }
       }
     }
 
@@ -824,7 +948,7 @@ if (!featureName) {
 
 const plan = loadPlan(featureName, version);
 const planItems = extractPlanItems(plan);
-const code = scanCode();
+const code = scanCode(planItems);
 
 const result = diffPlanAgainstCode(planItems, code);
 const { status, reportPath } = writeReport(featureName, result, version);

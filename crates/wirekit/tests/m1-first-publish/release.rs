@@ -119,7 +119,7 @@ fn ac_076_the_crate_is_publishable_without_a_real_publish() {
         !manifest.contains("[patch."),
         "a patch table would not be part of the published crate"
     );
-    assert!(manifest.contains("version = \"0.1.0\""));
+    assert!(manifest.contains("version = \"1.0.0\""));
     assert!(manifest.contains("name = \"wirekit\""));
 
     // Every dependency entry carries a version requirement, so the packaged
@@ -246,8 +246,17 @@ fn ac_078_the_changelog_describes_the_first_release() {
     let manifest = common::repo_file("Cargo.toml");
 
     assert!(changelog.contains("## [0.1.0]"));
+
+    // The newest changelog entry is the released version, so a manifest bump
+    // without a changelog entry (or the reverse) fails here. The 0.1.0 entry
+    // below is still checked, because it is what this test is named for.
+    let newest = changelog
+        .split_once("## [")
+        .and_then(|(_, rest)| rest.split_once(']'))
+        .map(|(version, _)| version)
+        .expect("the changelog opens with a versioned entry");
     assert!(
-        manifest.contains("version = \"0.1.0\""),
+        manifest.contains(&format!("version = \"{newest}\"")),
         "the changelog and the manifest agree on the version"
     );
 

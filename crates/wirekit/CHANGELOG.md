@@ -5,7 +5,24 @@ All notable changes to `wirekit` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] - 2026-11-29
+
+The release that starts the stability promise in
+[`STABILITY.md`](https://github.com/kenule500/Rust-packages/blob/main/STABILITY.md).
+The public API is frozen in `api/1.0.0/wirekit.txt`; the 1.0 audit removed no
+item and changed no signature.
+
+### Changed
+
+- **Breaking**: twelve provider enums are now `#[non_exhaustive]`, so a `match`
+  on one of them needs a wildcard arm: `klarna::KlarnaRegion`, `yelp::SortBy`,
+  `lob::PostcardSize`, `lob::MailKind`, `twilio::MfaChannel`,
+  `eagleview::SegmentKind`, `eagleview::MeasurementStatus`,
+  `deepgram::AudioSource`, `pagerduty::Severity`, `pagerduty::Urgency`,
+  `pagerduty::IncidentStatus`, and `meta::AttachmentKind`. Each mirrors a value
+  set the provider owns, so a new provider value is a minor release and not a
+  major one. See [Upgrading](https://github.com/kenule500/Rust-packages/blob/main/docs/src/upgrading.md).
+- The public API is frozen: a breaking change now waits for `2.0.0`.
 
 ### Added
 

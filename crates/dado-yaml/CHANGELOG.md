@@ -5,6 +5,18 @@ All notable changes to `dado-yaml` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-11-29
+
+The release that starts the stability promise in
+[`STABILITY.md`](https://github.com/kenule500/Rust-packages/blob/main/STABILITY.md).
+The public API is frozen in `api/1.0.0/dado-yaml.txt`: the 1.0 audit removed no
+item, changed no signature, and left nothing classified experimental.
+
+### Changed
+
+- The public API is frozen: a breaking change now waits for `2.0.0`, and a new
+  item is a minor release.
+
 ## [0.1.0] - 2026-10-20
 
 The first baseline release of `dado-yaml`.
@@ -36,4 +48,5 @@ The first baseline release of `dado-yaml`.
   keys, tab indentation, and unterminated quotes or flow collections.
 - Error messages name the failing construct without echoing scalar values.
 
+[1.0.0]: https://github.com/kenule500/Rust-packages/releases/tag/dado-yaml-v1.0.0
 [0.1.0]: https://github.com/kenule500/Rust-packages/releases/tag/dado-yaml-v0.1.0

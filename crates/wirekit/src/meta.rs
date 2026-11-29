@@ -92,6 +92,7 @@ pub enum MetaSurface {
 
 /// The kind of media carried by a message.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum AttachmentKind {
     /// An image attachment.
     Image,

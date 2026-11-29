@@ -78,6 +78,7 @@ pub const OCEANIA_BASE_URL: &str = "https://api-oc.klarna.com";
 
 /// The merchant's Klarna region.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum KlarnaRegion {
     /// Europe.
     Europe,

@@ -94,6 +94,7 @@ impl LobConfig {
 /// The kind of mail piece. The provider keeps postcards and letters in
 /// separate collections, so the kind is part of every lookup.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum MailKind {
     /// A postcard.
     Postcard,
@@ -182,6 +183,7 @@ impl Address {
 
 /// The size of a postcard.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum PostcardSize {
     /// 4x6 inches.
     Size4x6,

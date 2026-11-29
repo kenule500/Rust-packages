@@ -80,8 +80,7 @@ The error type is independent of the `diag` feature. `diag::Span::new` can use
 
 - **No I/O, ever.** Bytes in, values out. No sockets, no URLs, no runtime, no
   file writes. Callers fetch; `dado-yaml` parses.
-- **Zero dependencies by default.** Only `yaml` adds `serde`, `winnow`, and
-  `indexmap`.
+- **Zero dependencies by default.** Only `yaml` adds `serde` and `indexmap`.
 - **Strict over permissive.** Unknown constructs are faults with a positioned
   error, never a silent guess.
 - **No framework coupling.** Nothing here knows about any application's

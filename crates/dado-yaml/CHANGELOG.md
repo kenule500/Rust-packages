@@ -16,6 +16,10 @@ item, changed no signature, and left nothing classified experimental.
 
 - The public API is frozen: a breaking change now waits for `2.0.0`, and a new
   item is a minor release.
+- The `yaml` feature no longer pulls the `winnow` dependency. The parser is
+  hand-written, so the dependency was declared and never used; the 1.0 audit
+  caught the `cargo::unused_dependencies` warning. No code change for callers,
+  and the other features are unaffected.
 
 ## [0.1.0] - 2026-10-20
 

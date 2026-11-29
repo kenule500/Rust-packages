@@ -1,0 +1,77 @@
+{
+  "default": "keep",
+  "items": [
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::klarna::KlarnaRegion",
+      "classification": "non_exhaustive",
+      "rationale": "Klarna owns its market list; a new market is additive, not a break."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::yelp::SortBy",
+      "classification": "non_exhaustive",
+      "rationale": "Yelp owns the sort options its search accepts."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::lob::PostcardSize",
+      "classification": "non_exhaustive",
+      "rationale": "Lob owns the postcard sizes it prints."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::lob::MailKind",
+      "classification": "non_exhaustive",
+      "rationale": "Lob owns the mail classes it accepts."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::twilio::MfaChannel",
+      "classification": "non_exhaustive",
+      "rationale": "Twilio owns the MFA channels it offers."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::eagleview::SegmentKind",
+      "classification": "non_exhaustive",
+      "rationale": "EagleView owns the roof segment types it reports."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::eagleview::MeasurementStatus",
+      "classification": "non_exhaustive",
+      "rationale": "EagleView owns the order lifecycle it reports."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::deepgram::AudioSource",
+      "classification": "non_exhaustive",
+      "rationale": "Deepgram owns the audio source kinds it accepts."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::pagerduty::Severity",
+      "classification": "non_exhaustive",
+      "rationale": "PagerDuty owns its incident severities."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::pagerduty::Urgency",
+      "classification": "non_exhaustive",
+      "rationale": "PagerDuty owns its incident urgencies."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::pagerduty::IncidentStatus",
+      "classification": "non_exhaustive",
+      "rationale": "PagerDuty owns the incident lifecycle it reports."
+    },
+    {
+      "crate": "wirekit",
+      "item": "pub enum wirekit::meta::AttachmentKind",
+      "classification": "non_exhaustive",
+      "rationale": "Meta owns the attachment kinds its messaging APIs accept."
+    }
+  ]
+}

@@ -87,10 +87,13 @@ function toolchain() {
 // toolchain is a variable in CI so bumping it is one deliberate change rather
 // than six quiet diffs.
 function surfaceFor(crate) {
+  // 64 MiB, not the 1 MiB default: wirekit's all-features surface is well past
+  // a megabyte, and spawnSync reports a truncated pipe as ENOBUFS rather than
+  // as a short read, which would look like a tool failure.
   const result = spawnSync(
     'cargo',
     [`+${toolchain()}`, 'public-api', '-p', crate, '--all-features'],
-    { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32' }
+    { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
   );
 
   if (result.error) throw new Error(`cargo public-api could not run for ${crate}: ${result.error.message}`);
@@ -103,6 +106,29 @@ function surfaceFor(crate) {
   return normalise(result.stdout);
 }
 
+// Items no one can decide on, and that would drown the ones they can.
+// `impl !Trait` negatives are a nightly-only rendering of the auto traits,
+// printed once per generic instantiation; the `TryFrom`/`From`/`Into` family
+// is the std blanket impl every type gets for free. Both are dropped on both
+// sides of every comparison, so the check stays exact about what is left.
+const NOISE = [
+  /^impl !/,
+  /^impl<T(, U|, U, V)?> core::convert::(TryFrom|From|Into)/,
+  /^impl<T, U> core::convert::TryInto<U> for /,
+  /^pub type .* = <U as core::convert::TryFrom<T>>::Error$/,
+  /^pub type .* = core::convert::Infallible$/,
+  /^pub type .*::Owned = T$/,
+  /^pub fn .*::into\(self\) -> U$/,
+  /^pub fn .*::try_from\(U\) -> core::result::Result<T, <T as core::convert::TryFrom<U>>::Error>$/,
+  /^pub fn .*::try_into\(self\) -> core::result::Result<U, <T as core::convert::TryInto<U>>::Error>$/,
+  /^pub fn .*::from\(T\) -> T$/,
+  /^pub fn .*::borrow\(&self\) -> &T$/,
+  /^pub fn .*::borrow_mut\(&mut self\) -> &mut T$/,
+  /^pub fn .*::type_id\(&self\) -> core::any::TypeId$/,
+  /^pub fn .*::deserialize<__D>\(/,
+  /^pub fn .*::serialize<__S>\(/,
+];
+
 function normalise(text) {
   const items = text
     .replace(/\r\n/g, '\n')
@@ -110,12 +136,28 @@ function normalise(text) {
     .map((line) => line.replace(/\s+$/, ''))
     .filter((line) => line.length > 0)
     .filter((line) => !/^public api of /i.test(line))
-    .filter((line) => !line.startsWith('#'));
+    // Section comments start with "# " or "#!"; an attribute line starts with
+    // "#[" and is part of the surface — `#[non_exhaustive] pub enum X` is a
+    // different promise from `pub enum X`, so it must stay in the baseline.
+    .filter((line) => !/^#(?:!| |#)/.test(line))
+    .filter((line) => !NOISE.some((pattern) => pattern.test(line)));
 
-  // Byte order, not locale order: the sort has to agree with CI on every machine.
-  items.sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
+  // Unique and in byte order, not locale order: rustdoc prints one line per
+  // generic instantiation of the same impl, and the sort has to agree with CI on
+  // every machine.
+  const unique = [...new Set(items)];
+  unique.sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
 
-  return items;
+  return unique;
+}
+
+// An item may carry attributes; the decision is about the item, so match it
+// whatever attribute prefix rustdoc printed in front of it.
+function hasItem(items, item) {
+  const escaped = item.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp('^(?:#\\[[^\\]]*\\] )*' + escaped + '$');
+  for (const candidate of items) if (pattern.test(candidate)) return true;
+  return false;
 }
 
 function baselinePath(dir, crate) {
@@ -158,44 +200,63 @@ function printDiff(crate, diff) {
   if (diff.added.length > shown) console.error(`  + ${crate}: ... ${diff.added.length - shown} more added`);
 }
 
-function classify(source) {
-  const text = fs.existsSync(CLASSIFICATION) ? fs.readFileSync(CLASSIFICATION, 'utf8') : '';
-  if (!text.trim()) {
-    fail(`${relativeToRoot(CLASSIFICATION)} is missing: every public item needs an audit decision`);
+// The audit is an exceptions list against the 0.1.0 baseline, not a record for
+// every printed line: rustdoc reports twelve thousand items, almost all of them
+// frozen by default, and a wall of `keep` would only bury the dozen decisions
+// that matter. Every exception has to name an item that really exists in
+// `api/0.1.0`, so the audit cannot quietly cover less than the surface did.
+const AUDIT_BASELINE = 'api/0.1.0';
+
+function classify() {
+  const where = relativeToRoot(CLASSIFICATION);
+  if (!fs.existsSync(CLASSIFICATION)) {
+    fail(`${where} is missing: the audit decisions have to be written down`);
     return new Map();
   }
 
   let parsed;
   try {
-    parsed = JSON.parse(text);
+    parsed = JSON.parse(fs.readFileSync(CLASSIFICATION, 'utf8'));
   } catch (error) {
-    fail(`${relativeToRoot(CLASSIFICATION)} is not valid JSON: ${error.message}`);
+    fail(`${where} is not valid JSON: ${error.message}`);
     return new Map();
   }
 
-  if (!Array.isArray(parsed)) {
-    fail(`${relativeToRoot(CLASSIFICATION)} must be an array of records`);
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.items)) {
+    fail(`${where} must be an object with "default" and "items"`);
     return new Map();
+  }
+
+  if (parsed.default !== 'keep') {
+    fail(`${where}: "default" must be "keep"; a freeze cannot default to dropping items`);
   }
 
   const records = new Map();
-  for (const record of parsed) {
-    const where = `${relativeToRoot(CLASSIFICATION)}: ${JSON.stringify(record)}`;
+  for (const record of parsed.items) {
+    const label = `${where}: ${JSON.stringify(record)}`;
     if (!record || typeof record.crate !== 'string' || typeof record.item !== 'string') {
-      fail(`${where} needs "crate" and "item"`);
+      fail(`${label} needs "crate" and "item"`);
+      continue;
+    }
+    if (!CRATES.includes(record.crate)) {
+      fail(`${label} names unknown crate "${record.crate}"`);
       continue;
     }
     if (!CLASSIFICATIONS.includes(record.classification)) {
-      fail(`${where} has classification "${record.classification}"; expected one of ${CLASSIFICATIONS.join(', ')}`);
+      fail(`${label} has classification "${record.classification}"; expected one of ${CLASSIFICATIONS.join(', ')}`);
       continue;
     }
-    if ((record.classification === 'remove' || record.classification === 'experimental') && !String(record.rationale || '').trim()) {
-      fail(`${where} is ${record.classification} and needs a rationale`);
+    if (record.classification === 'keep') {
+      fail(`${label} is "keep", which is the default: drop the record instead`);
+      continue;
+    }
+    if (!String(record.rationale || '').trim()) {
+      fail(`${label} is "${record.classification}" and needs a rationale`);
       continue;
     }
     const key = `${record.crate}\u0000${record.item}`;
     if (records.has(key)) {
-      fail(`${where} duplicates an earlier record for the same item`);
+      fail(`${label} duplicates an earlier record for the same item`);
       continue;
     }
     records.set(key, record);
@@ -204,30 +265,43 @@ function classify(source) {
   return records;
 }
 
-function checkClassification(records, surfaces) {
+// Exceptions are checked against the surface they were decided on, not against
+// today's: a `remove` decision is only meaningful for an item that existed.
+function checkClassification(records) {
+  const audited = new Map();
   for (const crate of CRATES) {
-    for (const item of surfaces.get(crate) || []) {
-      if (!records.has(`${crate}\u0000${item}`)) {
-        fail(`no audit decision for ${crate}: ${item}`);
-      }
+    const file = path.join(ROOT, AUDIT_BASELINE, `${crate}.txt`);
+    if (!fs.existsSync(file)) {
+      fail(`${relativeToRoot(file)} is missing: the audit is measured against 0.1.0`);
+      continue;
     }
+    audited.set(crate, new Set(normalise(fs.readFileSync(file, 'utf8'))));
   }
 
-  const seen = new Set();
-  for (const [key, record] of records) {
-    const [crate, item] = key.split('\u0000');
-    if (!CRATES.includes(crate)) {
-      fail(`${relativeToRoot(CLASSIFICATION)} names unknown crate ${crate}`);
-      continue;
+  for (const record of records.values()) {
+    const surface = audited.get(record.crate);
+    if (!surface) continue;
+    if (!hasItem(surface, record.item)) {
+      fail(`${relativeToRoot(CLASSIFICATION)} names an item that is not in ${AUDIT_BASELINE}/${record.crate}.txt: ${record.item}`);
     }
-    const surface = surfaces.get(crate) || [];
-    if (!surface.includes(item)) {
-      fail(`${relativeToRoot(CLASSIFICATION)} names an item that is not in the baseline: ${crate}: ${item}`);
-      continue;
-    }
-    seen.add(key);
   }
 }
+
+// The decision has to match the code: a frozen item may not leave the surface
+// without a `remove` record, and a removed item may not still be there.
+function checkOutcomes(records, surfaces) {
+  for (const record of records.values()) {
+    const present = hasItem(surfaces.get(record.crate) || [], record.item);
+    if (record.classification === 'remove') {
+      if (present) fail(`${record.crate}: ${record.item} is classified "remove" but is still in the surface`);
+      continue;
+    }
+    if (!present) {
+      fail(`${record.crate}: ${record.item} is classified "${record.classification}" but has left the surface; record it as "remove" if that is intended`);
+    }
+  }
+}
+
 
 function writeFile(file, content) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -238,49 +312,74 @@ function marked(text) {
   return ['```', text, '```'].join('\n');
 }
 
-function inventorySection(crate, items, records) {
-  const groups = new Map(CLASSIFICATIONS.map((name) => [name, []]));
-  for (const item of items) {
-    const record = records.get(`${crate}\u0000${item}`);
-    if (record) groups.get(record.classification).push(item);
-  }
+function cell(text) {
+  return "<code>" + text
+    .split("&").join("&amp;")
+    .split("<").join("&lt;")
+    .split(">").join("&gt;")
+    .split("|").join("&#124;") + "</code>";
+}
 
-  const out = [];
-  out.push(`### ${crate}`, '');
-  out.push(`- total: ${items.length}`);
-  for (const name of CLASSIFICATIONS) out.push(`- ${name}: ${groups.get(name).length}`);
-  out.push('');
-
-  for (const name of CLASSIFICATIONS) {
-    const group = groups.get(name);
-    if (group.length === 0) continue;
-    out.push(`<details><summary>${name} (${group.length})</summary>`, '');
-    out.push(marked(group.join('\n')));
-    out.push('', '</details>', '');
-  }
-
-  return out.join('\n');
+function tally(decisions, name) {
+  let count = 0;
+  for (const record of decisions.values()) if (record.classification === name) count += 1;
+  return count;
 }
 
 function inventoryBody(surfaces, records) {
-  const out = [];
-  out.push(BANNER, '');
-  out.push('# API freeze inventory', '');
-  out.push('Every public item of the six released crates, with the decision recorded',
-  'for it in `api/classification.json`. `keep` is frozen for 1.x; `non_exhaustive`',
-  'is frozen but cannot be matched or constructed exhaustively; `experimental` is',
-  'exempt from the freeze until it is promoted; `remove` disappears before 1.0.0 and',
-  'is listed in [Upgrading](upgrading.md).', '');
-  out.push('Regenerate with `node scripts/api-surface.js --inventory`. The `api` job',
-  'fails when this page and the classification disagree.', '');
+  const decisions = new Map(CRATES.map((crate) => [crate, new Map()]));
+  for (const record of records.values()) decisions.get(record.crate).set(record.item, record);
 
+  const out = [];
+  out.push(BANNER, "");
+  out.push("# API freeze inventory", "");
+  out.push("The 1.0.0 surface of the six released crates is frozen: every line of");
+  out.push("`api/1.0.0/<crate>.txt` is a promise, and `node scripts/api-surface.js`");
+  out.push("fails the build when the code stops matching it.");
+  out.push("");
+  out.push("The baselines are the complete record, so this page carries the decisions");
+  out.push("instead. The default is `keep`: an item is frozen unless the audit recorded");
+  out.push("something else in `api/classification.json`. The checks reject an exception");
+  out.push("that names an item missing from `api/0.1.0`, and one the code contradicts:");
+  out.push("a \"remove\" item still in the surface, or a frozen item that vanished without");
+  out.push("being recorded.");
+  out.push("");
+  out.push("| Crate | Items in 1.0.0 | non_exhaustive | experimental | removed |");
+  out.push("|---|---|---|---|---|");
   for (const crate of CRATES) {
-    out.push(inventorySection(crate, surfaces.get(crate) || [], records));
-    out.push('');
+    const crateDecisions = decisions.get(crate);
+    out.push("| " + cell(crate) + " | " + (surfaces.get(crate) || []).length + " | "
+      + tally(crateDecisions, "non_exhaustive") + " | "
+      + tally(crateDecisions, "experimental") + " | "
+      + tally(crateDecisions, "remove") + " |");
+  }
+  out.push("");
+  out.push("## Decisions", "");
+
+  if (records.size === 0) {
+    out.push("None. Every item of the 0.1.0 surface is frozen as it stands, which is the");
+    out.push("outcome the audit was looking for: no accidental leak, and no type that");
+    out.push("needed a decision before it could be promised.");
+    out.push("");
+    return out.join("\n");
   }
 
-  return out.join('\n');
+  const sorted = [...records.values()].sort((left, right) => {
+    if (left.crate !== right.crate) return left.crate < right.crate ? -1 : 1;
+    if (left.item === right.item) return 0;
+    return left.item < right.item ? -1 : 1;
+  });
+
+  out.push("| Crate | Item | Decision | Why |");
+  out.push("|---|---|---|---|");
+  for (const record of sorted) {
+    out.push("| " + cell(record.crate) + " | " + cell(record.item) + " | "
+      + cell(record.classification) + " | " + record.rationale.trim() + " |");
+  }
+  out.push("");
+  return out.join("\n");
 }
+
 
 function readHandWritten() {
   if (!fs.existsSync(INVENTORY)) return `${HAND_WRITTEN}\n\n## Security-relevant surface\n`;
@@ -292,8 +391,9 @@ function readHandWritten() {
 
 function main() {
   const options = parseArgs(process.argv.slice(2));
-  const records = classify();
 
+  // Capturing a baseline needs the code, not the audit: an old surface can be
+  // snapshotted before anyone has classified it.
   const surfaces = new Map();
   for (const crate of options.crates) surfaces.set(crate, surfaceFor(crate));
 
@@ -306,8 +406,11 @@ function main() {
     return errors.length > 0 ? finish() : 0;
   }
 
+  const records = classify();
+
   if (options.mode === 'inventory') {
-    checkClassification(records, surfaces);
+    checkClassification(records);
+    checkOutcomes(records, surfaces);
     const body = inventoryBody(surfaces, records);
     if (options.check) {
       const expected = body + readHandWritten();
@@ -322,7 +425,8 @@ function main() {
     return finish();
   }
 
-  checkClassification(records, surfaces);
+  checkClassification(records);
+  checkOutcomes(records, surfaces);
 
   let drifted = false;
   for (const crate of options.crates) {

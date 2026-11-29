@@ -20,7 +20,7 @@
             "AC-007",
             "AC-008"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T1.2",
@@ -33,7 +33,7 @@
           "linkedAcceptanceCriteria": [
             "AC-012"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T1.3",
@@ -45,7 +45,7 @@
           "linkedAcceptanceCriteria": [
             "AC-001"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -66,7 +66,7 @@
           "linkedAcceptanceCriteria": [
             "AC-002"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T2.2",
@@ -78,7 +78,7 @@
           "linkedAcceptanceCriteria": [
             "AC-003"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T2.3",
@@ -91,7 +91,7 @@
             "AC-002",
             "AC-012"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -113,7 +113,7 @@
           "linkedAcceptanceCriteria": [
             "AC-014"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.2",
@@ -126,7 +126,7 @@
           "linkedAcceptanceCriteria": [
             "AC-015"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.3",
@@ -139,7 +139,7 @@
           "linkedAcceptanceCriteria": [
             "AC-016"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.4",
@@ -152,7 +152,7 @@
           "linkedAcceptanceCriteria": [
             "AC-017"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.5",
@@ -165,7 +165,7 @@
           "linkedAcceptanceCriteria": [
             "AC-017"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.6",
@@ -178,7 +178,7 @@
           "linkedAcceptanceCriteria": [
             "AC-018"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T3.7",
@@ -191,7 +191,7 @@
           "linkedAcceptanceCriteria": [
             "AC-018"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -217,7 +217,7 @@
             "AC-005",
             "AC-006"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T4.2",
@@ -232,7 +232,7 @@
             "AC-006",
             "AC-011"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T4.3",
@@ -246,7 +246,7 @@
             "AC-007",
             "AC-008"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T4.4",
@@ -260,7 +260,7 @@
             "AC-007",
             "AC-009"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -281,7 +281,7 @@
           "linkedAcceptanceCriteria": [
             "AC-010"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T5.2",
@@ -293,7 +293,7 @@
           "linkedAcceptanceCriteria": [
             "AC-011"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     },
@@ -314,7 +314,7 @@
           "linkedAcceptanceCriteria": [
             "AC-013"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T6.2",
@@ -330,7 +330,7 @@
             "AC-008",
             "AC-009"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     }

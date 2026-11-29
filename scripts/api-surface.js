@@ -56,7 +56,7 @@ function relativeToRoot(file) {
 function parseArgs(argv) {
   // The enforced baseline is the released one, in its own directory so a future
   // 2.0 snapshot can sit beside it exactly as api/0.1.0 does.
-  const options = { mode: 'check', dir: 'api/1.0.0', crates: CRATES.slice() };
+  const options = { mode: 'check', dir: 'api/1.0.0', crates: [], explicitCrates: false };
 
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];
@@ -71,12 +71,19 @@ function parseArgs(argv) {
       index += 1;
       if (!argv[index]) throw new Error('--crate needs a name');
       if (!CRATES.includes(argv[index])) throw new Error(`unknown crate: ${argv[index]}`);
-      if (options.crates === CRATES) options.crates = [];
+      // Check only what was named: the default list would otherwise add every
+      // crate a second time behind the explicit ones.
+      if (!options.explicitCrates) {
+        options.crates = [];
+        options.explicitCrates = true;
+      }
       options.crates.push(argv[index]);
     } else {
       throw new Error(`unknown argument: ${arg}`);
     }
   }
+
+  if (options.crates.length === 0) options.crates = CRATES.slice();
 
   return options;
 }
@@ -293,6 +300,9 @@ function checkClassification(records) {
 // without a `remove` record, and a removed item may not still be there.
 function checkOutcomes(records, surfaces) {
   for (const record of records.values()) {
+    // A run limited with --crate only built some surfaces; a record for a crate
+    // that was not built says nothing about the code in this run.
+    if (!surfaces.has(record.crate)) continue;
     const present = hasItem(surfaces.get(record.crate) || [], record.item);
     if (record.classification === 'remove') {
       if (present) fail(`${record.crate}: ${record.item} is classified "remove" but is still in the surface`);

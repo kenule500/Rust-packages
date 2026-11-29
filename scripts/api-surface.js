@@ -5,8 +5,8 @@
 //
 // Run from the repository root:
 //
-//   node scripts/api-surface.js                  # check api/<crate>.txt against the code
-//   node scripts/api-surface.js --update         # rewrite api/<crate>.txt
+//   node scripts/api-surface.js                  # check api/1.0.0/<crate>.txt against the code
+//   node scripts/api-surface.js --update         # rewrite api/1.0.0/<crate>.txt
 //   node scripts/api-surface.js --inventory      # regenerate docs/src/api-freeze-inventory.md
 //   node scripts/api-surface.js --inventory --check
 //   node scripts/api-surface.js --dir api/0.1.0 --update   # capture an older surface
@@ -54,7 +54,9 @@ function relativeToRoot(file) {
 }
 
 function parseArgs(argv) {
-  const options = { mode: 'check', dir: 'api', crates: CRATES.slice() };
+  // The enforced baseline is the released one, in its own directory so a future
+  // 2.0 snapshot can sit beside it exactly as api/0.1.0 does.
+  const options = { mode: 'check', dir: 'api/1.0.0', crates: CRATES.slice() };
 
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index];

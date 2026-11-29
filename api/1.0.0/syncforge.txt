@@ -1,0 +1,624 @@
+#[non_exhaustive] pub enum syncforge::SyncError
+impl core::clone::Clone for syncforge::Action
+impl core::clone::Clone for syncforge::ActionId
+impl core::clone::Clone for syncforge::ActionResult
+impl core::clone::Clone for syncforge::ActionStatus
+impl core::clone::Clone for syncforge::Batch
+impl core::clone::Clone for syncforge::BatchResult
+impl core::clone::Clone for syncforge::ConflictInfo
+impl core::clone::Clone for syncforge::ConflictStrategy
+impl core::clone::Clone for syncforge::EntityType
+impl core::clone::Clone for syncforge::Operation
+impl core::clone::Clone for syncforge::Resolution
+impl core::clone::Clone for syncforge::TimestampDecision
+impl core::clone::Clone for syncforge::TimestampVerdict
+impl core::cmp::Eq for syncforge::ActionId
+impl core::cmp::Eq for syncforge::ActionStatus
+impl core::cmp::Eq for syncforge::EntityType
+impl core::cmp::Eq for syncforge::Operation
+impl core::cmp::Eq for syncforge::TimestampDecision
+impl core::cmp::Eq for syncforge::TimestampVerdict
+impl core::cmp::Ord for syncforge::ActionId
+impl core::cmp::Ord for syncforge::EntityType
+impl core::cmp::PartialEq for syncforge::Action
+impl core::cmp::PartialEq for syncforge::ActionId
+impl core::cmp::PartialEq for syncforge::ActionResult
+impl core::cmp::PartialEq for syncforge::ActionStatus
+impl core::cmp::PartialEq for syncforge::Batch
+impl core::cmp::PartialEq for syncforge::BatchResult
+impl core::cmp::PartialEq for syncforge::ConflictInfo
+impl core::cmp::PartialEq for syncforge::EntityType
+impl core::cmp::PartialEq for syncforge::Operation
+impl core::cmp::PartialEq for syncforge::Resolution
+impl core::cmp::PartialEq for syncforge::TimestampDecision
+impl core::cmp::PartialEq for syncforge::TimestampVerdict
+impl core::cmp::PartialOrd for syncforge::ActionId
+impl core::cmp::PartialOrd for syncforge::EntityType
+impl core::convert::AsRef<str> for syncforge::EntityType
+impl core::convert::From<&str> for syncforge::EntityType
+impl core::convert::From<alloc::string::String> for syncforge::EntityType
+impl core::default::Default for syncforge::BatchResult
+impl core::default::Default for syncforge::ConflictStrategy
+impl core::default::Default for syncforge::MemoryStorage
+impl core::default::Default for syncforge::MockTransport
+impl core::error::Error for syncforge::SyncError
+impl core::fmt::Debug for syncforge::Action
+impl core::fmt::Debug for syncforge::ActionId
+impl core::fmt::Debug for syncforge::ActionResult
+impl core::fmt::Debug for syncforge::ActionStatus
+impl core::fmt::Debug for syncforge::Batch
+impl core::fmt::Debug for syncforge::BatchResult
+impl core::fmt::Debug for syncforge::ConflictInfo
+impl core::fmt::Debug for syncforge::ConflictStrategy
+impl core::fmt::Debug for syncforge::EntityType
+impl core::fmt::Debug for syncforge::MemoryStorage
+impl core::fmt::Debug for syncforge::MockTransport
+impl core::fmt::Debug for syncforge::Operation
+impl core::fmt::Debug for syncforge::Resolution
+impl core::fmt::Debug for syncforge::SyncEngine
+impl core::fmt::Debug for syncforge::SyncError
+impl core::fmt::Debug for syncforge::TimestampDecision
+impl core::fmt::Debug for syncforge::TimestampVerdict
+impl core::fmt::Display for syncforge::ActionId
+impl core::fmt::Display for syncforge::EntityType
+impl core::fmt::Display for syncforge::Operation
+impl core::fmt::Display for syncforge::SyncError
+impl core::hash::Hash for syncforge::ActionId
+impl core::hash::Hash for syncforge::ActionStatus
+impl core::hash::Hash for syncforge::EntityType
+impl core::hash::Hash for syncforge::Operation
+impl core::marker::Copy for syncforge::ActionId
+impl core::marker::Copy for syncforge::ActionStatus
+impl core::marker::Copy for syncforge::Operation
+impl core::marker::Copy for syncforge::TimestampDecision
+impl core::marker::Copy for syncforge::TimestampVerdict
+impl core::marker::Freeze for syncforge::Action
+impl core::marker::Freeze for syncforge::ActionId
+impl core::marker::Freeze for syncforge::ActionResult
+impl core::marker::Freeze for syncforge::ActionStatus
+impl core::marker::Freeze for syncforge::Batch
+impl core::marker::Freeze for syncforge::BatchResult
+impl core::marker::Freeze for syncforge::ConflictInfo
+impl core::marker::Freeze for syncforge::ConflictStrategy
+impl core::marker::Freeze for syncforge::EntityType
+impl core::marker::Freeze for syncforge::Operation
+impl core::marker::Freeze for syncforge::Resolution
+impl core::marker::Freeze for syncforge::SyncEngine
+impl core::marker::Freeze for syncforge::SyncError
+impl core::marker::Freeze for syncforge::TimestampDecision
+impl core::marker::Freeze for syncforge::TimestampVerdict
+impl core::marker::Send for syncforge::Action
+impl core::marker::Send for syncforge::ActionId
+impl core::marker::Send for syncforge::ActionResult
+impl core::marker::Send for syncforge::ActionStatus
+impl core::marker::Send for syncforge::Batch
+impl core::marker::Send for syncforge::BatchResult
+impl core::marker::Send for syncforge::ConflictInfo
+impl core::marker::Send for syncforge::ConflictStrategy
+impl core::marker::Send for syncforge::EntityType
+impl core::marker::Send for syncforge::MemoryStorage
+impl core::marker::Send for syncforge::MockTransport
+impl core::marker::Send for syncforge::Operation
+impl core::marker::Send for syncforge::Resolution
+impl core::marker::Send for syncforge::SyncEngine
+impl core::marker::Send for syncforge::SyncError
+impl core::marker::Send for syncforge::TimestampDecision
+impl core::marker::Send for syncforge::TimestampVerdict
+impl core::marker::StructuralPartialEq for syncforge::Action
+impl core::marker::StructuralPartialEq for syncforge::ActionId
+impl core::marker::StructuralPartialEq for syncforge::ActionResult
+impl core::marker::StructuralPartialEq for syncforge::ActionStatus
+impl core::marker::StructuralPartialEq for syncforge::Batch
+impl core::marker::StructuralPartialEq for syncforge::BatchResult
+impl core::marker::StructuralPartialEq for syncforge::ConflictInfo
+impl core::marker::StructuralPartialEq for syncforge::EntityType
+impl core::marker::StructuralPartialEq for syncforge::Operation
+impl core::marker::StructuralPartialEq for syncforge::Resolution
+impl core::marker::StructuralPartialEq for syncforge::TimestampDecision
+impl core::marker::StructuralPartialEq for syncforge::TimestampVerdict
+impl core::marker::Sync for syncforge::Action
+impl core::marker::Sync for syncforge::ActionId
+impl core::marker::Sync for syncforge::ActionResult
+impl core::marker::Sync for syncforge::ActionStatus
+impl core::marker::Sync for syncforge::Batch
+impl core::marker::Sync for syncforge::BatchResult
+impl core::marker::Sync for syncforge::ConflictInfo
+impl core::marker::Sync for syncforge::ConflictStrategy
+impl core::marker::Sync for syncforge::EntityType
+impl core::marker::Sync for syncforge::MemoryStorage
+impl core::marker::Sync for syncforge::MockTransport
+impl core::marker::Sync for syncforge::Operation
+impl core::marker::Sync for syncforge::Resolution
+impl core::marker::Sync for syncforge::SyncEngine
+impl core::marker::Sync for syncforge::SyncError
+impl core::marker::Sync for syncforge::TimestampDecision
+impl core::marker::Sync for syncforge::TimestampVerdict
+impl core::marker::Unpin for syncforge::Action
+impl core::marker::Unpin for syncforge::ActionId
+impl core::marker::Unpin for syncforge::ActionResult
+impl core::marker::Unpin for syncforge::ActionStatus
+impl core::marker::Unpin for syncforge::Batch
+impl core::marker::Unpin for syncforge::BatchResult
+impl core::marker::Unpin for syncforge::ConflictInfo
+impl core::marker::Unpin for syncforge::ConflictStrategy
+impl core::marker::Unpin for syncforge::EntityType
+impl core::marker::Unpin for syncforge::MemoryStorage
+impl core::marker::Unpin for syncforge::MockTransport
+impl core::marker::Unpin for syncforge::Operation
+impl core::marker::Unpin for syncforge::Resolution
+impl core::marker::Unpin for syncforge::SyncEngine
+impl core::marker::Unpin for syncforge::SyncError
+impl core::marker::Unpin for syncforge::TimestampDecision
+impl core::marker::Unpin for syncforge::TimestampVerdict
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::Action
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::ActionId
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::ActionResult
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::ActionStatus
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::Batch
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::BatchResult
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::ConflictInfo
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::EntityType
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::MemoryStorage
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::MockTransport
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::Operation
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::Resolution
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::SyncError
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::TimestampDecision
+impl core::panic::unwind_safe::RefUnwindSafe for syncforge::TimestampVerdict
+impl core::panic::unwind_safe::UnwindSafe for syncforge::Action
+impl core::panic::unwind_safe::UnwindSafe for syncforge::ActionId
+impl core::panic::unwind_safe::UnwindSafe for syncforge::ActionResult
+impl core::panic::unwind_safe::UnwindSafe for syncforge::ActionStatus
+impl core::panic::unwind_safe::UnwindSafe for syncforge::Batch
+impl core::panic::unwind_safe::UnwindSafe for syncforge::BatchResult
+impl core::panic::unwind_safe::UnwindSafe for syncforge::ConflictInfo
+impl core::panic::unwind_safe::UnwindSafe for syncforge::EntityType
+impl core::panic::unwind_safe::UnwindSafe for syncforge::MemoryStorage
+impl core::panic::unwind_safe::UnwindSafe for syncforge::MockTransport
+impl core::panic::unwind_safe::UnwindSafe for syncforge::Operation
+impl core::panic::unwind_safe::UnwindSafe for syncforge::Resolution
+impl core::panic::unwind_safe::UnwindSafe for syncforge::SyncError
+impl core::panic::unwind_safe::UnwindSafe for syncforge::TimestampDecision
+impl core::panic::unwind_safe::UnwindSafe for syncforge::TimestampVerdict
+impl serde_core::ser::Serialize for syncforge::Action
+impl serde_core::ser::Serialize for syncforge::ActionId
+impl serde_core::ser::Serialize for syncforge::ActionResult
+impl serde_core::ser::Serialize for syncforge::ActionStatus
+impl serde_core::ser::Serialize for syncforge::Batch
+impl serde_core::ser::Serialize for syncforge::BatchResult
+impl serde_core::ser::Serialize for syncforge::ConflictInfo
+impl serde_core::ser::Serialize for syncforge::EntityType
+impl serde_core::ser::Serialize for syncforge::Operation
+impl serde_core::ser::Serialize for syncforge::Resolution
+impl syncforge::Action
+impl syncforge::ActionId
+impl syncforge::ActionResult
+impl syncforge::ActionStatus
+impl syncforge::Batch
+impl syncforge::BatchResult
+impl syncforge::ConflictInfo
+impl syncforge::ConflictStrategy
+impl syncforge::EntityType
+impl syncforge::MemoryStorage
+impl syncforge::MockTransport
+impl syncforge::Operation
+impl syncforge::Resolution
+impl syncforge::Storage for syncforge::MemoryStorage
+impl syncforge::SyncEngine
+impl syncforge::TimestampDecision
+impl syncforge::Transport for syncforge::MockTransport
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::Action
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::ActionId
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::ActionResult
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::ActionStatus
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::Batch
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::BatchResult
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::ConflictInfo
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::EntityType
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::Operation
+impl<'de> serde_core::de::Deserialize<'de> for syncforge::Resolution
+impl<T> alloc::borrow::ToOwned for syncforge::Action where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::ActionId where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::ActionResult where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::ActionStatus where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::Batch where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::BatchResult where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::ConflictInfo where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::ConflictStrategy where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::EntityType where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::Operation where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::Resolution where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::TimestampDecision where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for syncforge::TimestampVerdict where T: core::clone::Clone
+impl<T> alloc::string::ToString for syncforge::ActionId where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for syncforge::EntityType where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for syncforge::Operation where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for syncforge::SyncError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::Action where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::ActionId where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::ActionResult where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::ActionStatus where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::Batch where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::BatchResult where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::ConflictInfo where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::ConflictStrategy where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::EntityType where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::MemoryStorage where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::MockTransport where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::Operation where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::Resolution where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::SyncEngine where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::SyncError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::TimestampDecision where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for syncforge::TimestampVerdict where T: 'static + ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::Action where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::ActionId where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::ActionResult where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::ActionStatus where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::Batch where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::BatchResult where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::ConflictInfo where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::ConflictStrategy where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::EntityType where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::MemoryStorage where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::MockTransport where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::Operation where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::Resolution where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::SyncEngine where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::SyncError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::TimestampDecision where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for syncforge::TimestampVerdict where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::Action where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::ActionId where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::ActionResult where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::ActionStatus where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::Batch where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::BatchResult where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::ConflictInfo where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::ConflictStrategy where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::EntityType where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::MemoryStorage where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::MockTransport where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::Operation where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::Resolution where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::SyncEngine where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::SyncError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::TimestampDecision where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for syncforge::TimestampVerdict where T: ?core::marker::Sized
+impl<T> core::clone::CloneToUninit for syncforge::Action where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::ActionId where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::ActionResult where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::ActionStatus where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::Batch where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::BatchResult where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::ConflictInfo where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::ConflictStrategy where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::EntityType where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::Operation where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::Resolution where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::TimestampDecision where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for syncforge::TimestampVerdict where T: core::clone::Clone
+impl<T> serde_core::de::DeserializeOwned for syncforge::Action where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::ActionId where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::ActionResult where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::ActionStatus where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::Batch where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::BatchResult where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::ConflictInfo where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::EntityType where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::Operation where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> serde_core::de::DeserializeOwned for syncforge::Resolution where T: for<'de> serde_core::de::Deserialize<'de>
+impl<T> tracing::instrument::Instrument for syncforge::Action
+impl<T> tracing::instrument::Instrument for syncforge::ActionId
+impl<T> tracing::instrument::Instrument for syncforge::ActionResult
+impl<T> tracing::instrument::Instrument for syncforge::ActionStatus
+impl<T> tracing::instrument::Instrument for syncforge::Batch
+impl<T> tracing::instrument::Instrument for syncforge::BatchResult
+impl<T> tracing::instrument::Instrument for syncforge::ConflictInfo
+impl<T> tracing::instrument::Instrument for syncforge::ConflictStrategy
+impl<T> tracing::instrument::Instrument for syncforge::EntityType
+impl<T> tracing::instrument::Instrument for syncforge::MemoryStorage
+impl<T> tracing::instrument::Instrument for syncforge::MockTransport
+impl<T> tracing::instrument::Instrument for syncforge::Operation
+impl<T> tracing::instrument::Instrument for syncforge::Resolution
+impl<T> tracing::instrument::Instrument for syncforge::SyncEngine
+impl<T> tracing::instrument::Instrument for syncforge::SyncError
+impl<T> tracing::instrument::Instrument for syncforge::TimestampDecision
+impl<T> tracing::instrument::Instrument for syncforge::TimestampVerdict
+impl<T> tracing::instrument::WithSubscriber for syncforge::Action
+impl<T> tracing::instrument::WithSubscriber for syncforge::ActionId
+impl<T> tracing::instrument::WithSubscriber for syncforge::ActionResult
+impl<T> tracing::instrument::WithSubscriber for syncforge::ActionStatus
+impl<T> tracing::instrument::WithSubscriber for syncforge::Batch
+impl<T> tracing::instrument::WithSubscriber for syncforge::BatchResult
+impl<T> tracing::instrument::WithSubscriber for syncforge::ConflictInfo
+impl<T> tracing::instrument::WithSubscriber for syncforge::ConflictStrategy
+impl<T> tracing::instrument::WithSubscriber for syncforge::EntityType
+impl<T> tracing::instrument::WithSubscriber for syncforge::MemoryStorage
+impl<T> tracing::instrument::WithSubscriber for syncforge::MockTransport
+impl<T> tracing::instrument::WithSubscriber for syncforge::Operation
+impl<T> tracing::instrument::WithSubscriber for syncforge::Resolution
+impl<T> tracing::instrument::WithSubscriber for syncforge::SyncEngine
+impl<T> tracing::instrument::WithSubscriber for syncforge::SyncError
+impl<T> tracing::instrument::WithSubscriber for syncforge::TimestampDecision
+impl<T> tracing::instrument::WithSubscriber for syncforge::TimestampVerdict
+pub async fn syncforge::SyncEngine::enqueue(&self, syncforge::Action) -> core::result::Result<syncforge::ActionId, syncforge::SyncError>
+pub async fn syncforge::SyncEngine::enqueue_new(&self, impl core::convert::Into<syncforge::EntityType>, syncforge::Operation, serde_json::value::Value) -> core::result::Result<syncforge::Action, syncforge::SyncError>
+pub async fn syncforge::SyncEngine::replay(&self) -> core::result::Result<syncforge::BatchResult, syncforge::SyncError>
+pub const fn syncforge::ActionId::as_uuid(&self) -> &uuid::Uuid
+pub const fn syncforge::ActionId::from_uuid(uuid::Uuid) -> Self
+pub const fn syncforge::ActionStatus::as_str(self) -> &'static str
+pub const fn syncforge::Operation::as_str(self) -> &'static str
+pub const fn syncforge::Resolution::as_str(&self) -> &'static str
+pub const syncforge::BASE_BACKOFF_MILLIS: u64
+pub const syncforge::DEFAULT_BATCH_SIZE: usize
+pub const syncforge::DEFAULT_MAX_ATTEMPTS: u32
+pub const syncforge::DEFAULT_TOLERANCE_MINUTES: i64
+pub const syncforge::MAX_BACKOFF_MILLIS: u64
+pub const syncforge::VERSION: &str
+pub enum syncforge::ActionStatus
+pub enum syncforge::ConflictStrategy
+pub enum syncforge::Operation
+pub enum syncforge::Resolution
+pub enum syncforge::TimestampVerdict
+pub fn syncforge::Action::clone(&self) -> syncforge::Action
+pub fn syncforge::Action::clone_into(&self, &mut T)
+pub fn syncforge::Action::eq(&self, &syncforge::Action) -> bool
+pub fn syncforge::Action::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::Action::new(impl core::convert::Into<syncforge::EntityType>, syncforge::Operation, serde_json::value::Value) -> Self
+pub fn syncforge::Action::to_owned(&self) -> T
+pub fn syncforge::Action::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::Action::validate(&self) -> core::result::Result<(), syncforge::SyncError>
+pub fn syncforge::Action::with_attempts(self, u32) -> Self
+pub fn syncforge::Action::with_client_timestamp(self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> Self
+pub fn syncforge::Action::with_id(self, syncforge::ActionId) -> Self
+pub fn syncforge::Action::with_idempotency_key(self, uuid::Uuid) -> Self
+pub fn syncforge::ActionId::clone(&self) -> syncforge::ActionId
+pub fn syncforge::ActionId::clone_into(&self, &mut T)
+pub fn syncforge::ActionId::cmp(&self, &syncforge::ActionId) -> core::cmp::Ordering
+pub fn syncforge::ActionId::eq(&self, &syncforge::ActionId) -> bool
+pub fn syncforge::ActionId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::ActionId::generate() -> Self
+pub fn syncforge::ActionId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn syncforge::ActionId::partial_cmp(&self, &syncforge::ActionId) -> core::option::Option<core::cmp::Ordering>
+pub fn syncforge::ActionId::timestamp_millis(&self) -> u64
+pub fn syncforge::ActionId::to_owned(&self) -> T
+pub fn syncforge::ActionId::to_string(&self) -> alloc::string::String
+pub fn syncforge::ActionId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::ActionResult::applied(syncforge::ActionId) -> Self
+pub fn syncforge::ActionResult::clone(&self) -> syncforge::ActionResult
+pub fn syncforge::ActionResult::clone_into(&self, &mut T)
+pub fn syncforge::ActionResult::conflict(syncforge::ActionId, syncforge::ConflictInfo) -> Self
+pub fn syncforge::ActionResult::duplicate(syncforge::ActionId) -> Self
+pub fn syncforge::ActionResult::eq(&self, &syncforge::ActionResult) -> bool
+pub fn syncforge::ActionResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::ActionResult::new(syncforge::ActionId, syncforge::ActionStatus) -> Self
+pub fn syncforge::ActionResult::rejected(syncforge::ActionId) -> Self
+pub fn syncforge::ActionResult::retry(syncforge::ActionId) -> Self
+pub fn syncforge::ActionResult::to_owned(&self) -> T
+pub fn syncforge::ActionResult::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::ActionResult::with_conflict(self, syncforge::ConflictInfo) -> Self
+pub fn syncforge::ActionResult::with_server_timestamp(self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> Self
+pub fn syncforge::ActionStatus::clone(&self) -> syncforge::ActionStatus
+pub fn syncforge::ActionStatus::clone_into(&self, &mut T)
+pub fn syncforge::ActionStatus::eq(&self, &syncforge::ActionStatus) -> bool
+pub fn syncforge::ActionStatus::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::ActionStatus::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn syncforge::ActionStatus::to_owned(&self) -> T
+pub fn syncforge::ActionStatus::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::Batch::clone(&self) -> syncforge::Batch
+pub fn syncforge::Batch::clone_into(&self, &mut T)
+pub fn syncforge::Batch::eq(&self, &syncforge::Batch) -> bool
+pub fn syncforge::Batch::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::Batch::into_actions(self) -> alloc::vec::Vec<syncforge::Action>
+pub fn syncforge::Batch::is_empty(&self) -> bool
+pub fn syncforge::Batch::iter(&self) -> core::slice::iter::Iter<'_, syncforge::Action>
+pub fn syncforge::Batch::len(&self) -> usize
+pub fn syncforge::Batch::new(alloc::vec::Vec<syncforge::Action>) -> Self
+pub fn syncforge::Batch::to_owned(&self) -> T
+pub fn syncforge::Batch::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::BatchResult::clone(&self) -> syncforge::BatchResult
+pub fn syncforge::BatchResult::clone_into(&self, &mut T)
+pub fn syncforge::BatchResult::conflicts(&self) -> usize
+pub fn syncforge::BatchResult::default() -> syncforge::BatchResult
+pub fn syncforge::BatchResult::eq(&self, &syncforge::BatchResult) -> bool
+pub fn syncforge::BatchResult::find(&self, syncforge::ActionId) -> core::option::Option<&syncforge::ActionResult>
+pub fn syncforge::BatchResult::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::BatchResult::from_results(alloc::vec::Vec<syncforge::ActionResult>) -> Self
+pub fn syncforge::BatchResult::into_results(self) -> alloc::vec::Vec<syncforge::ActionResult>
+pub fn syncforge::BatchResult::is_empty(&self) -> bool
+pub fn syncforge::BatchResult::len(&self) -> usize
+pub fn syncforge::BatchResult::new() -> Self
+pub fn syncforge::BatchResult::push(&mut self, syncforge::ActionResult)
+pub fn syncforge::BatchResult::to_owned(&self) -> T
+pub fn syncforge::BatchResult::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::ConflictInfo::clone(&self) -> syncforge::ConflictInfo
+pub fn syncforge::ConflictInfo::clone_into(&self, &mut T)
+pub fn syncforge::ConflictInfo::eq(&self, &syncforge::ConflictInfo) -> bool
+pub fn syncforge::ConflictInfo::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::ConflictInfo::new(&syncforge::Action, serde_json::value::Value, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> Self
+pub fn syncforge::ConflictInfo::to_owned(&self) -> T
+pub fn syncforge::ConflictInfo::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::ConflictInfo::with_resolution(self, syncforge::Resolution) -> Self
+pub fn syncforge::ConflictStrategy::clone(&self) -> syncforge::ConflictStrategy
+pub fn syncforge::ConflictStrategy::clone_into(&self, &mut T)
+pub fn syncforge::ConflictStrategy::custom(impl syncforge::CustomMerger + 'static) -> Self
+pub fn syncforge::ConflictStrategy::default() -> syncforge::ConflictStrategy
+pub fn syncforge::ConflictStrategy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::ConflictStrategy::resolve(&self, &syncforge::Action, &mut syncforge::ConflictInfo, chrono::Duration) -> core::result::Result<syncforge::TimestampDecision, syncforge::SyncError>
+pub fn syncforge::ConflictStrategy::to_owned(&self) -> T
+pub fn syncforge::ConflictStrategy::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::CustomMerger::resolve(&self, &syncforge::Action, core::option::Option<&serde_json::value::Value>) -> core::result::Result<syncforge::Resolution, syncforge::SyncError>
+pub fn syncforge::EntityType::as_ref(&self) -> &str
+pub fn syncforge::EntityType::as_str(&self) -> &str
+pub fn syncforge::EntityType::clone(&self) -> syncforge::EntityType
+pub fn syncforge::EntityType::clone_into(&self, &mut T)
+pub fn syncforge::EntityType::cmp(&self, &syncforge::EntityType) -> core::cmp::Ordering
+pub fn syncforge::EntityType::eq(&self, &syncforge::EntityType) -> bool
+pub fn syncforge::EntityType::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::EntityType::from(&str) -> Self
+pub fn syncforge::EntityType::from(alloc::string::String) -> Self
+pub fn syncforge::EntityType::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn syncforge::EntityType::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn syncforge::EntityType::partial_cmp(&self, &syncforge::EntityType) -> core::option::Option<core::cmp::Ordering>
+pub fn syncforge::EntityType::to_owned(&self) -> T
+pub fn syncforge::EntityType::to_string(&self) -> alloc::string::String
+pub fn syncforge::EntityType::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::MemoryStorage::append<'life0, 'async_trait>(&'life0 self, syncforge::Action) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::MemoryStorage::default() -> Self
+pub fn syncforge::MemoryStorage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::MemoryStorage::is_empty(&self) -> bool
+pub fn syncforge::MemoryStorage::len(&self) -> usize
+pub fn syncforge::MemoryStorage::mark_failed<'life0, 'async_trait>(&'life0 self, syncforge::ActionId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::MemoryStorage::mark_sent<'life0, 'async_trait>(&'life0 self, syncforge::ActionId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::MemoryStorage::new() -> Self
+pub fn syncforge::MemoryStorage::pending<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<syncforge::Action>, syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::MemoryStorage::record_attempt<'life0, 'async_trait>(&'life0 self, syncforge::ActionId, u32) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::MemoryStorage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::MockTransport::applied(&self) -> alloc::vec::Vec<syncforge::ActionId>
+pub fn syncforge::MockTransport::applied_count(&self) -> usize
+pub fn syncforge::MockTransport::calls(&self) -> usize
+pub fn syncforge::MockTransport::default() -> Self
+pub fn syncforge::MockTransport::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::MockTransport::is_seen(&self, syncforge::ActionId) -> bool
+pub fn syncforge::MockTransport::new() -> Self
+pub fn syncforge::MockTransport::script_action(&self, syncforge::ActionResult)
+pub fn syncforge::MockTransport::script_batch(&self, syncforge::BatchResult)
+pub fn syncforge::MockTransport::send<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 syncforge::Batch) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<syncforge::BatchResult, syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn syncforge::MockTransport::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::MockTransport::with_default(syncforge::ActionStatus) -> Self
+pub fn syncforge::Operation::clone(&self) -> syncforge::Operation
+pub fn syncforge::Operation::clone_into(&self, &mut T)
+pub fn syncforge::Operation::eq(&self, &syncforge::Operation) -> bool
+pub fn syncforge::Operation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::Operation::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn syncforge::Operation::to_owned(&self) -> T
+pub fn syncforge::Operation::to_string(&self) -> alloc::string::String
+pub fn syncforge::Operation::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::Resolution::clone(&self) -> syncforge::Resolution
+pub fn syncforge::Resolution::clone_into(&self, &mut T)
+pub fn syncforge::Resolution::eq(&self, &syncforge::Resolution) -> bool
+pub fn syncforge::Resolution::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::Resolution::to_owned(&self) -> T
+pub fn syncforge::Resolution::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::Storage::append<'life0, 'async_trait>(&'life0 self, syncforge::Action) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::Storage::mark_failed<'life0, 'async_trait>(&'life0 self, syncforge::ActionId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::Storage::mark_sent<'life0, 'async_trait>(&'life0 self, syncforge::ActionId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::Storage::pending<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<syncforge::Action>, syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::Storage::record_attempt<'life0, 'async_trait>(&'life0 self, syncforge::ActionId, u32) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn syncforge::SyncEngine::batch_size(&self) -> usize
+pub fn syncforge::SyncEngine::conflict(&self) -> &syncforge::ConflictStrategy
+pub fn syncforge::SyncEngine::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::SyncEngine::max_attempts(&self) -> u32
+pub fn syncforge::SyncEngine::new(alloc::sync::Arc<dyn syncforge::Storage>, alloc::sync::Arc<dyn syncforge::Transport>) -> Self
+pub fn syncforge::SyncEngine::retry_delay(u32) -> chrono::Duration
+pub fn syncforge::SyncEngine::timestamp_decision(&self, &syncforge::Action, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> syncforge::TimestampDecision
+pub fn syncforge::SyncEngine::tolerance(&self) -> chrono::Duration
+pub fn syncforge::SyncEngine::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::SyncEngine::with_batch_size(self, usize) -> Self
+pub fn syncforge::SyncEngine::with_conflict(self, syncforge::ConflictStrategy) -> Self
+pub fn syncforge::SyncEngine::with_max_attempts(self, u32) -> Self
+pub fn syncforge::SyncEngine::with_tolerance(self, chrono::Duration) -> Self
+pub fn syncforge::SyncError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::SyncError::to_string(&self) -> alloc::string::String
+pub fn syncforge::SyncError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::TimestampDecision::clone(&self) -> syncforge::TimestampDecision
+pub fn syncforge::TimestampDecision::clone_into(&self, &mut T)
+pub fn syncforge::TimestampDecision::effective_client_timestamp(&self) -> chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub fn syncforge::TimestampDecision::eq(&self, &syncforge::TimestampDecision) -> bool
+pub fn syncforge::TimestampDecision::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::TimestampDecision::later(&self) -> syncforge::Resolution
+pub fn syncforge::TimestampDecision::preferred_timestamp(&self) -> chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub fn syncforge::TimestampDecision::to_owned(&self) -> T
+pub fn syncforge::TimestampDecision::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::TimestampVerdict::clone(&self) -> syncforge::TimestampVerdict
+pub fn syncforge::TimestampVerdict::clone_into(&self, &mut T)
+pub fn syncforge::TimestampVerdict::eq(&self, &syncforge::TimestampVerdict) -> bool
+pub fn syncforge::TimestampVerdict::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn syncforge::TimestampVerdict::to_owned(&self) -> T
+pub fn syncforge::TimestampVerdict::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn syncforge::Transport::send<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 syncforge::Batch) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<syncforge::BatchResult, syncforge::SyncError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn syncforge::decide(chrono::datetime::DateTime<chrono::offset::utc::Utc>, chrono::datetime::DateTime<chrono::offset::utc::Utc>, chrono::Duration) -> syncforge::TimestampDecision
+pub mod syncforge
+pub struct syncforge::Action
+pub struct syncforge::ActionId(_)
+pub struct syncforge::ActionResult
+pub struct syncforge::Batch
+pub struct syncforge::BatchResult
+pub struct syncforge::ConflictInfo
+pub struct syncforge::EntityType(_)
+pub struct syncforge::MemoryStorage
+pub struct syncforge::MockTransport
+pub struct syncforge::SyncEngine
+pub struct syncforge::TimestampDecision
+pub syncforge::Action::attempts: u32
+pub syncforge::Action::client_timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::Action::entity: syncforge::EntityType
+pub syncforge::Action::id: syncforge::ActionId
+pub syncforge::Action::idempotency_key: uuid::Uuid
+pub syncforge::Action::operation: syncforge::Operation
+pub syncforge::Action::payload: serde_json::value::Value
+pub syncforge::ActionResult::action_id: syncforge::ActionId
+pub syncforge::ActionResult::conflict: core::option::Option<syncforge::ConflictInfo>
+pub syncforge::ActionResult::server_timestamp: core::option::Option<chrono::datetime::DateTime<chrono::offset::utc::Utc>>
+pub syncforge::ActionResult::status: syncforge::ActionStatus
+pub syncforge::ActionStatus::Applied
+pub syncforge::ActionStatus::Conflict
+pub syncforge::ActionStatus::Duplicate
+pub syncforge::ActionStatus::Rejected
+pub syncforge::ActionStatus::Retry
+pub syncforge::Batch::actions: alloc::vec::Vec<syncforge::Action>
+pub syncforge::BatchResult::results: alloc::vec::Vec<syncforge::ActionResult>
+pub syncforge::ConflictInfo::client_timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::ConflictInfo::client_value: serde_json::value::Value
+pub syncforge::ConflictInfo::entity: syncforge::EntityType
+pub syncforge::ConflictInfo::resolution: syncforge::Resolution
+pub syncforge::ConflictInfo::server_timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::ConflictInfo::server_value: serde_json::value::Value
+pub syncforge::ConflictStrategy::ClientWins
+pub syncforge::ConflictStrategy::Custom(alloc::sync::Arc<dyn syncforge::CustomMerger>)
+pub syncforge::ConflictStrategy::LastWriteWins
+pub syncforge::ConflictStrategy::ServerWins
+pub syncforge::Operation::Create
+pub syncforge::Operation::Delete
+pub syncforge::Operation::Update
+pub syncforge::Resolution::Client
+pub syncforge::Resolution::Merged(serde_json::value::Value)
+pub syncforge::Resolution::Server
+pub syncforge::SyncError::Config(alloc::string::String)
+pub syncforge::SyncError::DuplicateAction(alloc::string::String)
+pub syncforge::SyncError::InvalidAction(alloc::string::String)
+pub syncforge::SyncError::InvalidConflict(alloc::string::String)
+pub syncforge::SyncError::InvalidState(alloc::string::String)
+pub syncforge::SyncError::MissingResult(alloc::string::String)
+pub syncforge::SyncError::NotFound(alloc::string::String)
+pub syncforge::SyncError::Storage(alloc::string::String)
+pub syncforge::SyncError::Transport(alloc::string::String)
+pub syncforge::TimestampDecision::client_timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::TimestampDecision::server_timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::TimestampDecision::skew: chrono::Duration
+pub syncforge::TimestampDecision::tolerance: chrono::Duration
+pub syncforge::TimestampDecision::verdict: syncforge::TimestampVerdict
+pub syncforge::TimestampDecision::within_tolerance: bool
+pub syncforge::TimestampVerdict::Accepted
+pub syncforge::TimestampVerdict::Clamped
+pub syncforge::TimestampVerdict::Clamped::skew: chrono::Duration
+pub syncforge::TimestampVerdict::Clamped::timestamp: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub syncforge::TimestampVerdict::Rejected
+pub syncforge::TimestampVerdict::Rejected::skew: chrono::Duration
+pub trait syncforge::CustomMerger: core::marker::Send + core::marker::Sync
+pub trait syncforge::Storage: core::marker::Send + core::marker::Sync
+pub trait syncforge::Transport: core::marker::Send + core::marker::Sync
+pub unsafe fn syncforge::Action::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::ActionId::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::ActionResult::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::ActionStatus::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::Batch::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::BatchResult::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::ConflictInfo::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::ConflictStrategy::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::EntityType::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::Operation::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::Resolution::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::TimestampDecision::clone_to_uninit(&self, *mut u8)
+pub unsafe fn syncforge::TimestampVerdict::clone_to_uninit(&self, *mut u8)

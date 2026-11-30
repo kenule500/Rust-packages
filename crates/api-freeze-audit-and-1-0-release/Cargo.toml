@@ -1,0 +1,39 @@
+[package]
+name = "api-freeze-audit-and-1-0-release"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+description = "Acceptance tests for the 1.0 API freeze, the stability policy, and release readiness (AC-001..AC-018)."
+
+# The package exists only for its acceptance tests: no library beyond the empty
+# shell in src/, and no runtime dependencies.
+[dependencies]
+
+[dev-dependencies]
+serde_json = "1.0.140"
+
+# Cargo only discovers integration tests directly under tests/, while the
+# repository convention nests them under a folder named after the feature.
+# Declaring each target by path satisfies both.
+[[test]]
+name = "inventory"
+path = "tests/api-freeze-audit-and-1-0-release/inventory.rs"
+
+[[test]]
+name = "stability"
+path = "tests/api-freeze-audit-and-1-0-release/stability.rs"
+
+[[test]]
+name = "versions"
+path = "tests/api-freeze-audit-and-1-0-release/versions.rs"
+
+[[test]]
+name = "enforcement"
+path = "tests/api-freeze-audit-and-1-0-release/enforcement.rs"
+
+[[test]]
+name = "security_surface"
+path = "tests/api-freeze-audit-and-1-0-release/security_surface.rs"

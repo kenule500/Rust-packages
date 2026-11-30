@@ -27,7 +27,7 @@ fn ac_035_dependency_tree_has_no_network_filesystem_or_async_runtime() {
             .trim()
             .trim_matches('"');
         assert!(
-            matches!(name, "serde" | "winnow" | "indexmap"),
+            matches!(name, "serde" | "indexmap"),
             "unexpected dependency: {name}"
         );
     }
@@ -79,7 +79,7 @@ fn ac_036_features_are_additive_and_yaml_is_independent_of_diag() {
     assert_contains(&manifest, "default = []", "feature defaults");
     assert_contains(
         &manifest,
-        "yaml = [\"dep:serde\", \"dep:winnow\", \"dep:indexmap\"]",
+        "yaml = [\"dep:serde\", \"dep:indexmap\"]",
         "yaml feature",
     );
     assert_contains(&manifest, "diag = []", "diag feature");

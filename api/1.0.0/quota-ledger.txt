@@ -1,0 +1,695 @@
+#[non_exhaustive] pub enum quota_ledger::QuotaError
+impl core::clone::Clone for quota_ledger::Budget
+impl core::clone::Clone for quota_ledger::ExhaustionPolicy
+impl core::clone::Clone for quota_ledger::Metric
+impl core::clone::Clone for quota_ledger::Period
+impl core::clone::Clone for quota_ledger::QuotaExceeded
+impl core::clone::Clone for quota_ledger::QuotaKey
+impl core::clone::Clone for quota_ledger::Reservation
+impl core::clone::Clone for quota_ledger::ReservationId
+impl core::clone::Clone for quota_ledger::ReserveOutcome
+impl core::clone::Clone for quota_ledger::ReserveRequest
+impl core::clone::Clone for quota_ledger::Usage
+impl core::clone::Clone for quota_ledger::Window
+impl core::clone::Clone for quota_ledger::postgres::PostgresQuotaStore
+impl core::clone::Clone for quota_ledger::redis::RedisQuotaStore
+impl core::cmp::Eq for quota_ledger::Budget
+impl core::cmp::Eq for quota_ledger::ExhaustionPolicy
+impl core::cmp::Eq for quota_ledger::Metric
+impl core::cmp::Eq for quota_ledger::Period
+impl core::cmp::Eq for quota_ledger::QuotaExceeded
+impl core::cmp::Eq for quota_ledger::QuotaKey
+impl core::cmp::Eq for quota_ledger::Reservation
+impl core::cmp::Eq for quota_ledger::ReservationId
+impl core::cmp::Eq for quota_ledger::ReserveOutcome
+impl core::cmp::Eq for quota_ledger::ReserveRequest
+impl core::cmp::Eq for quota_ledger::Usage
+impl core::cmp::Eq for quota_ledger::Window
+impl core::cmp::PartialEq for quota_ledger::Budget
+impl core::cmp::PartialEq for quota_ledger::ExhaustionPolicy
+impl core::cmp::PartialEq for quota_ledger::Metric
+impl core::cmp::PartialEq for quota_ledger::Period
+impl core::cmp::PartialEq for quota_ledger::QuotaExceeded
+impl core::cmp::PartialEq for quota_ledger::QuotaKey
+impl core::cmp::PartialEq for quota_ledger::Reservation
+impl core::cmp::PartialEq for quota_ledger::ReservationId
+impl core::cmp::PartialEq for quota_ledger::ReserveOutcome
+impl core::cmp::PartialEq for quota_ledger::ReserveRequest
+impl core::cmp::PartialEq for quota_ledger::Usage
+impl core::cmp::PartialEq for quota_ledger::Window
+impl core::default::Default for quota_ledger::MemoryQuotaStore
+impl core::error::Error for quota_ledger::QuotaError
+impl core::fmt::Debug for quota_ledger::Budget
+impl core::fmt::Debug for quota_ledger::ExhaustionPolicy
+impl core::fmt::Debug for quota_ledger::MemoryQuotaStore
+impl core::fmt::Debug for quota_ledger::Metric
+impl core::fmt::Debug for quota_ledger::Period
+impl core::fmt::Debug for quota_ledger::QuotaError
+impl core::fmt::Debug for quota_ledger::QuotaExceeded
+impl core::fmt::Debug for quota_ledger::QuotaKey
+impl core::fmt::Debug for quota_ledger::Reservation
+impl core::fmt::Debug for quota_ledger::ReservationId
+impl core::fmt::Debug for quota_ledger::ReserveOutcome
+impl core::fmt::Debug for quota_ledger::ReserveRequest
+impl core::fmt::Debug for quota_ledger::Usage
+impl core::fmt::Debug for quota_ledger::Window
+impl core::fmt::Debug for quota_ledger::postgres::PostgresQuotaStore
+impl core::fmt::Debug for quota_ledger::redis::RedisQuotaStore
+impl core::fmt::Display for quota_ledger::Metric
+impl core::fmt::Display for quota_ledger::QuotaError
+impl core::fmt::Display for quota_ledger::ReservationId
+impl core::hash::Hash for quota_ledger::Metric
+impl core::hash::Hash for quota_ledger::QuotaKey
+impl core::hash::Hash for quota_ledger::ReservationId
+impl core::marker::Copy for quota_ledger::ExhaustionPolicy
+impl core::marker::Copy for quota_ledger::Metric
+impl core::marker::Copy for quota_ledger::Period
+impl core::marker::Copy for quota_ledger::QuotaKey
+impl core::marker::Copy for quota_ledger::ReservationId
+impl core::marker::Copy for quota_ledger::Usage
+impl core::marker::Copy for quota_ledger::Window
+impl core::marker::Freeze for quota_ledger::Budget
+impl core::marker::Freeze for quota_ledger::ExhaustionPolicy
+impl core::marker::Freeze for quota_ledger::Metric
+impl core::marker::Freeze for quota_ledger::Period
+impl core::marker::Freeze for quota_ledger::QuotaError
+impl core::marker::Freeze for quota_ledger::QuotaExceeded
+impl core::marker::Freeze for quota_ledger::QuotaKey
+impl core::marker::Freeze for quota_ledger::Reservation
+impl core::marker::Freeze for quota_ledger::ReservationId
+impl core::marker::Freeze for quota_ledger::ReserveOutcome
+impl core::marker::Freeze for quota_ledger::ReserveRequest
+impl core::marker::Freeze for quota_ledger::Usage
+impl core::marker::Freeze for quota_ledger::Window
+impl core::marker::Freeze for quota_ledger::postgres::PostgresQuotaStore
+impl core::marker::Freeze for quota_ledger::redis::RedisQuotaStore
+impl core::marker::Send for quota_ledger::Budget
+impl core::marker::Send for quota_ledger::ExhaustionPolicy
+impl core::marker::Send for quota_ledger::MemoryQuotaStore
+impl core::marker::Send for quota_ledger::Metric
+impl core::marker::Send for quota_ledger::Period
+impl core::marker::Send for quota_ledger::QuotaError
+impl core::marker::Send for quota_ledger::QuotaExceeded
+impl core::marker::Send for quota_ledger::QuotaKey
+impl core::marker::Send for quota_ledger::Reservation
+impl core::marker::Send for quota_ledger::ReservationId
+impl core::marker::Send for quota_ledger::ReserveOutcome
+impl core::marker::Send for quota_ledger::ReserveRequest
+impl core::marker::Send for quota_ledger::Usage
+impl core::marker::Send for quota_ledger::Window
+impl core::marker::Send for quota_ledger::postgres::PostgresQuotaStore
+impl core::marker::Send for quota_ledger::redis::RedisQuotaStore
+impl core::marker::StructuralPartialEq for quota_ledger::Budget
+impl core::marker::StructuralPartialEq for quota_ledger::ExhaustionPolicy
+impl core::marker::StructuralPartialEq for quota_ledger::Metric
+impl core::marker::StructuralPartialEq for quota_ledger::Period
+impl core::marker::StructuralPartialEq for quota_ledger::QuotaExceeded
+impl core::marker::StructuralPartialEq for quota_ledger::QuotaKey
+impl core::marker::StructuralPartialEq for quota_ledger::Reservation
+impl core::marker::StructuralPartialEq for quota_ledger::ReservationId
+impl core::marker::StructuralPartialEq for quota_ledger::ReserveOutcome
+impl core::marker::StructuralPartialEq for quota_ledger::ReserveRequest
+impl core::marker::StructuralPartialEq for quota_ledger::Usage
+impl core::marker::StructuralPartialEq for quota_ledger::Window
+impl core::marker::Sync for quota_ledger::Budget
+impl core::marker::Sync for quota_ledger::ExhaustionPolicy
+impl core::marker::Sync for quota_ledger::MemoryQuotaStore
+impl core::marker::Sync for quota_ledger::Metric
+impl core::marker::Sync for quota_ledger::Period
+impl core::marker::Sync for quota_ledger::QuotaError
+impl core::marker::Sync for quota_ledger::QuotaExceeded
+impl core::marker::Sync for quota_ledger::QuotaKey
+impl core::marker::Sync for quota_ledger::Reservation
+impl core::marker::Sync for quota_ledger::ReservationId
+impl core::marker::Sync for quota_ledger::ReserveOutcome
+impl core::marker::Sync for quota_ledger::ReserveRequest
+impl core::marker::Sync for quota_ledger::Usage
+impl core::marker::Sync for quota_ledger::Window
+impl core::marker::Sync for quota_ledger::postgres::PostgresQuotaStore
+impl core::marker::Sync for quota_ledger::redis::RedisQuotaStore
+impl core::marker::Unpin for quota_ledger::Budget
+impl core::marker::Unpin for quota_ledger::ExhaustionPolicy
+impl core::marker::Unpin for quota_ledger::MemoryQuotaStore
+impl core::marker::Unpin for quota_ledger::Metric
+impl core::marker::Unpin for quota_ledger::Period
+impl core::marker::Unpin for quota_ledger::QuotaError
+impl core::marker::Unpin for quota_ledger::QuotaExceeded
+impl core::marker::Unpin for quota_ledger::QuotaKey
+impl core::marker::Unpin for quota_ledger::Reservation
+impl core::marker::Unpin for quota_ledger::ReservationId
+impl core::marker::Unpin for quota_ledger::ReserveOutcome
+impl core::marker::Unpin for quota_ledger::ReserveRequest
+impl core::marker::Unpin for quota_ledger::Usage
+impl core::marker::Unpin for quota_ledger::Window
+impl core::marker::Unpin for quota_ledger::postgres::PostgresQuotaStore
+impl core::marker::Unpin for quota_ledger::redis::RedisQuotaStore
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Budget
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::ExhaustionPolicy
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::MemoryQuotaStore
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Metric
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Period
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::QuotaError
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::QuotaExceeded
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::QuotaKey
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Reservation
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::ReservationId
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::ReserveOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::ReserveRequest
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Usage
+impl core::panic::unwind_safe::RefUnwindSafe for quota_ledger::Window
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Budget
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::ExhaustionPolicy
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::MemoryQuotaStore
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Metric
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Period
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::QuotaError
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::QuotaExceeded
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::QuotaKey
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Reservation
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::ReservationId
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::ReserveOutcome
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::ReserveRequest
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Usage
+impl core::panic::unwind_safe::UnwindSafe for quota_ledger::Window
+impl quota_ledger::Budget
+impl quota_ledger::MemoryQuotaStore
+impl quota_ledger::Metric
+impl quota_ledger::QuotaKey
+impl quota_ledger::QuotaStore for quota_ledger::MemoryQuotaStore
+impl quota_ledger::QuotaStore for quota_ledger::postgres::PostgresQuotaStore
+impl quota_ledger::QuotaStore for quota_ledger::redis::RedisQuotaStore
+impl quota_ledger::ReservationId
+impl quota_ledger::ReserveOutcome
+impl quota_ledger::ReserveRequest
+impl quota_ledger::Window
+impl quota_ledger::postgres::PostgresQuotaStore
+impl quota_ledger::redis::RedisQuotaStore
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Budget where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::ExhaustionPolicy where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Metric where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Period where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::QuotaExceeded where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::QuotaKey where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Reservation where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::ReservationId where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::ReserveOutcome where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::ReserveRequest where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Usage where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for quota_ledger::Window where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Budget where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::ExhaustionPolicy where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Metric where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Period where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::QuotaExceeded where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::QuotaKey where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Reservation where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::ReservationId where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::ReserveOutcome where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::ReserveRequest where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Usage where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for quota_ledger::Window where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Budget where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::ExhaustionPolicy where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::MemoryQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Metric where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Period where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::QuotaError where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::QuotaExceeded where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::QuotaKey where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Reservation where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::ReservationId where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::ReserveOutcome where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::ReserveRequest where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Usage where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::Window where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::postgres::PostgresQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Initialized, zerocopy::pointer::invariant::Initialized> for quota_ledger::redis::RedisQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Budget where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::ExhaustionPolicy where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::MemoryQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Metric where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Period where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::QuotaError where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::QuotaExceeded where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::QuotaKey where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Reservation where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::ReservationId where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::ReserveOutcome where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::ReserveRequest where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Usage where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::Window where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::postgres::PostgresQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<ST, DT> zerocopy::pointer::invariant::CastableFrom<ST, zerocopy::pointer::invariant::Uninit, zerocopy::pointer::invariant::Uninit> for quota_ledger::redis::RedisQuotaStore where ST: ?core::marker::Sized, DT: ?core::marker::Sized
+impl<T> alloc::borrow::ToOwned for quota_ledger::Budget where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::ExhaustionPolicy where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::Metric where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::Period where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::QuotaExceeded where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::QuotaKey where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::Reservation where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::ReservationId where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::ReserveOutcome where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::ReserveRequest where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::Usage where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::Window where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::postgres::PostgresQuotaStore where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for quota_ledger::redis::RedisQuotaStore where T: core::clone::Clone
+impl<T> alloc::string::ToString for quota_ledger::Metric where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for quota_ledger::QuotaError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for quota_ledger::ReservationId where T: core::fmt::Display + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Budget where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::ExhaustionPolicy where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::MemoryQuotaStore where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Metric where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Period where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::QuotaError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::QuotaExceeded where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::QuotaKey where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Reservation where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::ReservationId where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::ReserveOutcome where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::ReserveRequest where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Usage where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::Window where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::postgres::PostgresQuotaStore where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for quota_ledger::redis::RedisQuotaStore where T: 'static + ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Budget where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::ExhaustionPolicy where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::MemoryQuotaStore where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Metric where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Period where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::QuotaError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::QuotaExceeded where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::QuotaKey where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Reservation where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::ReservationId where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::ReserveOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::ReserveRequest where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Usage where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::Window where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::postgres::PostgresQuotaStore where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for quota_ledger::redis::RedisQuotaStore where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Budget where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::ExhaustionPolicy where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::MemoryQuotaStore where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Metric where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Period where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::QuotaError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::QuotaExceeded where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::QuotaKey where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Reservation where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::ReservationId where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::ReserveOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::ReserveRequest where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Usage where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::Window where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::postgres::PostgresQuotaStore where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for quota_ledger::redis::RedisQuotaStore where T: ?core::marker::Sized
+impl<T> core::clone::CloneToUninit for quota_ledger::Budget where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::ExhaustionPolicy where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::Metric where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::Period where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::QuotaExceeded where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::QuotaKey where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::Reservation where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::ReservationId where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::ReserveOutcome where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::ReserveRequest where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::Usage where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::Window where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::postgres::PostgresQuotaStore where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for quota_ledger::redis::RedisQuotaStore where T: core::clone::Clone
+impl<T> either::into_either::IntoEither for quota_ledger::Budget
+impl<T> either::into_either::IntoEither for quota_ledger::ExhaustionPolicy
+impl<T> either::into_either::IntoEither for quota_ledger::MemoryQuotaStore
+impl<T> either::into_either::IntoEither for quota_ledger::Metric
+impl<T> either::into_either::IntoEither for quota_ledger::Period
+impl<T> either::into_either::IntoEither for quota_ledger::QuotaError
+impl<T> either::into_either::IntoEither for quota_ledger::QuotaExceeded
+impl<T> either::into_either::IntoEither for quota_ledger::QuotaKey
+impl<T> either::into_either::IntoEither for quota_ledger::Reservation
+impl<T> either::into_either::IntoEither for quota_ledger::ReservationId
+impl<T> either::into_either::IntoEither for quota_ledger::ReserveOutcome
+impl<T> either::into_either::IntoEither for quota_ledger::ReserveRequest
+impl<T> either::into_either::IntoEither for quota_ledger::Usage
+impl<T> either::into_either::IntoEither for quota_ledger::Window
+impl<T> either::into_either::IntoEither for quota_ledger::postgres::PostgresQuotaStore
+impl<T> either::into_either::IntoEither for quota_ledger::redis::RedisQuotaStore
+impl<T> tracing::instrument::Instrument for quota_ledger::Budget
+impl<T> tracing::instrument::Instrument for quota_ledger::ExhaustionPolicy
+impl<T> tracing::instrument::Instrument for quota_ledger::MemoryQuotaStore
+impl<T> tracing::instrument::Instrument for quota_ledger::Metric
+impl<T> tracing::instrument::Instrument for quota_ledger::Period
+impl<T> tracing::instrument::Instrument for quota_ledger::QuotaError
+impl<T> tracing::instrument::Instrument for quota_ledger::QuotaExceeded
+impl<T> tracing::instrument::Instrument for quota_ledger::QuotaKey
+impl<T> tracing::instrument::Instrument for quota_ledger::Reservation
+impl<T> tracing::instrument::Instrument for quota_ledger::ReservationId
+impl<T> tracing::instrument::Instrument for quota_ledger::ReserveOutcome
+impl<T> tracing::instrument::Instrument for quota_ledger::ReserveRequest
+impl<T> tracing::instrument::Instrument for quota_ledger::Usage
+impl<T> tracing::instrument::Instrument for quota_ledger::Window
+impl<T> tracing::instrument::Instrument for quota_ledger::postgres::PostgresQuotaStore
+impl<T> tracing::instrument::Instrument for quota_ledger::redis::RedisQuotaStore
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Budget
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::ExhaustionPolicy
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::MemoryQuotaStore
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Metric
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Period
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::QuotaError
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::QuotaExceeded
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::QuotaKey
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Reservation
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::ReservationId
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::ReserveOutcome
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::ReserveRequest
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Usage
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::Window
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::postgres::PostgresQuotaStore
+impl<T> tracing::instrument::WithSubscriber for quota_ledger::redis::RedisQuotaStore
+impl<T> typenum::type_operators::Same for quota_ledger::Budget
+impl<T> typenum::type_operators::Same for quota_ledger::ExhaustionPolicy
+impl<T> typenum::type_operators::Same for quota_ledger::MemoryQuotaStore
+impl<T> typenum::type_operators::Same for quota_ledger::Metric
+impl<T> typenum::type_operators::Same for quota_ledger::Period
+impl<T> typenum::type_operators::Same for quota_ledger::QuotaError
+impl<T> typenum::type_operators::Same for quota_ledger::QuotaExceeded
+impl<T> typenum::type_operators::Same for quota_ledger::QuotaKey
+impl<T> typenum::type_operators::Same for quota_ledger::Reservation
+impl<T> typenum::type_operators::Same for quota_ledger::ReservationId
+impl<T> typenum::type_operators::Same for quota_ledger::ReserveOutcome
+impl<T> typenum::type_operators::Same for quota_ledger::ReserveRequest
+impl<T> typenum::type_operators::Same for quota_ledger::Usage
+impl<T> typenum::type_operators::Same for quota_ledger::Window
+impl<T> typenum::type_operators::Same for quota_ledger::postgres::PostgresQuotaStore
+impl<T> typenum::type_operators::Same for quota_ledger::redis::RedisQuotaStore
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Budget where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::ExhaustionPolicy where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::MemoryQuotaStore where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Metric where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Period where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::QuotaError where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::QuotaExceeded where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::QuotaKey where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Reservation where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::ReservationId where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::ReserveOutcome where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::ReserveRequest where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Usage where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::Window where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::postgres::PostgresQuotaStore where T: ?core::marker::Sized
+impl<T> zerocopy::pointer::invariant::Read<zerocopy::pointer::invariant::Exclusive, zerocopy::pointer::invariant::BecauseExclusive> for quota_ledger::redis::RedisQuotaStore where T: ?core::marker::Sized
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Budget where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::ExhaustionPolicy where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::MemoryQuotaStore where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Metric where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Period where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::QuotaError where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::QuotaExceeded where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::QuotaKey where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Reservation where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::ReservationId where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::ReserveOutcome where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::ReserveRequest where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Usage where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::Window where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::postgres::PostgresQuotaStore where V: ppv_lite86::types::MultiLane<T>
+impl<V, T> ppv_lite86::types::VZip<V> for quota_ledger::redis::RedisQuotaStore where V: ppv_lite86::types::MultiLane<T>
+pub async fn quota_ledger::postgres::PostgresQuotaStore::apply_schema(&self) -> core::result::Result<(), quota_ledger::QuotaError>
+pub async fn quota_ledger::postgres::PostgresQuotaStore::connect(&str) -> core::result::Result<Self, quota_ledger::QuotaError>
+pub async fn quota_ledger::postgres::PostgresQuotaStore::connect_insecure_for_tests(&str) -> core::result::Result<Self, quota_ledger::QuotaError>
+pub async fn quota_ledger::postgres::PostgresQuotaStore::reclaim_expired(&self) -> core::result::Result<usize, quota_ledger::QuotaError>
+pub async fn quota_ledger::redis::RedisQuotaStore::connect(&str) -> core::result::Result<Self, quota_ledger::QuotaError>
+pub const fn quota_ledger::Budget::new(platform_core::id::TenantId, platform_core::id::ProviderId, quota_ledger::Metric, u64, quota_ledger::Window, quota_ledger::ExhaustionPolicy) -> Self
+pub const fn quota_ledger::Metric::as_str(&self) -> &'static str
+pub const fn quota_ledger::Metric::new(&'static str) -> Self
+pub const fn quota_ledger::QuotaKey::new(platform_core::id::TenantId, platform_core::id::ProviderId, quota_ledger::Metric, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> Self
+pub const fn quota_ledger::ReservationId::as_uuid(&self) -> &uuid::Uuid
+pub const fn quota_ledger::ReservationId::from_uuid(uuid::Uuid) -> Self
+pub const fn quota_ledger::Window::fixed(quota_ledger::Period, chrono::offset::fixed::FixedOffset) -> Self
+pub const fn quota_ledger::Window::rolling(chrono::Duration) -> Self
+pub const quota_ledger::VERSION: &str
+pub enum quota_ledger::ExhaustionPolicy
+pub enum quota_ledger::Period
+pub enum quota_ledger::ReserveOutcome
+pub enum quota_ledger::Window
+pub fn quota_ledger::Budget::clone(&self) -> quota_ledger::Budget
+pub fn quota_ledger::Budget::clone_into(&self, &mut T)
+pub fn quota_ledger::Budget::eq(&self, &quota_ledger::Budget) -> bool
+pub fn quota_ledger::Budget::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Budget::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Budget::to_owned(&self) -> T
+pub fn quota_ledger::Budget::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Budget::vzip(self) -> V
+pub fn quota_ledger::ExhaustionPolicy::clone(&self) -> quota_ledger::ExhaustionPolicy
+pub fn quota_ledger::ExhaustionPolicy::clone_into(&self, &mut T)
+pub fn quota_ledger::ExhaustionPolicy::eq(&self, &quota_ledger::ExhaustionPolicy) -> bool
+pub fn quota_ledger::ExhaustionPolicy::equivalent(&self, &K) -> bool
+pub fn quota_ledger::ExhaustionPolicy::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::ExhaustionPolicy::to_owned(&self) -> T
+pub fn quota_ledger::ExhaustionPolicy::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::ExhaustionPolicy::vzip(self) -> V
+pub fn quota_ledger::MemoryQuotaStore::commit<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::MemoryQuotaStore::default() -> quota_ledger::MemoryQuotaStore
+pub fn quota_ledger::MemoryQuotaStore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::MemoryQuotaStore::is_empty(&self) -> bool
+pub fn quota_ledger::MemoryQuotaStore::len(&self) -> usize
+pub fn quota_ledger::MemoryQuotaStore::new() -> Self
+pub fn quota_ledger::MemoryQuotaStore::reclaim_expired(&self) -> usize
+pub fn quota_ledger::MemoryQuotaStore::release<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::MemoryQuotaStore::reserve<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::ReserveRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::ReserveOutcome, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::MemoryQuotaStore::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::MemoryQuotaStore::usage<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::QuotaKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::Usage, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::MemoryQuotaStore::vzip(self) -> V
+pub fn quota_ledger::Metric::clone(&self) -> quota_ledger::Metric
+pub fn quota_ledger::Metric::clone_into(&self, &mut T)
+pub fn quota_ledger::Metric::eq(&self, &quota_ledger::Metric) -> bool
+pub fn quota_ledger::Metric::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Metric::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Metric::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn quota_ledger::Metric::to_owned(&self) -> T
+pub fn quota_ledger::Metric::to_string(&self) -> alloc::string::String
+pub fn quota_ledger::Metric::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Metric::vzip(self) -> V
+pub fn quota_ledger::Period::clone(&self) -> quota_ledger::Period
+pub fn quota_ledger::Period::clone_into(&self, &mut T)
+pub fn quota_ledger::Period::eq(&self, &quota_ledger::Period) -> bool
+pub fn quota_ledger::Period::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Period::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Period::to_owned(&self) -> T
+pub fn quota_ledger::Period::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Period::vzip(self) -> V
+pub fn quota_ledger::QuotaError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::QuotaError::to_string(&self) -> alloc::string::String
+pub fn quota_ledger::QuotaError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::QuotaError::vzip(self) -> V
+pub fn quota_ledger::QuotaExceeded::clone(&self) -> quota_ledger::QuotaExceeded
+pub fn quota_ledger::QuotaExceeded::clone_into(&self, &mut T)
+pub fn quota_ledger::QuotaExceeded::eq(&self, &quota_ledger::QuotaExceeded) -> bool
+pub fn quota_ledger::QuotaExceeded::equivalent(&self, &K) -> bool
+pub fn quota_ledger::QuotaExceeded::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::QuotaExceeded::to_owned(&self) -> T
+pub fn quota_ledger::QuotaExceeded::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::QuotaExceeded::vzip(self) -> V
+pub fn quota_ledger::QuotaKey::clone(&self) -> quota_ledger::QuotaKey
+pub fn quota_ledger::QuotaKey::clone_into(&self, &mut T)
+pub fn quota_ledger::QuotaKey::eq(&self, &quota_ledger::QuotaKey) -> bool
+pub fn quota_ledger::QuotaKey::equivalent(&self, &K) -> bool
+pub fn quota_ledger::QuotaKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::QuotaKey::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn quota_ledger::QuotaKey::to_owned(&self) -> T
+pub fn quota_ledger::QuotaKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::QuotaKey::vzip(self) -> V
+pub fn quota_ledger::QuotaStore::commit<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::QuotaStore::release<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::QuotaStore::reserve<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::ReserveRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::ReserveOutcome, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::QuotaStore::usage<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::QuotaKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::Usage, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::Reservation::clone(&self) -> quota_ledger::Reservation
+pub fn quota_ledger::Reservation::clone_into(&self, &mut T)
+pub fn quota_ledger::Reservation::eq(&self, &quota_ledger::Reservation) -> bool
+pub fn quota_ledger::Reservation::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Reservation::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Reservation::to_owned(&self) -> T
+pub fn quota_ledger::Reservation::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Reservation::vzip(self) -> V
+pub fn quota_ledger::ReservationId::clone(&self) -> quota_ledger::ReservationId
+pub fn quota_ledger::ReservationId::clone_into(&self, &mut T)
+pub fn quota_ledger::ReservationId::eq(&self, &quota_ledger::ReservationId) -> bool
+pub fn quota_ledger::ReservationId::equivalent(&self, &K) -> bool
+pub fn quota_ledger::ReservationId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::ReservationId::generate() -> Self
+pub fn quota_ledger::ReservationId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn quota_ledger::ReservationId::to_owned(&self) -> T
+pub fn quota_ledger::ReservationId::to_string(&self) -> alloc::string::String
+pub fn quota_ledger::ReservationId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::ReservationId::vzip(self) -> V
+pub fn quota_ledger::ReserveOutcome::clone(&self) -> quota_ledger::ReserveOutcome
+pub fn quota_ledger::ReserveOutcome::clone_into(&self, &mut T)
+pub fn quota_ledger::ReserveOutcome::eq(&self, &quota_ledger::ReserveOutcome) -> bool
+pub fn quota_ledger::ReserveOutcome::equivalent(&self, &K) -> bool
+pub fn quota_ledger::ReserveOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::ReserveOutcome::is_allowed(&self) -> bool
+pub fn quota_ledger::ReserveOutcome::reservation(&self) -> core::option::Option<&quota_ledger::Reservation>
+pub fn quota_ledger::ReserveOutcome::to_owned(&self) -> T
+pub fn quota_ledger::ReserveOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::ReserveOutcome::vzip(self) -> V
+pub fn quota_ledger::ReserveRequest::clone(&self) -> quota_ledger::ReserveRequest
+pub fn quota_ledger::ReserveRequest::clone_into(&self, &mut T)
+pub fn quota_ledger::ReserveRequest::eq(&self, &quota_ledger::ReserveRequest) -> bool
+pub fn quota_ledger::ReserveRequest::equivalent(&self, &K) -> bool
+pub fn quota_ledger::ReserveRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::ReserveRequest::new(quota_ledger::Budget, u64) -> Self
+pub fn quota_ledger::ReserveRequest::to_owned(&self) -> T
+pub fn quota_ledger::ReserveRequest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::ReserveRequest::vzip(self) -> V
+pub fn quota_ledger::ReserveRequest::with_idempotency_key(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn quota_ledger::ReserveRequest::with_ttl(self, chrono::Duration) -> Self
+pub fn quota_ledger::Usage::clone(&self) -> quota_ledger::Usage
+pub fn quota_ledger::Usage::clone_into(&self, &mut T)
+pub fn quota_ledger::Usage::eq(&self, &quota_ledger::Usage) -> bool
+pub fn quota_ledger::Usage::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Usage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Usage::to_owned(&self) -> T
+pub fn quota_ledger::Usage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Usage::vzip(self) -> V
+pub fn quota_ledger::Window::clone(&self) -> quota_ledger::Window
+pub fn quota_ledger::Window::clone_into(&self, &mut T)
+pub fn quota_ledger::Window::eq(&self, &quota_ledger::Window) -> bool
+pub fn quota_ledger::Window::equivalent(&self, &K) -> bool
+pub fn quota_ledger::Window::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::Window::reset_at(&self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub fn quota_ledger::Window::start_at(&self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub fn quota_ledger::Window::to_owned(&self) -> T
+pub fn quota_ledger::Window::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::Window::vzip(self) -> V
+pub fn quota_ledger::postgres::PostgresQuotaStore::clone(&self) -> quota_ledger::postgres::PostgresQuotaStore
+pub fn quota_ledger::postgres::PostgresQuotaStore::clone_into(&self, &mut T)
+pub fn quota_ledger::postgres::PostgresQuotaStore::commit<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::postgres::PostgresQuotaStore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::postgres::PostgresQuotaStore::from_pool(sqlx_postgres::PgPool) -> Self
+pub fn quota_ledger::postgres::PostgresQuotaStore::pool(&self) -> &sqlx_postgres::PgPool
+pub fn quota_ledger::postgres::PostgresQuotaStore::release<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::postgres::PostgresQuotaStore::reserve<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::ReserveRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::ReserveOutcome, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::postgres::PostgresQuotaStore::to_owned(&self) -> T
+pub fn quota_ledger::postgres::PostgresQuotaStore::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::postgres::PostgresQuotaStore::usage<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::QuotaKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::Usage, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::postgres::PostgresQuotaStore::vzip(self) -> V
+pub fn quota_ledger::redis::RedisQuotaStore::clone(&self) -> quota_ledger::redis::RedisQuotaStore
+pub fn quota_ledger::redis::RedisQuotaStore::clone_into(&self, &mut T)
+pub fn quota_ledger::redis::RedisQuotaStore::commit<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::redis::RedisQuotaStore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn quota_ledger::redis::RedisQuotaStore::from_manager(redis::aio::connection_manager::ConnectionManager) -> Self
+pub fn quota_ledger::redis::RedisQuotaStore::release<'life0, 'async_trait>(&'life0 self, quota_ledger::ReservationId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn quota_ledger::redis::RedisQuotaStore::reserve<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::ReserveRequest) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::ReserveOutcome, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::redis::RedisQuotaStore::to_owned(&self) -> T
+pub fn quota_ledger::redis::RedisQuotaStore::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn quota_ledger::redis::RedisQuotaStore::usage<'life0, 'life1, 'async_trait>(&'life0 self, &'life1 quota_ledger::QuotaKey) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<quota_ledger::Usage, quota_ledger::QuotaError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn quota_ledger::redis::RedisQuotaStore::vzip(self) -> V
+pub mod quota_ledger
+pub mod quota_ledger::postgres
+pub mod quota_ledger::redis
+pub quota_ledger::Budget::limit: u64
+pub quota_ledger::Budget::metric: quota_ledger::Metric
+pub quota_ledger::Budget::policy: quota_ledger::ExhaustionPolicy
+pub quota_ledger::Budget::provider: platform_core::id::ProviderId
+pub quota_ledger::Budget::tenant: platform_core::id::TenantId
+pub quota_ledger::Budget::window: quota_ledger::Window
+pub quota_ledger::ExhaustionPolicy::Degrade
+pub quota_ledger::ExhaustionPolicy::HardStop
+pub quota_ledger::ExhaustionPolicy::Overage
+pub quota_ledger::ExhaustionPolicy::Overage::unit_cost_cents: u32
+pub quota_ledger::ExhaustionPolicy::Queue
+pub quota_ledger::Period::Daily
+pub quota_ledger::Period::Monthly
+pub quota_ledger::QuotaError::AlreadySettled(alloc::string::String)
+pub quota_ledger::QuotaError::Backend(alloc::string::String)
+pub quota_ledger::QuotaError::Config(alloc::string::String)
+pub quota_ledger::QuotaError::Exceeded
+pub quota_ledger::QuotaError::Exceeded::remaining: u64
+pub quota_ledger::QuotaError::Exceeded::requested: u64
+pub quota_ledger::QuotaError::IdempotencyConflict(alloc::string::String)
+pub quota_ledger::QuotaError::ReservationNotFound(alloc::string::String)
+pub quota_ledger::QuotaError::UnknownBudget(alloc::string::String)
+pub quota_ledger::QuotaExceeded::remaining: u64
+pub quota_ledger::QuotaExceeded::requested: u64
+pub quota_ledger::QuotaExceeded::reset_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::QuotaExceeded::upgrade_hint: &'static str
+pub quota_ledger::QuotaKey::metric: quota_ledger::Metric
+pub quota_ledger::QuotaKey::provider: platform_core::id::ProviderId
+pub quota_ledger::QuotaKey::tenant: platform_core::id::TenantId
+pub quota_ledger::QuotaKey::window_start: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::Reservation::expires_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::Reservation::id: quota_ledger::ReservationId
+pub quota_ledger::Reservation::idempotency_key: core::option::Option<alloc::string::String>
+pub quota_ledger::Reservation::key: quota_ledger::QuotaKey
+pub quota_ledger::Reservation::policy: quota_ledger::ExhaustionPolicy
+pub quota_ledger::Reservation::units: u64
+pub quota_ledger::ReserveOutcome::Degraded
+pub quota_ledger::ReserveOutcome::Degraded::reset_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::ReserveOutcome::Denied(quota_ledger::QuotaExceeded)
+pub quota_ledger::ReserveOutcome::Overage
+pub quota_ledger::ReserveOutcome::Overage::cost_cents: u64
+pub quota_ledger::ReserveOutcome::Overage::reservation: quota_ledger::Reservation
+pub quota_ledger::ReserveOutcome::Queued
+pub quota_ledger::ReserveOutcome::Queued::reset_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::ReserveOutcome::Reserved(quota_ledger::Reservation)
+pub quota_ledger::ReserveRequest::budget: quota_ledger::Budget
+pub quota_ledger::ReserveRequest::idempotency_key: core::option::Option<alloc::string::String>
+pub quota_ledger::ReserveRequest::ttl: chrono::Duration
+pub quota_ledger::ReserveRequest::units: u64
+pub quota_ledger::Usage::held: u64
+pub quota_ledger::Usage::limit: u64
+pub quota_ledger::Usage::overage: u64
+pub quota_ledger::Usage::overage_cents: u64
+pub quota_ledger::Usage::reset_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub quota_ledger::Usage::used: u64
+pub quota_ledger::Window::Fixed
+pub quota_ledger::Window::Fixed::period: quota_ledger::Period
+pub quota_ledger::Window::Fixed::timezone: chrono::offset::fixed::FixedOffset
+pub quota_ledger::Window::Rolling
+pub quota_ledger::Window::Rolling::duration: chrono::Duration
+pub struct quota_ledger::Budget
+pub struct quota_ledger::MemoryQuotaStore
+pub struct quota_ledger::Metric(_)
+pub struct quota_ledger::QuotaExceeded
+pub struct quota_ledger::QuotaKey
+pub struct quota_ledger::RedisQuotaStore
+pub struct quota_ledger::Reservation
+pub struct quota_ledger::ReservationId(_)
+pub struct quota_ledger::ReserveRequest
+pub struct quota_ledger::Usage
+pub struct quota_ledger::postgres::PostgresQuotaStore
+pub struct quota_ledger::redis::RedisQuotaStore
+pub trait quota_ledger::QuotaStore: core::marker::Send + core::marker::Sync
+pub type quota_ledger::Budget::Output = T
+pub type quota_ledger::ExhaustionPolicy::Output = T
+pub type quota_ledger::MemoryQuotaStore::Output = T
+pub type quota_ledger::Metric::Output = T
+pub type quota_ledger::Period::Output = T
+pub type quota_ledger::QuotaError::Output = T
+pub type quota_ledger::QuotaExceeded::Output = T
+pub type quota_ledger::QuotaKey::Output = T
+pub type quota_ledger::Reservation::Output = T
+pub type quota_ledger::ReservationId::Output = T
+pub type quota_ledger::ReserveOutcome::Output = T
+pub type quota_ledger::ReserveRequest::Output = T
+pub type quota_ledger::Usage::Output = T
+pub type quota_ledger::Window::Output = T
+pub type quota_ledger::postgres::PostgresQuotaStore::Output = T
+pub type quota_ledger::redis::RedisQuotaStore::Output = T
+pub unsafe fn quota_ledger::Budget::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::ExhaustionPolicy::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::Metric::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::Period::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::QuotaExceeded::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::QuotaKey::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::Reservation::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::ReservationId::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::ReserveOutcome::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::ReserveRequest::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::Usage::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::Window::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::postgres::PostgresQuotaStore::clone_to_uninit(&self, *mut u8)
+pub unsafe fn quota_ledger::redis::RedisQuotaStore::clone_to_uninit(&self, *mut u8)
+pub use quota_ledger::ProviderId
+pub use quota_ledger::TenantId

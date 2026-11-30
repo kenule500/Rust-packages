@@ -1,0 +1,252 @@
+impl core::clone::Clone for dado_yaml::diag::Diagnostic
+impl core::clone::Clone for dado_yaml::diag::Severity
+impl core::clone::Clone for dado_yaml::diag::Span
+impl core::clone::Clone for dado_yaml::glob::Pattern
+impl core::clone::Clone for dado_yaml::graph::Cycle
+impl core::clone::Clone for dado_yaml::graph::Graph
+impl core::clone::Clone for dado_yaml::yaml::Error
+impl core::cmp::Eq for dado_yaml::diag::Severity
+impl core::cmp::Eq for dado_yaml::diag::Span
+impl core::cmp::Eq for dado_yaml::glob::Pattern
+impl core::cmp::Eq for dado_yaml::graph::Cycle
+impl core::cmp::Eq for dado_yaml::yaml::Error
+impl core::cmp::PartialEq for dado_yaml::diag::Severity
+impl core::cmp::PartialEq for dado_yaml::diag::Span
+impl core::cmp::PartialEq for dado_yaml::glob::Pattern
+impl core::cmp::PartialEq for dado_yaml::graph::Cycle
+impl core::cmp::PartialEq for dado_yaml::yaml::Error
+impl core::default::Default for dado_yaml::emit::Writer
+impl core::default::Default for dado_yaml::graph::Graph
+impl core::error::Error for dado_yaml::graph::Cycle
+impl core::error::Error for dado_yaml::yaml::Error
+impl core::fmt::Debug for dado_yaml::diag::Diagnostic
+impl core::fmt::Debug for dado_yaml::diag::Severity
+impl core::fmt::Debug for dado_yaml::diag::Span
+impl core::fmt::Debug for dado_yaml::emit::Writer
+impl core::fmt::Debug for dado_yaml::glob::Pattern
+impl core::fmt::Debug for dado_yaml::graph::Cycle
+impl core::fmt::Debug for dado_yaml::graph::Graph
+impl core::fmt::Debug for dado_yaml::yaml::Error
+impl core::fmt::Display for dado_yaml::graph::Cycle
+impl core::fmt::Display for dado_yaml::yaml::Error
+impl core::marker::Copy for dado_yaml::diag::Severity
+impl core::marker::Copy for dado_yaml::diag::Span
+impl core::marker::Freeze for dado_yaml::diag::Diagnostic
+impl core::marker::Freeze for dado_yaml::diag::Severity
+impl core::marker::Freeze for dado_yaml::diag::Span
+impl core::marker::Freeze for dado_yaml::emit::Writer
+impl core::marker::Freeze for dado_yaml::glob::Pattern
+impl core::marker::Freeze for dado_yaml::graph::Cycle
+impl core::marker::Freeze for dado_yaml::graph::Graph
+impl core::marker::Freeze for dado_yaml::yaml::Error
+impl core::marker::Send for dado_yaml::diag::Diagnostic
+impl core::marker::Send for dado_yaml::diag::Severity
+impl core::marker::Send for dado_yaml::diag::Span
+impl core::marker::Send for dado_yaml::emit::Writer
+impl core::marker::Send for dado_yaml::glob::Pattern
+impl core::marker::Send for dado_yaml::graph::Cycle
+impl core::marker::Send for dado_yaml::graph::Graph
+impl core::marker::Send for dado_yaml::yaml::Error
+impl core::marker::StructuralPartialEq for dado_yaml::diag::Severity
+impl core::marker::StructuralPartialEq for dado_yaml::diag::Span
+impl core::marker::StructuralPartialEq for dado_yaml::glob::Pattern
+impl core::marker::StructuralPartialEq for dado_yaml::graph::Cycle
+impl core::marker::StructuralPartialEq for dado_yaml::yaml::Error
+impl core::marker::Sync for dado_yaml::diag::Diagnostic
+impl core::marker::Sync for dado_yaml::diag::Severity
+impl core::marker::Sync for dado_yaml::diag::Span
+impl core::marker::Sync for dado_yaml::emit::Writer
+impl core::marker::Sync for dado_yaml::glob::Pattern
+impl core::marker::Sync for dado_yaml::graph::Cycle
+impl core::marker::Sync for dado_yaml::graph::Graph
+impl core::marker::Sync for dado_yaml::yaml::Error
+impl core::marker::Unpin for dado_yaml::diag::Diagnostic
+impl core::marker::Unpin for dado_yaml::diag::Severity
+impl core::marker::Unpin for dado_yaml::diag::Span
+impl core::marker::Unpin for dado_yaml::emit::Writer
+impl core::marker::Unpin for dado_yaml::glob::Pattern
+impl core::marker::Unpin for dado_yaml::graph::Cycle
+impl core::marker::Unpin for dado_yaml::graph::Graph
+impl core::marker::Unpin for dado_yaml::yaml::Error
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::diag::Diagnostic
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::diag::Severity
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::diag::Span
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::emit::Writer
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::glob::Pattern
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::graph::Cycle
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::graph::Graph
+impl core::panic::unwind_safe::RefUnwindSafe for dado_yaml::yaml::Error
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::diag::Diagnostic
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::diag::Severity
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::diag::Span
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::emit::Writer
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::glob::Pattern
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::graph::Cycle
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::graph::Graph
+impl core::panic::unwind_safe::UnwindSafe for dado_yaml::yaml::Error
+impl dado_yaml::diag::Span
+impl dado_yaml::emit::Writer
+impl dado_yaml::glob::Pattern
+impl dado_yaml::graph::Graph
+impl serde_core::de::Error for dado_yaml::yaml::Error
+impl<Q, K> equivalent::Equivalent<K> for dado_yaml::diag::Severity where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for dado_yaml::diag::Span where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for dado_yaml::glob::Pattern where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for dado_yaml::graph::Cycle where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> equivalent::Equivalent<K> for dado_yaml::yaml::Error where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for dado_yaml::diag::Severity where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for dado_yaml::diag::Span where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for dado_yaml::glob::Pattern where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for dado_yaml::graph::Cycle where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<Q, K> hashbrown::Equivalent<K> for dado_yaml::yaml::Error where Q: core::cmp::Eq + ?core::marker::Sized, K: core::borrow::Borrow<Q> + ?core::marker::Sized
+impl<T> alloc::borrow::ToOwned for dado_yaml::diag::Diagnostic where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::diag::Severity where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::diag::Span where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::glob::Pattern where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::graph::Cycle where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::graph::Graph where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for dado_yaml::yaml::Error where T: core::clone::Clone
+impl<T> alloc::string::ToString for dado_yaml::graph::Cycle where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for dado_yaml::yaml::Error where T: core::fmt::Display + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::diag::Diagnostic where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::diag::Severity where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::diag::Span where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::emit::Writer where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::glob::Pattern where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::graph::Cycle where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::graph::Graph where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for dado_yaml::yaml::Error where T: 'static + ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::diag::Diagnostic where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::diag::Severity where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::diag::Span where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::emit::Writer where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::glob::Pattern where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::graph::Cycle where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::graph::Graph where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for dado_yaml::yaml::Error where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::diag::Diagnostic where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::diag::Severity where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::diag::Span where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::emit::Writer where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::glob::Pattern where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::graph::Cycle where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::graph::Graph where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for dado_yaml::yaml::Error where T: ?core::marker::Sized
+impl<T> core::clone::CloneToUninit for dado_yaml::diag::Diagnostic where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::diag::Severity where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::diag::Span where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::glob::Pattern where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::graph::Cycle where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::graph::Graph where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for dado_yaml::yaml::Error where T: core::clone::Clone
+pub const dado_yaml::VERSION: &str
+pub dado_yaml::diag::Diagnostic::code: &'static str
+pub dado_yaml::diag::Diagnostic::help: core::option::Option<alloc::string::String>
+pub dado_yaml::diag::Diagnostic::message: alloc::string::String
+pub dado_yaml::diag::Diagnostic::severity: dado_yaml::diag::Severity
+pub dado_yaml::diag::Diagnostic::span: core::option::Option<dado_yaml::diag::Span>
+pub dado_yaml::diag::Severity::Error
+pub dado_yaml::diag::Severity::Note
+pub dado_yaml::diag::Severity::Warning
+pub dado_yaml::diag::Span::end: usize
+pub dado_yaml::diag::Span::start: usize
+pub dado_yaml::graph::Cycle::nodes: alloc::vec::Vec<alloc::string::String>
+pub dado_yaml::yaml::Error::code: &'static str
+pub dado_yaml::yaml::Error::column: usize
+pub dado_yaml::yaml::Error::line: usize
+pub dado_yaml::yaml::Error::message: alloc::string::String
+pub dado_yaml::yaml::Error::offset: usize
+pub enum dado_yaml::diag::Severity
+pub fn dado_yaml::diag::Diagnostic::clone(&self) -> dado_yaml::diag::Diagnostic
+pub fn dado_yaml::diag::Diagnostic::clone_into(&self, &mut T)
+pub fn dado_yaml::diag::Diagnostic::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::diag::Diagnostic::to_owned(&self) -> T
+pub fn dado_yaml::diag::Diagnostic::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::diag::Severity::clone(&self) -> dado_yaml::diag::Severity
+pub fn dado_yaml::diag::Severity::clone_into(&self, &mut T)
+pub fn dado_yaml::diag::Severity::eq(&self, &dado_yaml::diag::Severity) -> bool
+pub fn dado_yaml::diag::Severity::equivalent(&self, &K) -> bool
+pub fn dado_yaml::diag::Severity::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::diag::Severity::to_owned(&self) -> T
+pub fn dado_yaml::diag::Severity::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::diag::Span::clone(&self) -> dado_yaml::diag::Span
+pub fn dado_yaml::diag::Span::clone_into(&self, &mut T)
+pub fn dado_yaml::diag::Span::eq(&self, &dado_yaml::diag::Span) -> bool
+pub fn dado_yaml::diag::Span::equivalent(&self, &K) -> bool
+pub fn dado_yaml::diag::Span::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::diag::Span::new(usize, usize) -> Self
+pub fn dado_yaml::diag::Span::to_owned(&self) -> T
+pub fn dado_yaml::diag::Span::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::diag::render(&str, &[dado_yaml::diag::Diagnostic]) -> alloc::string::String
+pub fn dado_yaml::emit::Writer::blank(&mut self) -> &mut Self
+pub fn dado_yaml::emit::Writer::close(&mut self, &str) -> &mut Self
+pub fn dado_yaml::emit::Writer::default() -> Self
+pub fn dado_yaml::emit::Writer::depth(&self) -> usize
+pub fn dado_yaml::emit::Writer::finish(self) -> alloc::string::String
+pub fn dado_yaml::emit::Writer::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::emit::Writer::line(&mut self, &str) -> &mut Self
+pub fn dado_yaml::emit::Writer::new() -> Self
+pub fn dado_yaml::emit::Writer::open(&mut self, &str) -> &mut Self
+pub fn dado_yaml::emit::Writer::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::emit::Writer::with_unit(&'static str) -> Self
+pub fn dado_yaml::glob::Pattern::as_str(&self) -> &str
+pub fn dado_yaml::glob::Pattern::clone(&self) -> dado_yaml::glob::Pattern
+pub fn dado_yaml::glob::Pattern::clone_into(&self, &mut T)
+pub fn dado_yaml::glob::Pattern::eq(&self, &dado_yaml::glob::Pattern) -> bool
+pub fn dado_yaml::glob::Pattern::equivalent(&self, &K) -> bool
+pub fn dado_yaml::glob::Pattern::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::glob::Pattern::is_match(&self, &str) -> bool
+pub fn dado_yaml::glob::Pattern::new(&str) -> Self
+pub fn dado_yaml::glob::Pattern::to_owned(&self) -> T
+pub fn dado_yaml::glob::Pattern::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::graph::Cycle::clone(&self) -> dado_yaml::graph::Cycle
+pub fn dado_yaml::graph::Cycle::clone_into(&self, &mut T)
+pub fn dado_yaml::graph::Cycle::eq(&self, &dado_yaml::graph::Cycle) -> bool
+pub fn dado_yaml::graph::Cycle::equivalent(&self, &K) -> bool
+pub fn dado_yaml::graph::Cycle::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::graph::Cycle::to_owned(&self) -> T
+pub fn dado_yaml::graph::Cycle::to_string(&self) -> alloc::string::String
+pub fn dado_yaml::graph::Cycle::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::graph::Graph::add_edge(&mut self, usize, usize)
+pub fn dado_yaml::graph::Graph::add_node(&mut self, impl core::convert::Into<alloc::string::String>) -> usize
+pub fn dado_yaml::graph::Graph::clone(&self) -> dado_yaml::graph::Graph
+pub fn dado_yaml::graph::Graph::clone_into(&self, &mut T)
+pub fn dado_yaml::graph::Graph::default() -> dado_yaml::graph::Graph
+pub fn dado_yaml::graph::Graph::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::graph::Graph::is_empty(&self) -> bool
+pub fn dado_yaml::graph::Graph::len(&self) -> usize
+pub fn dado_yaml::graph::Graph::name(&self, usize) -> core::option::Option<&str>
+pub fn dado_yaml::graph::Graph::new() -> Self
+pub fn dado_yaml::graph::Graph::to_owned(&self) -> T
+pub fn dado_yaml::graph::Graph::topo_sort(&self) -> core::result::Result<alloc::vec::Vec<usize>, dado_yaml::graph::Cycle>
+pub fn dado_yaml::graph::Graph::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::yaml::Error::clone(&self) -> dado_yaml::yaml::Error
+pub fn dado_yaml::yaml::Error::clone_into(&self, &mut T)
+pub fn dado_yaml::yaml::Error::custom<T: core::fmt::Display>(T) -> Self
+pub fn dado_yaml::yaml::Error::eq(&self, &dado_yaml::yaml::Error) -> bool
+pub fn dado_yaml::yaml::Error::equivalent(&self, &K) -> bool
+pub fn dado_yaml::yaml::Error::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn dado_yaml::yaml::Error::to_owned(&self) -> T
+pub fn dado_yaml::yaml::Error::to_string(&self) -> alloc::string::String
+pub fn dado_yaml::yaml::Error::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn dado_yaml::yaml::from_str<T>(&str) -> core::result::Result<T, dado_yaml::yaml::Error> where T: serde_core::de::DeserializeOwned
+pub mod dado_yaml
+pub mod dado_yaml::diag
+pub mod dado_yaml::emit
+pub mod dado_yaml::glob
+pub mod dado_yaml::graph
+pub mod dado_yaml::yaml
+pub struct dado_yaml::diag::Diagnostic
+pub struct dado_yaml::diag::Span
+pub struct dado_yaml::emit::Writer
+pub struct dado_yaml::glob::Pattern
+pub struct dado_yaml::graph::Cycle
+pub struct dado_yaml::graph::Graph
+pub struct dado_yaml::yaml::Error
+pub unsafe fn dado_yaml::diag::Diagnostic::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::diag::Severity::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::diag::Span::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::glob::Pattern::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::graph::Cycle::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::graph::Graph::clone_to_uninit(&self, *mut u8)
+pub unsafe fn dado_yaml::yaml::Error::clone_to_uninit(&self, *mut u8)

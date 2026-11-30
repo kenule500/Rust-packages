@@ -1,0 +1,338 @@
+{
+  "feature": "api-freeze-audit-and-1-0-release",
+  "version": 1,
+  "phases": [
+    {
+      "phaseId": "P1",
+      "name": "Baseline and tooling",
+      "dependencies": [],
+      "tasks": [
+        {
+          "id": "T1.1",
+          "title": "Implement the api-surface script",
+          "description": "Add scripts/api-surface.js with check, --update and --inventory modes. It runs cargo public-api per crate on the pinned nightly and normalises output by dropping banner and version-bearing lines, sorting items and forcing LF. Check mode names the crate and every differing item and exits non-zero; it also fails when a baseline item lacks a classification record or a record names an absent item.",
+          "linkedRequirements": [
+            "FR-005",
+            "FR-006",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007",
+            "AC-008"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T1.2",
+          "title": "Capture the 0.1.0 surface baselines",
+          "description": "Before any source edit, run the script in generator mode to write api/0.1.0/<crate>.txt for the six in-scope crates. These files are the comparison baseline for the breaking-change list, because nothing is published to crates.io.",
+          "linkedRequirements": [
+            "FR-005",
+            "FR-009"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-012"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T1.3",
+          "title": "Classify every public item",
+          "description": "Create api/classification.json with one record per baseline item (keep, remove, non_exhaustive or experimental) and a rationale. Uncertain items are experimental, not keep. Generate docs/src/api-freeze-inventory.md and confirm the per-crate counts sum to the baseline line counts.",
+          "linkedRequirements": [
+            "FR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-001"
+          ],
+          "completed": true
+        }
+      ]
+    },
+    {
+      "phaseId": "P2",
+      "name": "Apply the audit decisions",
+      "dependencies": [
+        "P1"
+      ],
+      "tasks": [
+        {
+          "id": "T2.1",
+          "title": "Remove the items classified remove",
+          "description": "Delete or re-privatise each item and update every in-workspace consumer in the same change. Done when cargo build and cargo doc succeed with --workspace --all-features.",
+          "linkedRequirements": [
+            "FR-002"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-002"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T2.2",
+          "title": "Apply non_exhaustive where classified",
+          "description": "Add #[non_exhaustive] to each type the classification names. Several error enums already carry it; they stay listed rather than edited. Record per type what downstream construction or exhaustive matching stops compiling.",
+          "linkedRequirements": [
+            "FR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-003"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T2.3",
+          "title": "Record the 0.1.0 to 1.0.0 breaking changes",
+          "description": "Diff api/0.1.0/<crate>.txt against the current surface and add every break to docs/src/upgrading.md under a new 0.1.0 to 1.0.0 section: crate, item, and the action a 0.x user takes. This list is the input BP-032 consumes.",
+          "linkedRequirements": [
+            "FR-009"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-002",
+            "AC-012"
+          ],
+          "completed": true
+        }
+      ]
+    },
+    {
+      "phaseId": "P3",
+      "name": "Security-relevant surface record",
+      "dependencies": [
+        "P1"
+      ],
+      "tasks": [
+        {
+          "id": "T3.1",
+          "title": "Record the authentication surface (CON-511)",
+          "description": "List every public auth entry point in wirekit and platform-core with its flow; confirm Authorization Code + PKCE is the only browser flow; confirm secret fields redact in Debug and Display and do not implement Serialize.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-005"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-014"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.2",
+          "title": "Record the authorization surface (CON-512)",
+          "description": "List every tenant and capability check; for each, name the argument a caller could supply to bypass it and record why it cannot be satisfied that way.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-006"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-015"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.3",
+          "title": "Record the rate-limiting surface (CON-514)",
+          "description": "List the token bucket, the shared quota decision and every per-provider override; confirm no public API disables limiting without an explicit documented call.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-007"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-016"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.4",
+          "title": "Record the public parsing surface (CON-515)",
+          "description": "List every public parse entry point with the error type it returns; confirm none panics on malformed input.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-008"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-017"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.5",
+          "title": "Record the query-shaped backend surface (CON-516)",
+          "description": "List the optional backend APIs that reach a store and record the parameterization; fail the audit if any public API accepts a string the crate concatenates.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-009"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-017"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.6",
+          "title": "Record the credential-entry surface (CON-519)",
+          "description": "Record where credentials enter; confirm no public API reads the process environment and no .env file is tracked.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-010"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-018"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T3.7",
+          "title": "Record the transport surface (CON-520)",
+          "description": "Record base-URL validation in every client constructor; confirm a non-HTTPS URL is rejected and note where HSTS is the deployment edge's responsibility.",
+          "linkedRequirements": [
+            "FR-011",
+            "NFR-011"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-018"
+          ],
+          "completed": true
+        }
+      ]
+    },
+    {
+      "phaseId": "P4",
+      "name": "Stability contract and enforcement",
+      "dependencies": [
+        "P2",
+        "P3"
+      ],
+      "tasks": [
+        {
+          "id": "T4.1",
+          "title": "Write STABILITY.md",
+          "description": "Per crate: the frozen surface, the experimental items that are not frozen, the stable error-code rule, the additive-only feature policy with the documented default set, and the MSRV rule (1.87 floor, raised only in a minor release with a changelog entry).",
+          "linkedRequirements": [
+            "FR-004",
+            "NFR-001",
+            "NFR-002"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004",
+            "AC-005",
+            "AC-006"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T4.2",
+          "title": "Publish the stability page and align the upgrade page",
+          "description": "Add docs/src/stability.md summarising the contract and linking the root file, link it and the inventory from docs/src/SUMMARY.md, and replace the adoption-evidence promise in docs/src/upgrading.md with the confirmed freeze decision. Done when node scripts/docs-check.js passes.",
+          "linkedRequirements": [
+            "FR-004",
+            "FR-008"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004",
+            "AC-006",
+            "AC-011"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T4.3",
+          "title": "Commit the 1.0.0 baselines",
+          "description": "After the audit changes land, regenerate api/<crate>.txt and add api/** text eol=lf to .gitattributes. Done when check mode passes twice on a clean tree with identical output.",
+          "linkedRequirements": [
+            "FR-005",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007",
+            "AC-008"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T4.4",
+          "title": "Add the api CI job",
+          "description": "New api job in .github/workflows/ci.yml: install the pinned nightly and the pinned cargo-public-api, then run node scripts/api-surface.js. No secrets, no credentials, five-minute budget. Done when the job fails on a changed baseline and passes when it is regenerated.",
+          "linkedRequirements": [
+            "FR-006",
+            "NFR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007",
+            "AC-009"
+          ],
+          "completed": true
+        }
+      ]
+    },
+    {
+      "phaseId": "P5",
+      "name": "1.0 versions and status",
+      "dependencies": [
+        "P4"
+      ],
+      "tasks": [
+        {
+          "id": "T5.1",
+          "title": "Bump the six crates to 1.0.0",
+          "description": "Set version 1.0.0 in the six manifests and raise the platform-core requirement to 1.0.0 in quota-ledger and hookgate. Done when cargo package --workspace succeeds and cargo metadata reports 1.0.0 for all six.",
+          "linkedRequirements": [
+            "FR-007"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-010"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T5.2",
+          "title": "Regenerate the status surfaces",
+          "description": "Regenerate docs/src/crates.md and docs/src/provider-matrix.md, update the README status table, and write the 1.0.0 changelog entries, creating the four changelogs that do not exist yet. Done when no page states a version its manifest contradicts.",
+          "linkedRequirements": [
+            "FR-008"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-011"
+          ],
+          "completed": true
+        }
+      ]
+    },
+    {
+      "phaseId": "P6",
+      "name": "Release readiness and verification",
+      "dependencies": [
+        "P5"
+      ],
+      "tasks": [
+        {
+          "id": "T6.1",
+          "title": "Extend RELEASING.md with the 1.0 checklist",
+          "description": "Pre-flight (all six package, baselines clean, cargo audit clean), then the human publish order, the tag and the announcement. State plainly that these steps need credentials the repository does not hold and are not automated.",
+          "linkedRequirements": [
+            "FR-010"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-013"
+          ],
+          "completed": true
+        },
+        {
+          "id": "T6.2",
+          "title": "Run the CI-equivalent checks",
+          "description": "Run cargo fmt --all --check, cargo clippy --workspace --all-features -- -D warnings, node scripts/api-surface.js, node scripts/docs-check.js, sdrive verify api-freeze-audit-and-1-0-release and node .sdrive/scripts/validate-governance.js. Record any failure in the handoff.",
+          "linkedRequirements": [
+            "FR-006",
+            "NFR-003",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007",
+            "AC-008",
+            "AC-009"
+          ],
+          "completed": true
+        }
+      ]
+    }
+  ]
+}

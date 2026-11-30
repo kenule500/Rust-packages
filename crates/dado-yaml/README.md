@@ -6,14 +6,14 @@ five feature flags, zero dependencies by default.
 
 ```toml
 [dependencies]
-dado-yaml = { version = "0.1.0", features = ["yaml"] }
+dado-yaml = { version = "1.0.0", features = ["yaml"] }
 ```
 
 Enable every module when you need the whole toolkit:
 
 ```toml
 [dependencies]
-dado-yaml = { version = "0.1.0", features = ["yaml", "diag", "graph", "emit", "glob"] }
+dado-yaml = { version = "1.0.0", features = ["yaml", "diag", "graph", "emit", "glob"] }
 ```
 
 ## Example
@@ -80,8 +80,7 @@ The error type is independent of the `diag` feature. `diag::Span::new` can use
 
 - **No I/O, ever.** Bytes in, values out. No sockets, no URLs, no runtime, no
   file writes. Callers fetch; `dado-yaml` parses.
-- **Zero dependencies by default.** Only `yaml` adds `serde`, `winnow`, and
-  `indexmap`.
+- **Zero dependencies by default.** Only `yaml` adds `serde` and `indexmap`.
 - **Strict over permissive.** Unknown constructs are faults with a positioned
   error, never a silent guess.
 - **No framework coupling.** Nothing here knows about any application's
@@ -105,9 +104,10 @@ levels, and error messages never echo scalar values.
 
 ## Status
 
-`0.1.0` is the baseline release. All five feature-gated modules are implemented;
+`1.0.0` is the current release. All five feature-gated modules are implemented;
 `yaml` is a strict subset parser rather than a complete YAML 1.2 implementation.
-The crate is pre-1.0 and may make breaking changes in minor releases.
+From `1.0.0` the crate follows semver: a breaking change waits for a major
+release, and the frozen surface is recorded in `api/1.0.0/dado-yaml.txt`.
 
 ## Licence
 

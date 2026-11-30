@@ -84,6 +84,7 @@ pub const ACCEPT_HEADER: &str = "application/vnd.pagerduty+json;version=2";
 
 /// How urgent an incident is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Severity {
     /// A person must act now.
     Critical,
@@ -110,6 +111,7 @@ impl Severity {
 
 /// How urgent a REST incident is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Urgency {
     /// Paged immediately.
     High,
@@ -130,6 +132,7 @@ impl Urgency {
 
 /// The lifecycle state the REST API reports.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum IncidentStatus {
     /// Paging the on-call responder.
     Triggered,

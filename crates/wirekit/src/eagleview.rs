@@ -124,6 +124,7 @@ impl fmt::Debug for AccessToken {
 /// The lifecycle state of a measurement order.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[non_exhaustive]
 pub enum MeasurementStatus {
     /// The order was accepted and queued.
     #[default]
@@ -153,6 +154,7 @@ impl MeasurementStatus {
 /// The kind of roof segment the report measured.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
+#[non_exhaustive]
 pub enum SegmentKind {
     /// A ridge line.
     Ridge,

@@ -16,3 +16,7 @@ docs/src/** text eol=lf
 
 # scripts/ is plain Node and is read as text by the same checks.
 scripts/** text eol=lf
+
+# The frozen-surface baselines are compared byte for byte on every platform
+# (NFR-004), so a Windows checkout must not rewrite them either.
+api/** text eol=lf

@@ -1,0 +1,399 @@
+{
+  "feature": "api-freeze-audit-and-1-0-release",
+  "title": "API freeze audit and 1.0 release",
+  "version": 1,
+  "overview": {
+    "problemStatement": "All six publishable crates sit at 0.1.0 with no written stability contract. Public surface has grown by accretion across two provider waves: some items are public because a sibling module needed them internally, public error enums are open, and nobody has ever enumerated what an external consumer can actually reach. The consequence is a 1.0 that guarantees whatever happens to compile today, and a stability promise no reviewer can audit. BP-031 is an audit, not a version bump: the roadmap requires this pass to remove accidental surface, not just tag a release.",
+    "proposedSolution": "Produce four artifacts and one mechanical gate: a committed public-surface inventory classifying every public item as keep, remove, non_exhaustive or experimental; the removals applied before the freeze, each recorded for the 0.x-to-1.0 migration guide (BP-032); a written stability contract covering semver scope, error codes, Cargo features, MSRV and which provider modules are frozen; and a machine-generated per-crate public API baseline plus a CI check that fails on any surface change the baseline does not record. The six crates then move to 1.0.0 with a release checklist that leaves publish, tag and announcement as explicit human steps.",
+    "targetAudience": "External Rust developers who depend on the crates and need to know exactly what 1.0 promises, and maintainers who review pull requests after the freeze and need the contract enforced without relying on memory.",
+    "assumptions": [
+      "In scope for 1.0: dado-yaml, wirekit, platform-core, quota-ledger, hookgate, syncforge. The two publish = false workspace members (design-partner-program-docs, public-docs-site-and-provider-matrix) are acceptance-test shells and are excluded from versioning.",
+      "The workspace metadata is unchanged: edition 2021, rust-version 1.87, licence MIT OR Apache-2.0, inherited by each crate (CON-102).",
+      "BP-028, BP-029 and BP-030 are archived, so provider coverage, docs pages and design-partner evidence already exist and are not rebuilt here.",
+      "1.0 is a readiness milestone. cargo publish, the git tag and the announcement require credentials the repository does not hold and stay human actions.",
+      "Adoption evidence gathered under BP-030 is recorded as context, not used as a hard gate for the freeze, per the confirmed scope decision. This answers the backlog open question for BP-031: no fixed partner count blocks 1.0; the audit itself is the gate.",
+      "The public-surface baseline generator is a plan decision. No tool is named or assumed to exist in this specification; the plan must verify the chosen tool before use.",
+      "No new external research was performed for this feature. The policy reuses the sources already cited by the constitution: the Rust API Guidelines and the Cargo semver chapter. No external research available beyond those."
+    ],
+    "outOfScope": [
+      "Publishing to crates.io, creating the git tag, and writing the announcement.",
+      "Authoring the BP-032 migration guide; this feature produces its input list only.",
+      "Crates that do not exist in the workspace yet: ffscene, mixbus, replay-recorder, studio-protocol, rtmp-publish, signedlink.",
+      "Renaming crates, changing crate boundaries, or splitting a crate (CON-104 territory, an amendment).",
+      "Lowering the MSRV, changing the edition, or introducing unsafe (CON-201).",
+      "A 2.0 plan, and any deprecation cycle beyond marking items experimental."
+    ]
+  },
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Audit the public surface before the freeze",
+      "role": "maintainer",
+      "want": "every public item classified",
+      "benefit": "the 1.0 promise covers intended surface only",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-001",
+          "text": "Given the six in-scope crates, when the audit runs, then a committed inventory lists every public item per crate with a classification of keep, remove, non_exhaustive, or experimental, and states the count per crate and per classification."
+        },
+        {
+          "id": "AC-002",
+          "text": "Given an item classified remove, when the feature is complete, then the item is no longer public, cargo build --workspace --all-features succeeds, and the removal appears in the migration input list with the crate, the item path, and the replacement guidance."
+        },
+        {
+          "id": "AC-003",
+          "text": "Given a type classified non_exhaustive, when a crate outside the workspace attempts to construct or exhaustively match it, then compilation fails, and the audit records that effect per type."
+        }
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Publish a written freeze contract",
+      "role": "external Rust developer",
+      "want": "a written statement of what 1.0 guarantees",
+      "benefit": "I can depend on it without guessing",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-004",
+          "text": "Given the feature, when I read the stability document, then it names, per in-scope crate, what is frozen (public items, error codes, feature flags, MSRV) and what is explicitly not frozen (unstable or experimental modules, named item by item)."
+        },
+        {
+          "id": "AC-005",
+          "text": "Given the stability document, when it states the MSRV, then it states 1.87 as the floor for the 1.x series and the rule for raising it: a minor release only, recorded in the changelog, never a silent bump (CON-102)."
+        },
+        {
+          "id": "AC-006",
+          "text": "Given the stability document, when it states the feature policy, then it states that Cargo features are additive-only, that enabling one feature never disables another, and that the default feature set is documented (CON-204)."
+        }
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Enforce the freeze mechanically",
+      "role": "maintainer",
+      "want": "an automated surface check",
+      "benefit": "the freeze holds without relying on review memory",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-007",
+          "text": "Given the committed public API baseline for each in-scope crate, when a pull request adds, removes, or changes a public item without updating that baseline, then the API-surface check fails and names the crate and the item."
+        },
+        {
+          "id": "AC-008",
+          "text": "Given an intentional surface change, when the baseline is regenerated and committed in the same pull request, then the check passes and the change appears as a readable diff in the baseline file."
+        },
+        {
+          "id": "AC-009",
+          "text": "Given CI, when the API-surface check runs on a pull request, then it needs no network credentials, no crates.io token and no publish access, and it completes within five minutes of the existing job budget."
+        }
+      ]
+    },
+    {
+      "id": "US-004",
+      "title": "Ship the 1.0 versions",
+      "role": "external Rust developer",
+      "want": "the six crates at 1.0.0 with accurate status pages",
+      "benefit": "installing them communicates stability",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-010",
+          "text": "Given the six in-scope crates, when the feature is complete, then each declares version 1.0.0, inherits edition 2021, rust-version = 1.87 and the MIT OR Apache-2.0 licence from [workspace.package] (CON-102), every internal path dependency carries the matching version requirement, and cargo package --list succeeds for each."
+        },
+        {
+          "id": "AC-011",
+          "text": "Given the six crates at 1.0.0, when I read a crate README or a docs page, then every page states that crate's version and status consistently with its manifest, and no page still claims 0.1.0."
+        },
+        {
+          "id": "AC-012",
+          "text": "Given each crate's published 0.1.0 surface, when I compare it with 1.0.0, then every breaking change is listed in the migration input list with the affected item and the action a 0.x user must take."
+        },
+        {
+          "id": "AC-013",
+          "text": "Given release readiness, when a maintainer follows the checklist, then publishing, tagging and announcing are explicit human steps that the checklist neither performs nor automates, and the repository requires no credential for them."
+        }
+      ]
+    },
+    {
+      "id": "US-005",
+      "title": "Freeze the security-relevant surface deliberately",
+      "role": "security reviewer",
+      "want": "the security-relevant public API recorded before the freeze",
+      "benefit": "1.0 cannot freeze a control that is already broken",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-014",
+          "text": "Given the public auth surface of wirekit and platform-core, when the audit records it, then every auth entry point is listed with the flow it implements, and the audit confirms Authorization Code + PKCE is the only browser flow exposed and that every secret field is redacted in Debug and Display (CON-212, CON-214)."
+        },
+        {
+          "id": "AC-015",
+          "text": "Given the tenant and capability surface of platform-core, quota-ledger and hookgate, when the audit records it, then every API that checks a tenant or a capability is listed, and no listed API lets a caller skip the check by choosing an argument."
+        },
+        {
+          "id": "AC-016",
+          "text": "Given the rate-limiting and quota surface, when the audit records it, then the per-provider override path is listed and no public API can disable limiting without an explicit, documented call."
+        },
+        {
+          "id": "AC-017",
+          "text": "Given every public parsing and query entry point, when the audit records it, then each is listed with the error type it returns, and no listed entry point panics on malformed input or builds a query by string concatenation."
+        },
+        {
+          "id": "AC-018",
+          "text": "Given the configuration and transport surface, when the audit records it, then credentials arrive through caller-supplied configuration rather than process environment reads, and every client rejects a non-HTTPS base URL."
+        }
+      ]
+    }
+  ],
+  "functionalRequirements": [
+    {
+      "id": "FR-001",
+      "text": "A committed public-surface inventory MUST classify every public item in the six in-scope crates as keep, remove, non_exhaustive, or experimental, with counts per crate.",
+      "linkedAcceptanceCriteria": [
+        "AC-001"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "text": "Every item classified remove MUST leave the crate's public surface before the freeze, and cargo build --workspace --all-features MUST still succeed afterwards.",
+      "linkedAcceptanceCriteria": [
+        "AC-002"
+      ]
+    },
+    {
+      "id": "FR-003",
+      "text": "Every type classified non_exhaustive MUST carry #[non_exhaustive], and the audit MUST record the compile-time effect per type.",
+      "linkedAcceptanceCriteria": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "FR-004",
+      "text": "A stability document MUST be committed that names, per crate, what is frozen and what is not.",
+      "linkedAcceptanceCriteria": [
+        "AC-004",
+        "AC-005",
+        "AC-006"
+      ]
+    },
+    {
+      "id": "FR-005",
+      "text": "A machine-generated public API baseline MUST be committed for each in-scope crate.",
+      "linkedAcceptanceCriteria": [
+        "AC-007",
+        "AC-008"
+      ]
+    },
+    {
+      "id": "FR-006",
+      "text": "An API-surface check MUST run in CI and MUST fail on any public change the committed baseline does not record.",
+      "linkedAcceptanceCriteria": [
+        "AC-007",
+        "AC-009"
+      ]
+    },
+    {
+      "id": "FR-007",
+      "text": "The six in-scope crates MUST declare version 1.0.0, MUST keep the inherited workspace metadata, and MUST carry matching version requirements on internal path dependencies.",
+      "linkedAcceptanceCriteria": [
+        "AC-010"
+      ]
+    },
+    {
+      "id": "FR-008",
+      "text": "Crate READMEs and docs pages MUST state each crate's version and status consistently with its manifest.",
+      "linkedAcceptanceCriteria": [
+        "AC-011"
+      ]
+    },
+    {
+      "id": "FR-009",
+      "text": "Every breaking change between 0.1.0 and 1.0.0 MUST be recorded in a migration input list for BP-032, including every removal produced by FR-002.",
+      "linkedAcceptanceCriteria": [
+        "AC-002",
+        "AC-012"
+      ]
+    },
+    {
+      "id": "FR-010",
+      "text": "A release checklist MUST document the publish, tag and announcement steps as human actions and MUST NOT automate them or require credentials.",
+      "linkedAcceptanceCriteria": [
+        "AC-013"
+      ]
+    },
+    {
+      "id": "FR-011",
+      "text": "The audit MUST record the security-relevant public surface for every REQUIRED control in the CON-51x baseline, with the evidence each classification rests on.",
+      "linkedAcceptanceCriteria": [
+        "AC-014",
+        "AC-015",
+        "AC-016",
+        "AC-017",
+        "AC-018"
+      ]
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "id": "NFR-001",
+      "text": "The 1.x series MUST keep 1.87 as its MSRV floor and MUST raise it only in a minor release with a changelog entry (CON-102).",
+      "linkedAcceptanceCriteria": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "NFR-002",
+      "text": "Cargo features MUST remain additive-only, and the default feature set MUST stay documented (CON-204).",
+      "linkedAcceptanceCriteria": [
+        "AC-006"
+      ]
+    },
+    {
+      "id": "NFR-003",
+      "text": "The API-surface check MUST run without network credentials and MUST complete within five minutes of the existing CI job budget.",
+      "linkedAcceptanceCriteria": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "NFR-004",
+      "text": "The baseline files MUST be deterministic: identical source produces byte-identical output, with no timestamps and no toolchain-specific paths.",
+      "linkedAcceptanceCriteria": [
+        "AC-008"
+      ]
+    },
+    {
+      "id": "NFR-005",
+      "text": "CON-511 Authentication: the frozen auth surface MUST expose only PKCE-based flows, and no public type MAY implement Serialize for a secret field (CON-212, CON-214).",
+      "linkedAcceptanceCriteria": [
+        "AC-014"
+      ]
+    },
+    {
+      "id": "NFR-006",
+      "text": "CON-512 Authorization: the frozen tenant and capability APIs MUST keep their checks server-side, so a caller cannot satisfy one by supplying a tenant identifier it was never issued.",
+      "linkedAcceptanceCriteria": [
+        "AC-015"
+      ]
+    },
+    {
+      "id": "NFR-007",
+      "text": "CON-514 Rate Limiting: the frozen rate-limiting surface MUST keep per-provider overrides and MUST expose the quota decision, not only its side effect.",
+      "linkedAcceptanceCriteria": [
+        "AC-016"
+      ]
+    },
+    {
+      "id": "NFR-008",
+      "text": "CON-515 Input Validation: every public parsing entry point MUST return a positioned or typed error and MUST NOT panic on malformed input (CON-206).",
+      "linkedAcceptanceCriteria": [
+        "AC-017"
+      ]
+    },
+    {
+      "id": "NFR-009",
+      "text": "CON-516 Injection Protection: query construction in the optional backends MUST remain parameterized; no public API MAY accept a raw SQL or command string that the crate then concatenates.",
+      "linkedAcceptanceCriteria": [
+        "AC-017"
+      ]
+    },
+    {
+      "id": "NFR-010",
+      "text": "CON-519 Environment Security: credentials MUST arrive through caller-supplied configuration; public APIs MUST NOT read process environment variables, and no .env file may be committed.",
+      "linkedAcceptanceCriteria": [
+        "AC-018"
+      ]
+    },
+    {
+      "id": "NFR-011",
+      "text": "CON-520 HTTPS: every HTTP client MUST reject a non-HTTPS base URL, and server integrations MUST document HSTS at the deployment edge.",
+      "linkedAcceptanceCriteria": [
+        "AC-018"
+      ]
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "EC-001",
+      "description": "An item marked remove is used by an example or by another workspace crate.",
+      "expectedBehavior": "The consumer is updated in the same change; if a 0.x consumer could have used it, the removal is also recorded as breaking for BP-032."
+    },
+    {
+      "id": "EC-002",
+      "description": "Two focused branches change the surface concurrently.",
+      "expectedBehavior": "The baseline is regenerated rather than hand-merged, and the check fails instead of accepting a union of both surfaces."
+    },
+    {
+      "id": "EC-003",
+      "description": "A provider module sits behind partner access that was never granted.",
+      "expectedBehavior": "The module stays feature-gated and is classified experimental rather than frozen; the crate still ships 1.0."
+    },
+    {
+      "id": "EC-004",
+      "description": "The platform-core bump breaks the quota-ledger and hookgate path dependency requirements.",
+      "expectedBehavior": "Both manifests are updated in the same task and verified by cargo package --list per crate."
+    },
+    {
+      "id": "EC-005",
+      "description": "cargo package fails because a path dependency carries no version.",
+      "expectedBehavior": "The dependency manifest is corrected before 1.0.0 is declared; packaging is the gate, not a review note."
+    },
+    {
+      "id": "EC-006",
+      "description": "A docs page still claims 0.1.0 after the bump.",
+      "expectedBehavior": "The existing docs drift check fails and the page is regenerated from manifests rather than hand-edited."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "workspace crates (dado-yaml, wirekit, platform-core, quota-ledger, hookgate, syncforge)",
+      "type": "internal",
+      "notes": "Audited and frozen in place; no new crate is created."
+    },
+    {
+      "name": "rust toolchain 1.87",
+      "type": "external",
+      "notes": "MSRV floor from CON-102; unchanged by this feature."
+    },
+    {
+      "name": "public API baseline generator",
+      "type": "external",
+      "notes": "Tool choice deferred to the plan and verified before use; no tool is assumed to exist here."
+    },
+    {
+      "name": "existing CI workflow",
+      "type": "service",
+      "notes": "Extended with the API-surface check; no new service or credential."
+    },
+    {
+      "name": "existing docs generators",
+      "type": "internal",
+      "notes": "Updated so crate pages read their version from the manifest."
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "A removal breaks an external 0.1.0 user silently.",
+      "mitigation": "Every removal is recorded for BP-032, and the stability document states that 1.0 is breaking relative to 0.1."
+    },
+    {
+      "id": "RISK-002",
+      "description": "The surface check becomes a tax that maintainers disable.",
+      "mitigation": "Its failure message contains the regeneration command, and only public-surface changes require a baseline update."
+    },
+    {
+      "id": "RISK-003",
+      "description": "The freeze locks in an unintended item for all of 1.x.",
+      "mitigation": "Items whose stability is uncertain are classified experimental rather than keep, and the inventory is reviewed at Gate 2."
+    },
+    {
+      "id": "RISK-004",
+      "description": "Six crates bump together and one fails to package.",
+      "mitigation": "The checklist runs cargo package --list per crate and 1.0.0 is declared only when all six pass."
+    },
+    {
+      "id": "RISK-005",
+      "description": "BP-030 adoption evidence never arrives.",
+      "mitigation": "It is recorded as context, not a gate, and the backlog open question for BP-031 is answered explicitly in the specification."
+    }
+  ]
+}

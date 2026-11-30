@@ -61,6 +61,7 @@ pub const BASE_URL: &str = "https://api.yelp.com/v3";
 
 /// The order a search result page is sorted in.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum SortBy {
     /// Yelp's relevance ranking.
     BestMatch,

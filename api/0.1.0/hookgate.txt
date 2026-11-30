@@ -1,0 +1,673 @@
+#[non_exhaustive] pub enum hookgate::HookgateError
+#[non_exhaustive] pub enum hookgate::OutboxError
+#[non_exhaustive] pub enum hookgate::StoreError
+#[non_exhaustive] pub enum hookgate::VerifyError
+impl core::clone::Clone for hookgate::DeadLetterRecord
+impl core::clone::Clone for hookgate::DeliveryId
+impl core::clone::Clone for hookgate::DeliveryRecord
+impl core::clone::Clone for hookgate::DeliveryState
+impl core::clone::Clone for hookgate::FieldSource
+impl core::clone::Clone for hookgate::HmacDigest
+impl core::clone::Clone for hookgate::IdempotencyKey
+impl core::clone::Clone for hookgate::InboundRequest
+impl core::clone::Clone for hookgate::InsertOutcome
+impl core::clone::Clone for hookgate::OutboxMessage
+impl core::clone::Clone for hookgate::ReplayWindow
+impl core::clone::Clone for hookgate::SignatureEncoding
+impl core::clone::Clone for hookgate::SignedPayload
+impl core::clone::Clone for hookgate::VerifiedEvent
+impl core::cmp::Eq for hookgate::DeliveryId
+impl core::cmp::Eq for hookgate::DeliveryState
+impl core::cmp::Eq for hookgate::FieldSource
+impl core::cmp::Eq for hookgate::HmacDigest
+impl core::cmp::Eq for hookgate::IdempotencyKey
+impl core::cmp::Eq for hookgate::InsertOutcome
+impl core::cmp::Eq for hookgate::ReplayWindow
+impl core::cmp::Eq for hookgate::SignatureEncoding
+impl core::cmp::Eq for hookgate::SignedPayload
+impl core::cmp::PartialEq for hookgate::DeliveryId
+impl core::cmp::PartialEq for hookgate::DeliveryState
+impl core::cmp::PartialEq for hookgate::FieldSource
+impl core::cmp::PartialEq for hookgate::HmacDigest
+impl core::cmp::PartialEq for hookgate::IdempotencyKey
+impl core::cmp::PartialEq for hookgate::InsertOutcome
+impl core::cmp::PartialEq for hookgate::ReplayWindow
+impl core::cmp::PartialEq for hookgate::SignatureEncoding
+impl core::cmp::PartialEq for hookgate::SignedPayload
+impl core::convert::From<hookgate::OutboxError> for hookgate::HookgateError
+impl core::convert::From<hookgate::StoreError> for hookgate::HookgateError
+impl core::convert::From<hookgate::VerifyError> for hookgate::HookgateError
+impl core::default::Default for hookgate::MemoryDeliveryStore
+impl core::default::Default for hookgate::ReplayWindow
+impl core::error::Error for hookgate::HookgateError
+impl core::error::Error for hookgate::OutboxError
+impl core::error::Error for hookgate::StoreError
+impl core::error::Error for hookgate::VerifyError
+impl core::fmt::Debug for hookgate::DeadLetterRecord
+impl core::fmt::Debug for hookgate::DeliveryId
+impl core::fmt::Debug for hookgate::DeliveryRecord
+impl core::fmt::Debug for hookgate::DeliveryState
+impl core::fmt::Debug for hookgate::FieldSource
+impl core::fmt::Debug for hookgate::HmacDigest
+impl core::fmt::Debug for hookgate::HmacPreset
+impl core::fmt::Debug for hookgate::HookgateError
+impl core::fmt::Debug for hookgate::IdempotencyKey
+impl core::fmt::Debug for hookgate::InboundRequest
+impl core::fmt::Debug for hookgate::InsertOutcome
+impl core::fmt::Debug for hookgate::MemoryDeliveryStore
+impl core::fmt::Debug for hookgate::OutboxError
+impl core::fmt::Debug for hookgate::OutboxMessage
+impl core::fmt::Debug for hookgate::ReplayWindow
+impl core::fmt::Debug for hookgate::SignatureEncoding
+impl core::fmt::Debug for hookgate::SignedPayload
+impl core::fmt::Debug for hookgate::StoreError
+impl core::fmt::Debug for hookgate::VerifiedEvent
+impl core::fmt::Debug for hookgate::VerifyError
+impl core::fmt::Display for hookgate::DeliveryId
+impl core::fmt::Display for hookgate::HookgateError
+impl core::fmt::Display for hookgate::IdempotencyKey
+impl core::fmt::Display for hookgate::OutboxError
+impl core::fmt::Display for hookgate::StoreError
+impl core::fmt::Display for hookgate::VerifyError
+impl core::hash::Hash for hookgate::DeliveryId
+impl core::hash::Hash for hookgate::DeliveryState
+impl core::hash::Hash for hookgate::HmacDigest
+impl core::hash::Hash for hookgate::IdempotencyKey
+impl core::hash::Hash for hookgate::InsertOutcome
+impl core::hash::Hash for hookgate::SignatureEncoding
+impl core::marker::Copy for hookgate::DeliveryId
+impl core::marker::Copy for hookgate::DeliveryState
+impl core::marker::Copy for hookgate::HmacDigest
+impl core::marker::Copy for hookgate::InsertOutcome
+impl core::marker::Copy for hookgate::ReplayWindow
+impl core::marker::Copy for hookgate::SignatureEncoding
+impl core::marker::Freeze for hookgate::DeliveryId
+impl core::marker::Freeze for hookgate::DeliveryState
+impl core::marker::Freeze for hookgate::HmacDigest
+impl core::marker::Freeze for hookgate::HookgateError
+impl core::marker::Freeze for hookgate::IdempotencyKey
+impl core::marker::Freeze for hookgate::InsertOutcome
+impl core::marker::Freeze for hookgate::OutboxError
+impl core::marker::Freeze for hookgate::OutboxMessage
+impl core::marker::Freeze for hookgate::ReplayWindow
+impl core::marker::Freeze for hookgate::SignatureEncoding
+impl core::marker::Freeze for hookgate::StoreError
+impl core::marker::Freeze for hookgate::VerifyError
+impl core::marker::Send for hookgate::DeadLetterRecord
+impl core::marker::Send for hookgate::DeliveryId
+impl core::marker::Send for hookgate::DeliveryRecord
+impl core::marker::Send for hookgate::DeliveryState
+impl core::marker::Send for hookgate::FieldSource
+impl core::marker::Send for hookgate::HmacDigest
+impl core::marker::Send for hookgate::HmacPreset
+impl core::marker::Send for hookgate::HookgateError
+impl core::marker::Send for hookgate::IdempotencyKey
+impl core::marker::Send for hookgate::InboundRequest
+impl core::marker::Send for hookgate::InsertOutcome
+impl core::marker::Send for hookgate::MemoryDeliveryStore
+impl core::marker::Send for hookgate::OutboxError
+impl core::marker::Send for hookgate::OutboxMessage
+impl core::marker::Send for hookgate::ReplayWindow
+impl core::marker::Send for hookgate::SignatureEncoding
+impl core::marker::Send for hookgate::SignedPayload
+impl core::marker::Send for hookgate::StoreError
+impl core::marker::Send for hookgate::VerifiedEvent
+impl core::marker::Send for hookgate::VerifyError
+impl core::marker::StructuralPartialEq for hookgate::DeliveryId
+impl core::marker::StructuralPartialEq for hookgate::DeliveryState
+impl core::marker::StructuralPartialEq for hookgate::FieldSource
+impl core::marker::StructuralPartialEq for hookgate::HmacDigest
+impl core::marker::StructuralPartialEq for hookgate::IdempotencyKey
+impl core::marker::StructuralPartialEq for hookgate::InsertOutcome
+impl core::marker::StructuralPartialEq for hookgate::ReplayWindow
+impl core::marker::StructuralPartialEq for hookgate::SignatureEncoding
+impl core::marker::StructuralPartialEq for hookgate::SignedPayload
+impl core::marker::Sync for hookgate::DeadLetterRecord
+impl core::marker::Sync for hookgate::DeliveryId
+impl core::marker::Sync for hookgate::DeliveryRecord
+impl core::marker::Sync for hookgate::DeliveryState
+impl core::marker::Sync for hookgate::FieldSource
+impl core::marker::Sync for hookgate::HmacDigest
+impl core::marker::Sync for hookgate::HmacPreset
+impl core::marker::Sync for hookgate::HookgateError
+impl core::marker::Sync for hookgate::IdempotencyKey
+impl core::marker::Sync for hookgate::InboundRequest
+impl core::marker::Sync for hookgate::InsertOutcome
+impl core::marker::Sync for hookgate::MemoryDeliveryStore
+impl core::marker::Sync for hookgate::OutboxError
+impl core::marker::Sync for hookgate::OutboxMessage
+impl core::marker::Sync for hookgate::ReplayWindow
+impl core::marker::Sync for hookgate::SignatureEncoding
+impl core::marker::Sync for hookgate::SignedPayload
+impl core::marker::Sync for hookgate::StoreError
+impl core::marker::Sync for hookgate::VerifiedEvent
+impl core::marker::Sync for hookgate::VerifyError
+impl core::marker::Unpin for hookgate::DeadLetterRecord
+impl core::marker::Unpin for hookgate::DeliveryId
+impl core::marker::Unpin for hookgate::DeliveryRecord
+impl core::marker::Unpin for hookgate::DeliveryState
+impl core::marker::Unpin for hookgate::FieldSource
+impl core::marker::Unpin for hookgate::HmacDigest
+impl core::marker::Unpin for hookgate::HmacPreset
+impl core::marker::Unpin for hookgate::HookgateError
+impl core::marker::Unpin for hookgate::IdempotencyKey
+impl core::marker::Unpin for hookgate::InboundRequest
+impl core::marker::Unpin for hookgate::InsertOutcome
+impl core::marker::Unpin for hookgate::MemoryDeliveryStore
+impl core::marker::Unpin for hookgate::OutboxError
+impl core::marker::Unpin for hookgate::OutboxMessage
+impl core::marker::Unpin for hookgate::ReplayWindow
+impl core::marker::Unpin for hookgate::SignatureEncoding
+impl core::marker::Unpin for hookgate::SignedPayload
+impl core::marker::Unpin for hookgate::StoreError
+impl core::marker::Unpin for hookgate::VerifiedEvent
+impl core::marker::Unpin for hookgate::VerifyError
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::DeadLetterRecord
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::DeliveryId
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::DeliveryRecord
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::DeliveryState
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::FieldSource
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::HmacDigest
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::HmacPreset
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::HookgateError
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::IdempotencyKey
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::InboundRequest
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::InsertOutcome
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::MemoryDeliveryStore
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::OutboxError
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::OutboxMessage
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::ReplayWindow
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::SignatureEncoding
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::SignedPayload
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::StoreError
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::VerifiedEvent
+impl core::panic::unwind_safe::RefUnwindSafe for hookgate::VerifyError
+impl core::panic::unwind_safe::UnwindSafe for hookgate::DeadLetterRecord
+impl core::panic::unwind_safe::UnwindSafe for hookgate::DeliveryId
+impl core::panic::unwind_safe::UnwindSafe for hookgate::DeliveryRecord
+impl core::panic::unwind_safe::UnwindSafe for hookgate::DeliveryState
+impl core::panic::unwind_safe::UnwindSafe for hookgate::FieldSource
+impl core::panic::unwind_safe::UnwindSafe for hookgate::HmacDigest
+impl core::panic::unwind_safe::UnwindSafe for hookgate::HmacPreset
+impl core::panic::unwind_safe::UnwindSafe for hookgate::HookgateError
+impl core::panic::unwind_safe::UnwindSafe for hookgate::IdempotencyKey
+impl core::panic::unwind_safe::UnwindSafe for hookgate::InboundRequest
+impl core::panic::unwind_safe::UnwindSafe for hookgate::InsertOutcome
+impl core::panic::unwind_safe::UnwindSafe for hookgate::MemoryDeliveryStore
+impl core::panic::unwind_safe::UnwindSafe for hookgate::OutboxError
+impl core::panic::unwind_safe::UnwindSafe for hookgate::OutboxMessage
+impl core::panic::unwind_safe::UnwindSafe for hookgate::ReplayWindow
+impl core::panic::unwind_safe::UnwindSafe for hookgate::SignatureEncoding
+impl core::panic::unwind_safe::UnwindSafe for hookgate::SignedPayload
+impl core::panic::unwind_safe::UnwindSafe for hookgate::StoreError
+impl core::panic::unwind_safe::UnwindSafe for hookgate::VerifiedEvent
+impl core::panic::unwind_safe::UnwindSafe for hookgate::VerifyError
+impl hookgate::DeliveryId
+impl hookgate::DeliveryRecord
+impl hookgate::DeliveryStore for hookgate::MemoryDeliveryStore
+impl hookgate::HmacPreset
+impl hookgate::IdempotencyKey
+impl hookgate::InboundRequest
+impl hookgate::MemoryDeliveryStore
+impl hookgate::Outbox for hookgate::MemoryDeliveryStore
+impl hookgate::OutboxMessage
+impl hookgate::ReplayWindow
+impl hookgate::Verifier for hookgate::HmacPreset
+impl<T> alloc::borrow::ToOwned for hookgate::DeadLetterRecord where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::DeliveryId where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::DeliveryRecord where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::DeliveryState where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::FieldSource where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::HmacDigest where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::IdempotencyKey where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::InboundRequest where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::InsertOutcome where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::OutboxMessage where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::ReplayWindow where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::SignatureEncoding where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::SignedPayload where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for hookgate::VerifiedEvent where T: core::clone::Clone
+impl<T> alloc::string::ToString for hookgate::DeliveryId where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for hookgate::HookgateError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for hookgate::IdempotencyKey where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for hookgate::OutboxError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for hookgate::StoreError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for hookgate::VerifyError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::DeadLetterRecord where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::DeliveryId where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::DeliveryRecord where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::DeliveryState where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::FieldSource where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::HmacDigest where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::HmacPreset where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::HookgateError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::IdempotencyKey where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::InboundRequest where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::InsertOutcome where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::MemoryDeliveryStore where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::OutboxError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::OutboxMessage where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::ReplayWindow where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::SignatureEncoding where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::SignedPayload where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::StoreError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::VerifiedEvent where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for hookgate::VerifyError where T: 'static + ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::DeadLetterRecord where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::DeliveryId where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::DeliveryRecord where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::DeliveryState where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::FieldSource where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::HmacDigest where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::HmacPreset where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::HookgateError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::IdempotencyKey where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::InboundRequest where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::InsertOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::MemoryDeliveryStore where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::OutboxError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::OutboxMessage where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::ReplayWindow where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::SignatureEncoding where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::SignedPayload where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::StoreError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::VerifiedEvent where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for hookgate::VerifyError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::DeadLetterRecord where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::DeliveryId where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::DeliveryRecord where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::DeliveryState where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::FieldSource where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::HmacDigest where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::HmacPreset where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::HookgateError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::IdempotencyKey where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::InboundRequest where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::InsertOutcome where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::MemoryDeliveryStore where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::OutboxError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::OutboxMessage where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::ReplayWindow where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::SignatureEncoding where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::SignedPayload where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::StoreError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::VerifiedEvent where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for hookgate::VerifyError where T: ?core::marker::Sized
+impl<T> core::clone::CloneToUninit for hookgate::DeadLetterRecord where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::DeliveryId where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::DeliveryRecord where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::DeliveryState where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::FieldSource where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::HmacDigest where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::IdempotencyKey where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::InboundRequest where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::InsertOutcome where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::OutboxMessage where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::ReplayWindow where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::SignatureEncoding where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::SignedPayload where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for hookgate::VerifiedEvent where T: core::clone::Clone
+impl<T> tracing::instrument::Instrument for hookgate::DeadLetterRecord
+impl<T> tracing::instrument::Instrument for hookgate::DeliveryId
+impl<T> tracing::instrument::Instrument for hookgate::DeliveryRecord
+impl<T> tracing::instrument::Instrument for hookgate::DeliveryState
+impl<T> tracing::instrument::Instrument for hookgate::FieldSource
+impl<T> tracing::instrument::Instrument for hookgate::HmacDigest
+impl<T> tracing::instrument::Instrument for hookgate::HmacPreset
+impl<T> tracing::instrument::Instrument for hookgate::HookgateError
+impl<T> tracing::instrument::Instrument for hookgate::IdempotencyKey
+impl<T> tracing::instrument::Instrument for hookgate::InboundRequest
+impl<T> tracing::instrument::Instrument for hookgate::InsertOutcome
+impl<T> tracing::instrument::Instrument for hookgate::MemoryDeliveryStore
+impl<T> tracing::instrument::Instrument for hookgate::OutboxError
+impl<T> tracing::instrument::Instrument for hookgate::OutboxMessage
+impl<T> tracing::instrument::Instrument for hookgate::ReplayWindow
+impl<T> tracing::instrument::Instrument for hookgate::SignatureEncoding
+impl<T> tracing::instrument::Instrument for hookgate::SignedPayload
+impl<T> tracing::instrument::Instrument for hookgate::StoreError
+impl<T> tracing::instrument::Instrument for hookgate::VerifiedEvent
+impl<T> tracing::instrument::Instrument for hookgate::VerifyError
+impl<T> tracing::instrument::WithSubscriber for hookgate::DeadLetterRecord
+impl<T> tracing::instrument::WithSubscriber for hookgate::DeliveryId
+impl<T> tracing::instrument::WithSubscriber for hookgate::DeliveryRecord
+impl<T> tracing::instrument::WithSubscriber for hookgate::DeliveryState
+impl<T> tracing::instrument::WithSubscriber for hookgate::FieldSource
+impl<T> tracing::instrument::WithSubscriber for hookgate::HmacDigest
+impl<T> tracing::instrument::WithSubscriber for hookgate::HmacPreset
+impl<T> tracing::instrument::WithSubscriber for hookgate::HookgateError
+impl<T> tracing::instrument::WithSubscriber for hookgate::IdempotencyKey
+impl<T> tracing::instrument::WithSubscriber for hookgate::InboundRequest
+impl<T> tracing::instrument::WithSubscriber for hookgate::InsertOutcome
+impl<T> tracing::instrument::WithSubscriber for hookgate::MemoryDeliveryStore
+impl<T> tracing::instrument::WithSubscriber for hookgate::OutboxError
+impl<T> tracing::instrument::WithSubscriber for hookgate::OutboxMessage
+impl<T> tracing::instrument::WithSubscriber for hookgate::ReplayWindow
+impl<T> tracing::instrument::WithSubscriber for hookgate::SignatureEncoding
+impl<T> tracing::instrument::WithSubscriber for hookgate::SignedPayload
+impl<T> tracing::instrument::WithSubscriber for hookgate::StoreError
+impl<T> tracing::instrument::WithSubscriber for hookgate::VerifiedEvent
+impl<T> tracing::instrument::WithSubscriber for hookgate::VerifyError
+impl<T> typenum::type_operators::Same for hookgate::DeadLetterRecord
+impl<T> typenum::type_operators::Same for hookgate::DeliveryId
+impl<T> typenum::type_operators::Same for hookgate::DeliveryRecord
+impl<T> typenum::type_operators::Same for hookgate::DeliveryState
+impl<T> typenum::type_operators::Same for hookgate::FieldSource
+impl<T> typenum::type_operators::Same for hookgate::HmacDigest
+impl<T> typenum::type_operators::Same for hookgate::HmacPreset
+impl<T> typenum::type_operators::Same for hookgate::HookgateError
+impl<T> typenum::type_operators::Same for hookgate::IdempotencyKey
+impl<T> typenum::type_operators::Same for hookgate::InboundRequest
+impl<T> typenum::type_operators::Same for hookgate::InsertOutcome
+impl<T> typenum::type_operators::Same for hookgate::MemoryDeliveryStore
+impl<T> typenum::type_operators::Same for hookgate::OutboxError
+impl<T> typenum::type_operators::Same for hookgate::OutboxMessage
+impl<T> typenum::type_operators::Same for hookgate::ReplayWindow
+impl<T> typenum::type_operators::Same for hookgate::SignatureEncoding
+impl<T> typenum::type_operators::Same for hookgate::SignedPayload
+impl<T> typenum::type_operators::Same for hookgate::StoreError
+impl<T> typenum::type_operators::Same for hookgate::VerifiedEvent
+impl<T> typenum::type_operators::Same for hookgate::VerifyError
+pub const fn hookgate::DeliveryId::as_uuid(&self) -> &uuid::Uuid
+pub const fn hookgate::DeliveryId::from_uuid(uuid::Uuid) -> Self
+pub const fn hookgate::ReplayWindow::max_body_bytes(&self) -> usize
+pub const fn hookgate::ReplayWindow::new(chrono::Duration, usize) -> Self
+pub const fn hookgate::ReplayWindow::tolerance(&self) -> chrono::Duration
+pub const hookgate::VERSION: &str
+pub enum hookgate::DeliveryState
+pub enum hookgate::FieldSource
+pub enum hookgate::HmacDigest
+pub enum hookgate::InsertOutcome
+pub enum hookgate::SignatureEncoding
+pub enum hookgate::SignedPayload
+pub fn hookgate::DeadLetterRecord::clone(&self) -> hookgate::DeadLetterRecord
+pub fn hookgate::DeadLetterRecord::clone_into(&self, &mut T)
+pub fn hookgate::DeadLetterRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::DeadLetterRecord::to_owned(&self) -> T
+pub fn hookgate::DeadLetterRecord::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::DeliveryId::clone(&self) -> hookgate::DeliveryId
+pub fn hookgate::DeliveryId::clone_into(&self, &mut T)
+pub fn hookgate::DeliveryId::eq(&self, &hookgate::DeliveryId) -> bool
+pub fn hookgate::DeliveryId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::DeliveryId::generate() -> Self
+pub fn hookgate::DeliveryId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::DeliveryId::to_owned(&self) -> T
+pub fn hookgate::DeliveryId::to_string(&self) -> alloc::string::String
+pub fn hookgate::DeliveryId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::DeliveryRecord::clone(&self) -> hookgate::DeliveryRecord
+pub fn hookgate::DeliveryRecord::clone_into(&self, &mut T)
+pub fn hookgate::DeliveryRecord::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::DeliveryRecord::from_event(&hookgate::VerifiedEvent) -> core::result::Result<Self, hookgate::StoreError>
+pub fn hookgate::DeliveryRecord::to_owned(&self) -> T
+pub fn hookgate::DeliveryRecord::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::DeliveryState::clone(&self) -> hookgate::DeliveryState
+pub fn hookgate::DeliveryState::clone_into(&self, &mut T)
+pub fn hookgate::DeliveryState::eq(&self, &hookgate::DeliveryState) -> bool
+pub fn hookgate::DeliveryState::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::DeliveryState::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::DeliveryState::to_owned(&self) -> T
+pub fn hookgate::DeliveryState::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::DeliveryStore::dead_letters<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<hookgate::DeadLetterRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::DeliveryStore::fail<'life0, 'life1, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::DeadLetterRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn hookgate::DeliveryStore::get<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::DeliveryRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::DeliveryStore::insert_if_new<'life0, 'async_trait>(&'life0 self, hookgate::DeliveryRecord, hookgate::OutboxMessage) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<hookgate::InsertOutcome, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::DeliveryStore::mark_processed<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::DeliveryStore::replay<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<hookgate::InsertOutcome, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::FieldSource::clone(&self) -> hookgate::FieldSource
+pub fn hookgate::FieldSource::clone_into(&self, &mut T)
+pub fn hookgate::FieldSource::eq(&self, &hookgate::FieldSource) -> bool
+pub fn hookgate::FieldSource::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::FieldSource::to_owned(&self) -> T
+pub fn hookgate::FieldSource::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::HmacDigest::clone(&self) -> hookgate::HmacDigest
+pub fn hookgate::HmacDigest::clone_into(&self, &mut T)
+pub fn hookgate::HmacDigest::eq(&self, &hookgate::HmacDigest) -> bool
+pub fn hookgate::HmacDigest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::HmacDigest::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::HmacDigest::to_owned(&self) -> T
+pub fn hookgate::HmacDigest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::HmacPreset::digest(self, hookgate::HmacDigest) -> Self
+pub fn hookgate::HmacPreset::encoding(self, hookgate::SignatureEncoding) -> Self
+pub fn hookgate::HmacPreset::event_id(self, hookgate::FieldSource) -> Self
+pub fn hookgate::HmacPreset::event_type(self, hookgate::FieldSource) -> Self
+pub fn hookgate::HmacPreset::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::HmacPreset::header(self, http::header::name::HeaderName) -> Self
+pub fn hookgate::HmacPreset::new(platform_core::id::ProviderId, impl core::convert::AsRef<[u8]>) -> Self
+pub fn hookgate::HmacPreset::prefix(self, impl core::convert::Into<alloc::string::String>) -> Self
+pub fn hookgate::HmacPreset::provider(&self) -> platform_core::id::ProviderId
+pub fn hookgate::HmacPreset::replay_window(self, hookgate::ReplayWindow) -> Self
+pub fn hookgate::HmacPreset::signed_payload(self, hookgate::SignedPayload) -> Self
+pub fn hookgate::HmacPreset::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::HmacPreset::verify(&self, &hookgate::InboundRequest) -> core::result::Result<hookgate::VerifiedEvent, hookgate::VerifyError>
+pub fn hookgate::HookgateError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::HookgateError::from(hookgate::OutboxError) -> Self
+pub fn hookgate::HookgateError::from(hookgate::StoreError) -> Self
+pub fn hookgate::HookgateError::from(hookgate::VerifyError) -> Self
+pub fn hookgate::HookgateError::source(&self) -> core::option::Option<&(dyn core::error::Error + 'static)>
+pub fn hookgate::HookgateError::to_string(&self) -> alloc::string::String
+pub fn hookgate::HookgateError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::IdempotencyKey::as_str(&self) -> &str
+pub fn hookgate::IdempotencyKey::clone(&self) -> hookgate::IdempotencyKey
+pub fn hookgate::IdempotencyKey::clone_into(&self, &mut T)
+pub fn hookgate::IdempotencyKey::eq(&self, &hookgate::IdempotencyKey) -> bool
+pub fn hookgate::IdempotencyKey::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::IdempotencyKey::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::IdempotencyKey::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn hookgate::IdempotencyKey::to_owned(&self) -> T
+pub fn hookgate::IdempotencyKey::to_string(&self) -> alloc::string::String
+pub fn hookgate::IdempotencyKey::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::InboundRequest::clone(&self) -> hookgate::InboundRequest
+pub fn hookgate::InboundRequest::clone_into(&self, &mut T)
+pub fn hookgate::InboundRequest::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::InboundRequest::new(platform_core::id::TenantId, platform_core::id::ProviderId, http::header::map::HeaderMap, impl core::convert::Into<bytes::bytes::Bytes>) -> Self
+pub fn hookgate::InboundRequest::to_owned(&self) -> T
+pub fn hookgate::InboundRequest::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::InboundRequest::with_received_at(self, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> Self
+pub fn hookgate::InsertOutcome::clone(&self) -> hookgate::InsertOutcome
+pub fn hookgate::InsertOutcome::clone_into(&self, &mut T)
+pub fn hookgate::InsertOutcome::eq(&self, &hookgate::InsertOutcome) -> bool
+pub fn hookgate::InsertOutcome::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::InsertOutcome::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::InsertOutcome::to_owned(&self) -> T
+pub fn hookgate::InsertOutcome::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::MemoryDeliveryStore::dead_letters<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<alloc::vec::Vec<hookgate::DeadLetterRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::default() -> Self
+pub fn hookgate::MemoryDeliveryStore::enqueue<'life0, 'async_trait>(&'life0 self, hookgate::OutboxMessage) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::fail<'life0, 'life1, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId, &'life1 str) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::DeadLetterRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait, 'life1: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::MemoryDeliveryStore::get<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::DeliveryRecord>, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::insert_if_new<'life0, 'async_trait>(&'life0 self, hookgate::DeliveryRecord, hookgate::OutboxMessage) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<hookgate::InsertOutcome, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::is_empty<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::len<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::mark_processed<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::max_attempts(&self) -> u32
+pub fn hookgate::MemoryDeliveryStore::new() -> Self
+pub fn hookgate::MemoryDeliveryStore::pop<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::OutboxMessage>, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::replay<'life0, 'async_trait>(&'life0 self, platform_core::id::TenantId, hookgate::DeliveryId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<hookgate::InsertOutcome, hookgate::StoreError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::MemoryDeliveryStore::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::MemoryDeliveryStore::with_max_attempts(u32) -> Self
+pub fn hookgate::Outbox::enqueue<'life0, 'async_trait>(&'life0 self, hookgate::OutboxMessage) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::Outbox::is_empty<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<bool, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::Outbox::len<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<usize, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::Outbox::pop<'life0, 'async_trait>(&'life0 self) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<hookgate::OutboxMessage>, hookgate::OutboxError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn hookgate::OutboxError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::OutboxError::to_string(&self) -> alloc::string::String
+pub fn hookgate::OutboxError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::OutboxMessage::clone(&self) -> hookgate::OutboxMessage
+pub fn hookgate::OutboxMessage::clone_into(&self, &mut T)
+pub fn hookgate::OutboxMessage::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::OutboxMessage::from_event(&hookgate::VerifiedEvent) -> Self
+pub fn hookgate::OutboxMessage::to_owned(&self) -> T
+pub fn hookgate::OutboxMessage::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::ReplayWindow::check_body(&self, usize) -> core::result::Result<(), hookgate::VerifyError>
+pub fn hookgate::ReplayWindow::check_timestamp(&self, chrono::datetime::DateTime<chrono::offset::utc::Utc>, chrono::datetime::DateTime<chrono::offset::utc::Utc>) -> core::result::Result<(), hookgate::VerifyError>
+pub fn hookgate::ReplayWindow::clone(&self) -> hookgate::ReplayWindow
+pub fn hookgate::ReplayWindow::clone_into(&self, &mut T)
+pub fn hookgate::ReplayWindow::default() -> Self
+pub fn hookgate::ReplayWindow::eq(&self, &hookgate::ReplayWindow) -> bool
+pub fn hookgate::ReplayWindow::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::ReplayWindow::to_owned(&self) -> T
+pub fn hookgate::ReplayWindow::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::SignatureEncoding::clone(&self) -> hookgate::SignatureEncoding
+pub fn hookgate::SignatureEncoding::clone_into(&self, &mut T)
+pub fn hookgate::SignatureEncoding::eq(&self, &hookgate::SignatureEncoding) -> bool
+pub fn hookgate::SignatureEncoding::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::SignatureEncoding::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn hookgate::SignatureEncoding::to_owned(&self) -> T
+pub fn hookgate::SignatureEncoding::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::SignedPayload::clone(&self) -> hookgate::SignedPayload
+pub fn hookgate::SignedPayload::clone_into(&self, &mut T)
+pub fn hookgate::SignedPayload::eq(&self, &hookgate::SignedPayload) -> bool
+pub fn hookgate::SignedPayload::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::SignedPayload::to_owned(&self) -> T
+pub fn hookgate::SignedPayload::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::StoreError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::StoreError::to_string(&self) -> alloc::string::String
+pub fn hookgate::StoreError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::VerifiedEvent::clone(&self) -> hookgate::VerifiedEvent
+pub fn hookgate::VerifiedEvent::clone_into(&self, &mut T)
+pub fn hookgate::VerifiedEvent::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::VerifiedEvent::to_owned(&self) -> T
+pub fn hookgate::VerifiedEvent::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::Verifier::provider(&self) -> platform_core::id::ProviderId
+pub fn hookgate::Verifier::verify(&self, &hookgate::InboundRequest) -> core::result::Result<hookgate::VerifiedEvent, hookgate::VerifyError>
+pub fn hookgate::VerifyError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn hookgate::VerifyError::to_string(&self) -> alloc::string::String
+pub fn hookgate::VerifyError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn hookgate::presets::describe(&str) -> core::result::Result<&'static str, hookgate::VerifyError>
+pub fn hookgate::presets::generic_sha256(impl core::convert::AsRef<[u8]>, http::header::name::HeaderName) -> hookgate::HmacPreset
+pub fn hookgate::presets::github(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::presets::meta_graph(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::presets::shopify(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::presets::slack(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::presets::stripe(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::presets::twilio(impl core::convert::AsRef<[u8]>) -> hookgate::HmacPreset
+pub fn hookgate::redact_error(&str) -> alloc::string::String
+pub hookgate::DeadLetterRecord::attempts: u32
+pub hookgate::DeadLetterRecord::dead_lettered_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub hookgate::DeadLetterRecord::delivery: hookgate::DeliveryId
+pub hookgate::DeadLetterRecord::provider: platform_core::id::ProviderId
+pub hookgate::DeadLetterRecord::raw: bytes::bytes::Bytes
+pub hookgate::DeadLetterRecord::reason: alloc::string::String
+pub hookgate::DeadLetterRecord::tenant: platform_core::id::TenantId
+pub hookgate::DeliveryRecord::attempts: u32
+pub hookgate::DeliveryRecord::event_id: alloc::string::String
+pub hookgate::DeliveryRecord::event_type: alloc::string::String
+pub hookgate::DeliveryRecord::id: hookgate::DeliveryId
+pub hookgate::DeliveryRecord::provider: platform_core::id::ProviderId
+pub hookgate::DeliveryRecord::raw: bytes::bytes::Bytes
+pub hookgate::DeliveryRecord::received_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub hookgate::DeliveryRecord::state: hookgate::DeliveryState
+pub hookgate::DeliveryRecord::tenant: platform_core::id::TenantId
+pub hookgate::DeliveryState::DeadLettered
+pub hookgate::DeliveryState::Failed
+pub hookgate::DeliveryState::Pending
+pub hookgate::DeliveryState::Processed
+pub hookgate::FieldSource::FirstFormField(&'static [&'static str])
+pub hookgate::FieldSource::Fixed(&'static str)
+pub hookgate::FieldSource::FormField(&'static str)
+pub hookgate::FieldSource::Header(http::header::name::HeaderName)
+pub hookgate::FieldSource::JsonPointer(&'static str)
+pub hookgate::FieldSource::Missing
+pub hookgate::HmacDigest::Sha1
+pub hookgate::HmacDigest::Sha256
+pub hookgate::HookgateError::Outbox(hookgate::OutboxError)
+pub hookgate::HookgateError::Store(hookgate::StoreError)
+pub hookgate::HookgateError::Verify(hookgate::VerifyError)
+pub hookgate::InboundRequest::body: bytes::bytes::Bytes
+pub hookgate::InboundRequest::headers: http::header::map::HeaderMap
+pub hookgate::InboundRequest::provider: platform_core::id::ProviderId
+pub hookgate::InboundRequest::received_at: chrono::datetime::DateTime<chrono::offset::utc::Utc>
+pub hookgate::InboundRequest::tenant: platform_core::id::TenantId
+pub hookgate::InsertOutcome::Duplicate
+pub hookgate::InsertOutcome::Inserted
+pub hookgate::OutboxError::Backend(alloc::string::String)
+pub hookgate::OutboxError::Closed
+pub hookgate::OutboxMessage::delivery: hookgate::DeliveryId
+pub hookgate::OutboxMessage::event_type: alloc::string::String
+pub hookgate::OutboxMessage::payload: serde_json::value::Value
+pub hookgate::OutboxMessage::provider: platform_core::id::ProviderId
+pub hookgate::OutboxMessage::tenant: platform_core::id::TenantId
+pub hookgate::SignatureEncoding::Base64
+pub hookgate::SignatureEncoding::Hex
+pub hookgate::SignedPayload::Body
+pub hookgate::SignedPayload::Slack
+pub hookgate::SignedPayload::Slack::timestamp_header: http::header::name::HeaderName
+pub hookgate::SignedPayload::Stripe
+pub hookgate::SignedPayload::TwilioForm
+pub hookgate::SignedPayload::TwilioForm::url_header: http::header::name::HeaderName
+pub hookgate::StoreError::Backend(alloc::string::String)
+pub hookgate::StoreError::Config(alloc::string::String)
+pub hookgate::StoreError::NotFound(alloc::string::String)
+pub hookgate::VerifiedEvent::delivery: hookgate::DeliveryId
+pub hookgate::VerifiedEvent::event_id: core::option::Option<alloc::string::String>
+pub hookgate::VerifiedEvent::event_type: alloc::string::String
+pub hookgate::VerifiedEvent::payload: serde_json::value::Value
+pub hookgate::VerifiedEvent::provider: platform_core::id::ProviderId
+pub hookgate::VerifiedEvent::raw: bytes::bytes::Bytes
+pub hookgate::VerifiedEvent::tenant: platform_core::id::TenantId
+pub hookgate::VerifyError::BodyTooLarge
+pub hookgate::VerifyError::BodyTooLarge::actual: usize
+pub hookgate::VerifyError::BodyTooLarge::limit: usize
+pub hookgate::VerifyError::Config(alloc::string::String)
+pub hookgate::VerifyError::FutureTimestamp
+pub hookgate::VerifyError::FutureTimestamp::skew_secs: i64
+pub hookgate::VerifyError::InvalidPayload(alloc::string::String)
+pub hookgate::VerifyError::InvalidSignature
+pub hookgate::VerifyError::MalformedHeader(alloc::string::String)
+pub hookgate::VerifyError::MissingHeader(alloc::string::String)
+pub hookgate::VerifyError::ProviderMismatch
+pub hookgate::VerifyError::ProviderMismatch::actual: alloc::string::String
+pub hookgate::VerifyError::ProviderMismatch::expected: alloc::string::String
+pub hookgate::VerifyError::Stale
+pub hookgate::VerifyError::Stale::age_secs: i64
+pub mod hookgate
+pub mod hookgate::presets
+pub struct hookgate::DeadLetterRecord
+pub struct hookgate::DeliveryId(_)
+pub struct hookgate::DeliveryRecord
+pub struct hookgate::HmacPreset
+pub struct hookgate::IdempotencyKey(_)
+pub struct hookgate::InboundRequest
+pub struct hookgate::MemoryDeliveryStore
+pub struct hookgate::OutboxMessage
+pub struct hookgate::ReplayWindow
+pub struct hookgate::VerifiedEvent
+pub trait hookgate::DeliveryStore: core::marker::Send + core::marker::Sync
+pub trait hookgate::Outbox: core::marker::Send + core::marker::Sync
+pub trait hookgate::Verifier: core::marker::Send + core::marker::Sync
+pub type hookgate::DeadLetterRecord::Output = T
+pub type hookgate::DeliveryId::Output = T
+pub type hookgate::DeliveryRecord::Output = T
+pub type hookgate::DeliveryState::Output = T
+pub type hookgate::FieldSource::Output = T
+pub type hookgate::HmacDigest::Output = T
+pub type hookgate::HmacPreset::Output = T
+pub type hookgate::HookgateError::Output = T
+pub type hookgate::IdempotencyKey::Output = T
+pub type hookgate::InboundRequest::Output = T
+pub type hookgate::InsertOutcome::Output = T
+pub type hookgate::MemoryDeliveryStore::Output = T
+pub type hookgate::OutboxError::Output = T
+pub type hookgate::OutboxMessage::Output = T
+pub type hookgate::ReplayWindow::Output = T
+pub type hookgate::SignatureEncoding::Output = T
+pub type hookgate::SignedPayload::Output = T
+pub type hookgate::StoreError::Output = T
+pub type hookgate::VerifiedEvent::Output = T
+pub type hookgate::VerifyError::Output = T
+pub unsafe fn hookgate::DeadLetterRecord::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::DeliveryId::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::DeliveryRecord::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::DeliveryState::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::FieldSource::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::HmacDigest::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::IdempotencyKey::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::InboundRequest::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::InsertOutcome::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::OutboxMessage::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::ReplayWindow::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::SignatureEncoding::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::SignedPayload::clone_to_uninit(&self, *mut u8)
+pub unsafe fn hookgate::VerifiedEvent::clone_to_uninit(&self, *mut u8)
+pub use hookgate::ProviderId
+pub use hookgate::TenantId

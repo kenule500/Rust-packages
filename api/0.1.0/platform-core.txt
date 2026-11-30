@@ -1,0 +1,331 @@
+#[non_exhaustive] pub enum platform_core::ErrorCode
+#[non_exhaustive] pub enum platform_core::IntegrationError
+#[non_exhaustive] pub enum platform_core::ProvisioningMode
+#[non_exhaustive] pub enum platform_core::TokenError
+impl core::clone::Clone for platform_core::Capability
+impl core::clone::Clone for platform_core::ErrorCode
+impl core::clone::Clone for platform_core::IntegrationError
+impl core::clone::Clone for platform_core::ProviderId
+impl core::clone::Clone for platform_core::ProvisioningMode
+impl core::clone::Clone for platform_core::TenantId
+impl core::cmp::Eq for platform_core::Capability
+impl core::cmp::Eq for platform_core::ErrorCode
+impl core::cmp::Eq for platform_core::IntegrationError
+impl core::cmp::Eq for platform_core::ProviderId
+impl core::cmp::Eq for platform_core::ProvisioningMode
+impl core::cmp::Eq for platform_core::TenantId
+impl core::cmp::Ord for platform_core::ProviderId
+impl core::cmp::Ord for platform_core::TenantId
+impl core::cmp::PartialEq for platform_core::Capability
+impl core::cmp::PartialEq for platform_core::ErrorCode
+impl core::cmp::PartialEq for platform_core::IntegrationError
+impl core::cmp::PartialEq for platform_core::ProviderId
+impl core::cmp::PartialEq for platform_core::ProvisioningMode
+impl core::cmp::PartialEq for platform_core::TenantId
+impl core::cmp::PartialOrd for platform_core::ProviderId
+impl core::cmp::PartialOrd for platform_core::TenantId
+impl core::convert::From<&'static str> for platform_core::ProviderId
+impl core::convert::From<platform_core::TenantId> for uuid::Uuid
+impl core::convert::From<uuid::Uuid> for platform_core::TenantId
+impl core::default::Default for platform_core::MemoryTokenStore
+impl core::default::Default for platform_core::Registry
+impl core::error::Error for platform_core::IntegrationError
+impl core::error::Error for platform_core::TokenError
+impl core::fmt::Debug for platform_core::Capability
+impl core::fmt::Debug for platform_core::ErrorCode
+impl core::fmt::Debug for platform_core::IntegrationError
+impl core::fmt::Debug for platform_core::MemoryTokenStore
+impl core::fmt::Debug for platform_core::ProviderId
+impl core::fmt::Debug for platform_core::ProvisioningMode
+impl core::fmt::Debug for platform_core::Registry
+impl core::fmt::Debug for platform_core::Secret
+impl core::fmt::Debug for platform_core::TenantId
+impl core::fmt::Debug for platform_core::TokenError
+impl core::fmt::Display for platform_core::ErrorCode
+impl core::fmt::Display for platform_core::IntegrationError
+impl core::fmt::Display for platform_core::ProviderId
+impl core::fmt::Display for platform_core::Secret
+impl core::fmt::Display for platform_core::TenantId
+impl core::fmt::Display for platform_core::TokenError
+impl core::hash::Hash for platform_core::ErrorCode
+impl core::hash::Hash for platform_core::ProviderId
+impl core::hash::Hash for platform_core::ProvisioningMode
+impl core::hash::Hash for platform_core::TenantId
+impl core::marker::Copy for platform_core::Capability
+impl core::marker::Copy for platform_core::ErrorCode
+impl core::marker::Copy for platform_core::ProviderId
+impl core::marker::Copy for platform_core::ProvisioningMode
+impl core::marker::Copy for platform_core::TenantId
+impl core::marker::Freeze for platform_core::Capability
+impl core::marker::Freeze for platform_core::ErrorCode
+impl core::marker::Freeze for platform_core::IntegrationError
+impl core::marker::Freeze for platform_core::ProviderId
+impl core::marker::Freeze for platform_core::ProvisioningMode
+impl core::marker::Freeze for platform_core::Registry
+impl core::marker::Freeze for platform_core::Secret
+impl core::marker::Freeze for platform_core::TenantId
+impl core::marker::Freeze for platform_core::TokenError
+impl core::marker::Send for platform_core::Capability
+impl core::marker::Send for platform_core::ErrorCode
+impl core::marker::Send for platform_core::IntegrationError
+impl core::marker::Send for platform_core::MemoryTokenStore
+impl core::marker::Send for platform_core::ProviderId
+impl core::marker::Send for platform_core::ProvisioningMode
+impl core::marker::Send for platform_core::Registry
+impl core::marker::Send for platform_core::Secret
+impl core::marker::Send for platform_core::TenantId
+impl core::marker::Send for platform_core::TokenError
+impl core::marker::StructuralPartialEq for platform_core::Capability
+impl core::marker::StructuralPartialEq for platform_core::ErrorCode
+impl core::marker::StructuralPartialEq for platform_core::IntegrationError
+impl core::marker::StructuralPartialEq for platform_core::ProviderId
+impl core::marker::StructuralPartialEq for platform_core::ProvisioningMode
+impl core::marker::StructuralPartialEq for platform_core::TenantId
+impl core::marker::Sync for platform_core::Capability
+impl core::marker::Sync for platform_core::ErrorCode
+impl core::marker::Sync for platform_core::IntegrationError
+impl core::marker::Sync for platform_core::MemoryTokenStore
+impl core::marker::Sync for platform_core::ProviderId
+impl core::marker::Sync for platform_core::ProvisioningMode
+impl core::marker::Sync for platform_core::Registry
+impl core::marker::Sync for platform_core::Secret
+impl core::marker::Sync for platform_core::TenantId
+impl core::marker::Sync for platform_core::TokenError
+impl core::marker::Unpin for platform_core::Capability
+impl core::marker::Unpin for platform_core::ErrorCode
+impl core::marker::Unpin for platform_core::IntegrationError
+impl core::marker::Unpin for platform_core::MemoryTokenStore
+impl core::marker::Unpin for platform_core::ProviderId
+impl core::marker::Unpin for platform_core::ProvisioningMode
+impl core::marker::Unpin for platform_core::Registry
+impl core::marker::Unpin for platform_core::Secret
+impl core::marker::Unpin for platform_core::TenantId
+impl core::marker::Unpin for platform_core::TokenError
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::Capability
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::ErrorCode
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::IntegrationError
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::MemoryTokenStore
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::ProviderId
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::ProvisioningMode
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::Secret
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::TenantId
+impl core::panic::unwind_safe::RefUnwindSafe for platform_core::TokenError
+impl core::panic::unwind_safe::UnwindSafe for platform_core::Capability
+impl core::panic::unwind_safe::UnwindSafe for platform_core::ErrorCode
+impl core::panic::unwind_safe::UnwindSafe for platform_core::IntegrationError
+impl core::panic::unwind_safe::UnwindSafe for platform_core::MemoryTokenStore
+impl core::panic::unwind_safe::UnwindSafe for platform_core::ProviderId
+impl core::panic::unwind_safe::UnwindSafe for platform_core::ProvisioningMode
+impl core::panic::unwind_safe::UnwindSafe for platform_core::Secret
+impl core::panic::unwind_safe::UnwindSafe for platform_core::TenantId
+impl core::panic::unwind_safe::UnwindSafe for platform_core::TokenError
+impl platform_core::Capability
+impl platform_core::ErrorCode
+impl platform_core::IntegrationError
+impl platform_core::MemoryTokenStore
+impl platform_core::ProviderId
+impl platform_core::Registry
+impl platform_core::Secret
+impl platform_core::TenantId
+impl platform_core::TokenStore for platform_core::MemoryTokenStore
+impl<T> alloc::borrow::ToOwned for platform_core::Capability where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for platform_core::ErrorCode where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for platform_core::IntegrationError where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for platform_core::ProviderId where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for platform_core::ProvisioningMode where T: core::clone::Clone
+impl<T> alloc::borrow::ToOwned for platform_core::TenantId where T: core::clone::Clone
+impl<T> alloc::string::ToString for platform_core::ErrorCode where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for platform_core::IntegrationError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for platform_core::ProviderId where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for platform_core::Secret where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for platform_core::TenantId where T: core::fmt::Display + ?core::marker::Sized
+impl<T> alloc::string::ToString for platform_core::TokenError where T: core::fmt::Display + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::Capability where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::ErrorCode where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::IntegrationError where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::MemoryTokenStore where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::ProviderId where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::ProvisioningMode where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::Registry where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::Secret where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::TenantId where T: 'static + ?core::marker::Sized
+impl<T> core::any::Any for platform_core::TokenError where T: 'static + ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::Capability where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::ErrorCode where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::IntegrationError where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::MemoryTokenStore where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::ProviderId where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::ProvisioningMode where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::Registry where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::Secret where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::TenantId where T: ?core::marker::Sized
+impl<T> core::borrow::Borrow<T> for platform_core::TokenError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::Capability where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::ErrorCode where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::IntegrationError where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::MemoryTokenStore where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::ProviderId where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::ProvisioningMode where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::Registry where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::Secret where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::TenantId where T: ?core::marker::Sized
+impl<T> core::borrow::BorrowMut<T> for platform_core::TokenError where T: ?core::marker::Sized
+impl<T> core::clone::CloneToUninit for platform_core::Capability where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for platform_core::ErrorCode where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for platform_core::IntegrationError where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for platform_core::ProviderId where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for platform_core::ProvisioningMode where T: core::clone::Clone
+impl<T> core::clone::CloneToUninit for platform_core::TenantId where T: core::clone::Clone
+pub const fn platform_core::Capability::new(&'static str, platform_core::ProvisioningMode) -> Self
+pub const fn platform_core::ErrorCode::as_str(self) -> &'static str
+pub const fn platform_core::ProviderId::as_str(&self) -> &'static str
+pub const fn platform_core::ProviderId::new(&'static str) -> Self
+pub const fn platform_core::TenantId::as_uuid(&self) -> &uuid::Uuid
+pub const fn platform_core::TenantId::from_uuid(uuid::Uuid) -> Self
+pub const platform_core::VERSION: &str
+pub fn platform_core::Capability::clone(&self) -> platform_core::Capability
+pub fn platform_core::Capability::clone_into(&self, &mut T)
+pub fn platform_core::Capability::eq(&self, &platform_core::Capability) -> bool
+pub fn platform_core::Capability::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::Capability::to_owned(&self) -> T
+pub fn platform_core::Capability::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::ErrorCode::clone(&self) -> platform_core::ErrorCode
+pub fn platform_core::ErrorCode::clone_into(&self, &mut T)
+pub fn platform_core::ErrorCode::eq(&self, &platform_core::ErrorCode) -> bool
+pub fn platform_core::ErrorCode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::ErrorCode::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn platform_core::ErrorCode::to_owned(&self) -> T
+pub fn platform_core::ErrorCode::to_string(&self) -> alloc::string::String
+pub fn platform_core::ErrorCode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::IntegrationError::auth(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::clone(&self) -> platform_core::IntegrationError
+pub fn platform_core::IntegrationError::clone_into(&self, &mut T)
+pub fn platform_core::IntegrationError::code(&self) -> platform_core::ErrorCode
+pub fn platform_core::IntegrationError::config(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::duplicate_provider(platform_core::ProviderId) -> Self
+pub fn platform_core::IntegrationError::eq(&self, &platform_core::IntegrationError) -> bool
+pub fn platform_core::IntegrationError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::IntegrationError::provider(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::quota(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::rate_limit(impl core::convert::Into<alloc::string::String>, core::option::Option<u64>) -> Self
+pub fn platform_core::IntegrationError::scope(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::to_owned(&self) -> T
+pub fn platform_core::IntegrationError::to_string(&self) -> alloc::string::String
+pub fn platform_core::IntegrationError::transport(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::IntegrationError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::IntegrationError::unsupported(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::MemoryTokenStore::default() -> platform_core::MemoryTokenStore
+pub fn platform_core::MemoryTokenStore::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::MemoryTokenStore::get<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<platform_core::Secret>, platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn platform_core::MemoryTokenStore::is_empty(&self) -> bool
+pub fn platform_core::MemoryTokenStore::len(&self) -> usize
+pub fn platform_core::MemoryTokenStore::new() -> Self
+pub fn platform_core::MemoryTokenStore::put<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId, platform_core::Secret) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn platform_core::MemoryTokenStore::revoke<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn platform_core::MemoryTokenStore::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::Provider::capabilities(&self) -> &'static [platform_core::Capability]
+pub fn platform_core::Provider::id(&self) -> platform_core::ProviderId
+pub fn platform_core::ProviderId::clone(&self) -> platform_core::ProviderId
+pub fn platform_core::ProviderId::clone_into(&self, &mut T)
+pub fn platform_core::ProviderId::cmp(&self, &platform_core::ProviderId) -> core::cmp::Ordering
+pub fn platform_core::ProviderId::eq(&self, &platform_core::ProviderId) -> bool
+pub fn platform_core::ProviderId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::ProviderId::from(&'static str) -> Self
+pub fn platform_core::ProviderId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn platform_core::ProviderId::partial_cmp(&self, &platform_core::ProviderId) -> core::option::Option<core::cmp::Ordering>
+pub fn platform_core::ProviderId::to_owned(&self) -> T
+pub fn platform_core::ProviderId::to_string(&self) -> alloc::string::String
+pub fn platform_core::ProviderId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::ProvisioningMode::clone(&self) -> platform_core::ProvisioningMode
+pub fn platform_core::ProvisioningMode::clone_into(&self, &mut T)
+pub fn platform_core::ProvisioningMode::eq(&self, &platform_core::ProvisioningMode) -> bool
+pub fn platform_core::ProvisioningMode::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::ProvisioningMode::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn platform_core::ProvisioningMode::to_owned(&self) -> T
+pub fn platform_core::ProvisioningMode::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::Registry::capabilities(&self, &platform_core::ProviderId) -> core::option::Option<&'static [platform_core::Capability]>
+pub fn platform_core::Registry::default() -> platform_core::Registry
+pub fn platform_core::Registry::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::Registry::get(&self, &platform_core::ProviderId) -> core::option::Option<&platform_core::ProviderRef>
+pub fn platform_core::Registry::is_empty(&self) -> bool
+pub fn platform_core::Registry::iter(&self) -> impl core::iter::traits::iterator::Iterator<Item = &platform_core::ProviderRef>
+pub fn platform_core::Registry::len(&self) -> usize
+pub fn platform_core::Registry::new() -> Self
+pub fn platform_core::Registry::register(&mut self, platform_core::ProviderRef) -> core::result::Result<(), platform_core::IntegrationError>
+pub fn platform_core::Registry::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::Secret::expose(&self) -> &str
+pub fn platform_core::Secret::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::Secret::new(impl core::convert::Into<alloc::string::String>) -> Self
+pub fn platform_core::Secret::to_string(&self) -> alloc::string::String
+pub fn platform_core::Secret::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::TenantId::clone(&self) -> platform_core::TenantId
+pub fn platform_core::TenantId::clone_into(&self, &mut T)
+pub fn platform_core::TenantId::cmp(&self, &platform_core::TenantId) -> core::cmp::Ordering
+pub fn platform_core::TenantId::eq(&self, &platform_core::TenantId) -> bool
+pub fn platform_core::TenantId::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::TenantId::from(uuid::Uuid) -> Self
+pub fn platform_core::TenantId::generate() -> Self
+pub fn platform_core::TenantId::hash<__H: core::hash::Hasher>(&self, &mut __H)
+pub fn platform_core::TenantId::partial_cmp(&self, &platform_core::TenantId) -> core::option::Option<core::cmp::Ordering>
+pub fn platform_core::TenantId::to_owned(&self) -> T
+pub fn platform_core::TenantId::to_string(&self) -> alloc::string::String
+pub fn platform_core::TenantId::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::TokenError::fmt(&self, &mut core::fmt::Formatter<'_>) -> core::fmt::Result
+pub fn platform_core::TokenError::to_string(&self) -> alloc::string::String
+pub fn platform_core::TokenError::try_into(self) -> core::result::Result<U, <U as core::convert::TryFrom<T>>::Error>
+pub fn platform_core::TokenStore::get<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<core::option::Option<platform_core::Secret>, platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn platform_core::TokenStore::put<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId, platform_core::Secret) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn platform_core::TokenStore::revoke<'life0, 'async_trait>(&'life0 self, platform_core::TenantId, platform_core::ProviderId) -> core::pin::Pin<alloc::boxed::Box<(dyn core::future::future::Future<Output = core::result::Result<(), platform_core::TokenError>> + core::marker::Send + 'async_trait)>> where Self: 'async_trait, 'life0: 'async_trait
+pub fn uuid::Uuid::from(platform_core::TenantId) -> Self
+pub mod platform_core
+pub platform_core::Capability::key: &'static str
+pub platform_core::Capability::mode: platform_core::ProvisioningMode
+pub platform_core::ErrorCode::Auth
+pub platform_core::ErrorCode::Config
+pub platform_core::ErrorCode::DuplicateProvider
+pub platform_core::ErrorCode::Provider
+pub platform_core::ErrorCode::Quota
+pub platform_core::ErrorCode::RateLimit
+pub platform_core::ErrorCode::Scope
+pub platform_core::ErrorCode::Transport
+pub platform_core::ErrorCode::Unsupported
+pub platform_core::IntegrationError::Auth
+pub platform_core::IntegrationError::Auth::message: alloc::string::String
+pub platform_core::IntegrationError::Config
+pub platform_core::IntegrationError::Config::message: alloc::string::String
+pub platform_core::IntegrationError::DuplicateProvider
+pub platform_core::IntegrationError::DuplicateProvider::provider: alloc::string::String
+pub platform_core::IntegrationError::Provider
+pub platform_core::IntegrationError::Provider::message: alloc::string::String
+pub platform_core::IntegrationError::Quota
+pub platform_core::IntegrationError::Quota::message: alloc::string::String
+pub platform_core::IntegrationError::RateLimit
+pub platform_core::IntegrationError::RateLimit::message: alloc::string::String
+pub platform_core::IntegrationError::RateLimit::retry_after_secs: core::option::Option<u64>
+pub platform_core::IntegrationError::Scope
+pub platform_core::IntegrationError::Scope::message: alloc::string::String
+pub platform_core::IntegrationError::Transport
+pub platform_core::IntegrationError::Transport::message: alloc::string::String
+pub platform_core::IntegrationError::Unsupported
+pub platform_core::IntegrationError::Unsupported::message: alloc::string::String
+pub platform_core::ProvisioningMode::Api
+pub platform_core::ProvisioningMode::Manual
+pub platform_core::ProvisioningMode::Partner
+pub platform_core::ProvisioningMode::Unsupported
+pub platform_core::TokenError::Backend(alloc::string::String)
+pub platform_core::TokenError::Config(alloc::string::String)
+pub struct platform_core::Capability
+pub struct platform_core::MemoryTokenStore
+pub struct platform_core::ProviderId(_)
+pub struct platform_core::Registry
+pub struct platform_core::Secret(_)
+pub struct platform_core::TenantId(_)
+pub trait platform_core::Provider: core::marker::Send + core::marker::Sync
+pub trait platform_core::TokenStore: core::marker::Send + core::marker::Sync
+pub type platform_core::ProviderRef = alloc::sync::Arc<dyn platform_core::Provider>
+pub unsafe fn platform_core::Capability::clone_to_uninit(&self, *mut u8)
+pub unsafe fn platform_core::ErrorCode::clone_to_uninit(&self, *mut u8)
+pub unsafe fn platform_core::IntegrationError::clone_to_uninit(&self, *mut u8)
+pub unsafe fn platform_core::ProviderId::clone_to_uninit(&self, *mut u8)
+pub unsafe fn platform_core::ProvisioningMode::clone_to_uninit(&self, *mut u8)
+pub unsafe fn platform_core::TenantId::clone_to_uninit(&self, *mut u8)

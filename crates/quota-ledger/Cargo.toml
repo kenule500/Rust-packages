@@ -1,6 +1,6 @@
 [package]
 name = "quota-ledger"
-version = "0.1.0"
+version = "1.0.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -12,6 +12,7 @@ categories = ["database", "development-tools"]
 include = [
     "Cargo.toml",
     "README.md",
+    "CHANGELOG.md",
     "LICENSE-MIT",
     "LICENSE-APACHE",
     "src/**",
@@ -41,7 +42,7 @@ thiserror = "2.0.21"
 # only the v4, v7, and serde features, all of which predate the 1.89 floor.
 uuid = { version = "1", features = ["v4", "v7", "serde"] }
 # Tenant and provider identity are consumed, not redefined.
-platform-core = { path = "../platform-core", version = "0.1.0" }
+platform-core = { path = "../platform-core", version = "1.0.0" }
 # Optional, behind the `postgres` feature. The driver crates are depended on
 # directly rather than through the `sqlx` facade: the facade declares the MySQL
 # and SQLite drivers as optional dependencies on itself, and Cargo resolves

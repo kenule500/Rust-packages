@@ -608,6 +608,7 @@ pub struct CallStatus {
 
 /// The channel an MFA challenge uses.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum MfaChannel {
     /// A text message.
     Sms,

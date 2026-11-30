@@ -1,6 +1,6 @@
 [package]
 name = "dado-yaml"
-version = "0.1.0"
+version = "1.0.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
@@ -23,7 +23,7 @@ all-features = true
 
 [features]
 default = []
-yaml = ["dep:serde", "dep:winnow", "dep:indexmap"]
+yaml = ["dep:serde", "dep:indexmap"]
 diag = []
 graph = []
 emit = []
@@ -31,5 +31,4 @@ glob = []
 
 [dependencies]
 serde = { version = "1.0.229", features = ["derive"], optional = true }
-winnow = { version = "1.0.4", optional = true }
 indexmap = { version = "2.14.2", features = ["serde"], optional = true }

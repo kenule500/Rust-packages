@@ -6,7 +6,7 @@ that talks to four APIs contains one HTTP client, not four.
 
 ```toml
 [dependencies]
-wirekit = { version = "0.1.0", features = ["noaa", "twilio", "sendgrid", "slack"] }
+wirekit = { version = "1.0.0", features = ["noaa", "twilio", "sendgrid", "slack"] }
 ```
 
 The core is always compiled. Features add provider modules; enabling one never

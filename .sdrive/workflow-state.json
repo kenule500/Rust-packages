@@ -1241,7 +1241,7 @@
       "versions": [
         {
           "id": "v1",
-          "phase": "ongoing",
+          "phase": "completed",
           "currentStep": "implementation",
           "gates": {
             "specification": "approved",
@@ -1297,6 +1297,14 @@
               "actor": "kenule500",
               "previousValue": "pending",
               "timestamp": "2026-11-30T16:29:49.336Z"
+            },
+            {
+              "event": "feature_archived",
+              "by": "kenule500",
+              "from": "ongoing",
+              "version": "v1",
+              "mergeCommit": "9ee20876a4fd309733fa6d2a6d60bd86abeba143",
+              "timestamp": "2026-11-30T16:32:08.119Z"
             }
           ]
         }

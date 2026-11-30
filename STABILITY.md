@@ -34,6 +34,10 @@ the shape of a provider's JSON payload — that belongs to the provider.
 | Raising the MSRV floor | minor, with a changelog entry — never a patch |
 | Fixing behaviour without changing the surface | patch |
 
+The floor for the 1.x series is Rust 1.87 (CON-102): every released crate
+inherits `rust-version = "1.87"` from the workspace, and raising that floor is a
+minor release with a changelog entry, never a patch or a silent bump.
+
 A break that only affects an item classified **experimental** is not a semver
 event; see below.
 

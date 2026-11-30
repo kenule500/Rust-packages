@@ -12,6 +12,7 @@ is stale.
 
 | Crate | Version | Publish | Default features | Other features | Description |
 |---|---|---|---|---|---|
+| [`api-freeze-audit-and-1-0-release`](https://github.com/kenule500/Rust-packages/tree/main/crates/api-freeze-audit-and-1-0-release) | 0.1.0 | not published | — | — | Acceptance tests for the 1.0 API freeze, the stability policy, and release readiness (AC-001..AC-018). |
 | [`dado-yaml`](https://github.com/kenule500/Rust-packages/tree/main/crates/dado-yaml) | 1.0.0 | crates.io | — | `diag`, `emit`, `glob`, `graph`, `yaml` | The base layer for config-driven tools: strict YAML, diagnostics, dependency graphs, code emission, and glob matching. |
 | [`design-partner-program-docs`](https://github.com/kenule500/Rust-packages/tree/main/crates/design-partner-program-docs) | 0.1.0 | not published | — | — | Acceptance tests for the design-partner program and case-study docs (AC-001..AC-006). |
 | [`hookgate`](https://github.com/kenule500/Rust-packages/tree/main/crates/hookgate) | 1.0.0 | crates.io | `presets` | — | Inbound webhook verification on raw bytes, replay windows, durable deduplication, an outbox, and dead-letter replay. |

@@ -117,6 +117,7 @@ listed, in source order. Regenerate with `node scripts/docs-errors.js`;
 
 These crates declare no stable error code in their `src/`:
 
+- `api-freeze-audit-and-1-0-release`
 - `design-partner-program-docs`
 - `public-docs-site-and-provider-matrix`
 

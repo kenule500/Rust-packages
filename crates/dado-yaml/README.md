@@ -6,14 +6,14 @@ five feature flags, zero dependencies by default.
 
 ```toml
 [dependencies]
-dado-yaml = { version = "0.1.0", features = ["yaml"] }
+dado-yaml = { version = "1.0.0", features = ["yaml"] }
 ```
 
 Enable every module when you need the whole toolkit:
 
 ```toml
 [dependencies]
-dado-yaml = { version = "0.1.0", features = ["yaml", "diag", "graph", "emit", "glob"] }
+dado-yaml = { version = "1.0.0", features = ["yaml", "diag", "graph", "emit", "glob"] }
 ```
 
 ## Example
@@ -104,9 +104,10 @@ levels, and error messages never echo scalar values.
 
 ## Status
 
-`0.1.0` is the baseline release. All five feature-gated modules are implemented;
+`1.0.0` is the current release. All five feature-gated modules are implemented;
 `yaml` is a strict subset parser rather than a complete YAML 1.2 implementation.
-The crate is pre-1.0 and may make breaking changes in minor releases.
+From `1.0.0` the crate follows semver: a breaking change waits for a major
+release, and the frozen surface is recorded in `api/1.0.0/dado-yaml.txt`.
 
 ## Licence
 

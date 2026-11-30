@@ -60,7 +60,7 @@ Test names carry the AC ID:
 | — | No failing tests in the final run. The first run failed TEST-005 and TEST-011 against real documentation drift; both defects were repaired before this report (section 4). | No |
 
 ## 4. Notes
-- **Framework:** Rust's built-in harness (CON-401/402). The suite ran as `cargo test --workspace --all-features` through `sdrive test`: **344 passed, 0 failed, 2 skipped**, the 326 pre-existing tests plus these 18.
+- **Framework:** Rust's built-in harness (CON-401/402). The suite ran as `cargo test --workspace --all-features` through `sdrive test`: **342 passed, 0 failed, 2 skipped** (344 total), the 326 pre-existing tests plus these 18.
 - **Placement:** a new `publish = false` package, `crates/api-freeze-audit-and-1-0-release`, with targets declared by path so sources live at `tests/api-freeze-audit-and-1-0-release/<subfeature>.rs` (CON-406). It mirrors the two existing acceptance-test packages and drives the shipped tooling rather than re-implementing it.
 - **The tests drive the shipped tooling.** TEST-001, TEST-007, TEST-008 and TEST-009 shell out to `scripts/api-surface.js`; TEST-006 and TEST-010 read `cargo metadata`; TEST-010 runs `cargo package --list`. A second implementation of the freeze rules would agree with the script only until one of the two was edited.
 - **The negative case is real, not assumed.** TEST-007 deletes one item from a regenerated baseline and requires the check to fail, so a checker that silently passed everything would fail the test. The mutation lives in a scratch directory under `target/`, never in the committed baselines.

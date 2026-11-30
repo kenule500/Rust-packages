@@ -1247,7 +1247,7 @@
             "specification": "approved",
             "planning": "approved",
             "implementation": "approved",
-            "review": "pending"
+            "review": "approved"
           },
           "history": [
             {
@@ -1290,6 +1290,13 @@
               "actor": "kenule500",
               "previousValue": "pending",
               "timestamp": "2026-11-29T23:42:02.630Z"
+            },
+            {
+              "event": "review_approved",
+              "by": "kenule500",
+              "actor": "kenule500",
+              "previousValue": "pending",
+              "timestamp": "2026-11-30T16:29:49.336Z"
             }
           ]
         }

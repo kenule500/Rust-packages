@@ -1309,6 +1309,40 @@
           ]
         }
       ]
+    },
+    {
+      "name": "migration-guide-0-x-to-1-0",
+      "branch": "feature/BP-032",
+      "base": "main",
+      "productItems": [
+        "BP-032"
+      ],
+      "currentVersion": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "phase": "backlog",
+          "currentStep": "specification",
+          "gates": {
+            "specification": "pending",
+            "planning": "pending",
+            "implementation": "pending",
+            "review": "pending"
+          },
+          "history": [
+            {
+              "event": "Feature branch feature/BP-032 created from main",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-30T16:30:00Z"
+            },
+            {
+              "event": "Specification and traceability drafted for BP-032 (Migration guide 0.x to 1.0); Gate 1 pending",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-30T16:30:00Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

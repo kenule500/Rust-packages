@@ -1,0 +1,228 @@
+{
+  "feature": "migration-guide-0-x-to-1-0",
+  "version": 1,
+  "phases": [
+    {
+      "phaseId": "P1",
+      "name": "Guide skeleton and world state",
+      "dependencies": [],
+      "tasks": [
+        {
+          "id": "T1.1",
+          "title": "Author the guide skeleton and dependency forms",
+          "description": "Create MIGRATING.md with the scope line (0.1.0 to 1.0.0), the publish state, both dependency forms (repository/git today, registry after the RELEASING.md publish step), and the reading order of the rest of the guide.",
+          "linkedRequirements": [
+            "FR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-001"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.2",
+          "title": "Add the six per-crate sections",
+          "description": "One section per published crate in dependency order (dado-yaml, wirekit, platform-core, quota-ledger, hookgate, syncforge): the 1.0.0 version, each internal path dependency and its version requirement, a changed/unchanged summary, and a link to the crate CHANGELOG.md.",
+          "linkedRequirements": [
+            "FR-002"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-002"
+          ],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "phaseId": "P2",
+      "name": "The break list",
+      "dependencies": [
+        "P1"
+      ],
+      "tasks": [
+        {
+          "id": "T2.1",
+          "title": "Document the twelve non_exhaustive enums",
+          "description": "Add the twelve #[non_exhaustive] entries with crate, module path, enum name, the E0004 error a reader will see, and a before/after snippet with the wildcard arm.",
+          "linkedRequirements": [
+            "FR-003",
+            "NFR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-003"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T2.2",
+          "title": "Add the what-did-not-change section with citations",
+          "description": "State that no public item was removed, no feature was renamed and the stable error codes are unchanged, citing api/classification.json, the six api/1.0.0/*.txt baselines and STABILITY.md for each statement.",
+          "linkedRequirements": [
+            "FR-007",
+            "FR-010"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007"
+          ],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "phaseId": "P3",
+      "name": "Features, MSRV and the checklist",
+      "dependencies": [
+        "P1"
+      ],
+      "tasks": [
+        {
+          "id": "T3.1",
+          "title": "Add the feature policy and dependency stanzas",
+          "description": "Document that the default feature set is empty and features are additive-only (CON-204), with a copy-pasteable dependency stanza per dependency form and the reader's provider feature list.",
+          "linkedRequirements": [
+            "FR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T3.2",
+          "title": "Add the MSRV and toolchain section",
+          "description": "Document that 1.87 is unchanged, the toolchain step to select it, and the rule that a later raise ships in a minor release with a changelog entry (CON-102).",
+          "linkedRequirements": [
+            "FR-008",
+            "NFR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-008"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T3.3",
+          "title": "Add the ordered verification checklist",
+          "description": "List the exact commands (workspace build, workspace test, per-crate feature build, MSRV check) in order with the expected result of each step.",
+          "linkedRequirements": [
+            "FR-008"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-008"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T3.4",
+          "title": "Sweep examples for credentials",
+          "description": "Replace every real key, token and password in the guide's examples with a placeholder and confirm no credential-shaped literal remains (CON-505, NFR-005).",
+          "linkedRequirements": [
+            "FR-009",
+            "NFR-005"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-009"
+          ],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "phaseId": "P4",
+      "name": "Docs and README wiring",
+      "dependencies": [
+        "P1",
+        "P3"
+      ],
+      "tasks": [
+        {
+          "id": "T4.1",
+          "title": "Add the docs page and SUMMARY entry",
+          "description": "Create docs/src/migrating.md containing {{#include ../../MIGRATING.md}} and list the Migrating page in docs/src/SUMMARY.md beside Upgrading.",
+          "linkedRequirements": [
+            "FR-005",
+            "NFR-002",
+            "NFR-006"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-005"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T4.2",
+          "title": "Make upgrading.md point at the guide",
+          "description": "Rewrite docs/src/upgrading.md so it links the canonical guide and no longer duplicates the twelve-enum table, keeping its semver framing and record table.",
+          "linkedRequirements": [
+            "FR-005",
+            "NFR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-005"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T4.3",
+          "title": "Link the guide from the READMEs",
+          "description": "Link the guide from README.md and from each published crate's README.md, or its CHANGELOG.md where that is the better local pointer.",
+          "linkedRequirements": [
+            "FR-006"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-006"
+          ],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "phaseId": "P5",
+      "name": "Verification",
+      "dependencies": [
+        "P2",
+        "P4"
+      ],
+      "tasks": [
+        {
+          "id": "T5.1",
+          "title": "Run the docs checks",
+          "description": "Run node scripts/docs-check.js and confirm every link resolves, the Migrating page is in SUMMARY.md, and the docs build passes.",
+          "linkedRequirements": [
+            "NFR-006"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-005"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T5.2",
+          "title": "Confirm the frozen surface is untouched",
+          "description": "Run node scripts/api-surface.js and sdrive verify to confirm the public surface is unchanged and every planned component exists.",
+          "linkedRequirements": [
+            "FR-007",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T5.3",
+          "title": "Read the guide against the artifacts",
+          "description": "Check every claim in the guide against api/classification.json, the six baselines and STABILITY.md, and correct any disagreement.",
+          "linkedRequirements": [
+            "FR-007",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007"
+          ],
+          "completed": false
+        }
+      ]
+    }
+  ]
+}

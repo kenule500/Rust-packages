@@ -1322,9 +1322,9 @@
         {
           "id": "v1",
           "phase": "backlog",
-          "currentStep": "specification",
+          "currentStep": "planning",
           "gates": {
-            "specification": "pending",
+            "specification": "approved",
             "planning": "pending",
             "implementation": "pending",
             "review": "pending"
@@ -1339,6 +1339,11 @@
               "event": "Specification and traceability drafted for BP-032 (Migration guide 0.x to 1.0); Gate 1 pending",
               "by": "SpecDrive",
               "timestamp": "2026-11-30T16:30:00Z"
+            },
+            {
+              "event": "Gate 1 approved: specification and traceability accepted; plan and tasks drafted; Gate 2 pending",
+              "by": "kenule500",
+              "timestamp": "2026-11-30T17:05:00Z"
             }
           ]
         }

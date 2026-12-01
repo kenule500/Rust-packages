@@ -31,3 +31,7 @@
 - [x] T5.1 Run `node scripts/docs-check.js` and confirm every link resolves, the Migrating page is in `SUMMARY.md`, and the docs build passes.
 - [x] T5.2 Run `node scripts/api-surface.js` and `sdrive verify` to confirm the frozen surface is untouched and every planned component exists.
 - [x] T5.3 Read the guide against `api/classification.json`, the six baselines and `STABILITY.md`, and correct any claim that disagrees with them.
+
+## Phase P6: Fix from review round 1
+
+- [ ] T6.1 Author the guide's acceptance tests and record the test report — no criterion has a test, so coverage is 0% and CON-404 blocks the release. Assert the artifacts the guide cites: enum names and module paths against `api/classification.json`, per-crate item counts against `api/1.0.0/*.txt`, the seven README links, the `SUMMARY.md` entry, the `{{#include}}` target, the checklist commands, and placeholder-only examples; then link the tests in `traceability.json` and write the test report.

@@ -223,6 +223,37 @@
           "completed": true
         }
       ]
+    },
+    {
+      "phaseId": "P6",
+      "name": "Fix from review round 1",
+      "dependencies": [
+        "P5"
+      ],
+      "tasks": [
+        {
+          "id": "T6.1",
+          "title": "Author the guide's acceptance tests and record the test report",
+          "description": "Review round 1 (F1, F2): no acceptance criterion has a test, so coverage is 0% and CON-404 blocks the release. Add assertions over the artifacts the guide cites (enum names and module paths vs api/classification.json, per-crate counts vs api/1.0.0, the seven README links, the SUMMARY entry, the include target, the checklist commands, placeholder-only examples), link them in traceability, and write the test report. Owned by /sdrive:test.",
+          "linkedRequirements": [
+            "FR-001",
+            "FR-007",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-001",
+            "AC-002",
+            "AC-003",
+            "AC-004",
+            "AC-005",
+            "AC-006",
+            "AC-007",
+            "AC-008",
+            "AC-009"
+          ],
+          "completed": false
+        }
+      ]
     }
   ]
 }

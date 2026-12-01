@@ -98,6 +98,13 @@ With a `tracing` subscriber installed, the engine emits:
 - [Workspace README](../../README.md) - package table, status, and reading
   order.
 
+## Upgrading
+
+From `0.1.0`: the guide is
+[`MIGRATING.md`](https://github.com/kenule500/Rust-packages/blob/main/MIGRATING.md);
+the per-release record is
+[`CHANGELOG.md`](https://github.com/kenule500/Rust-packages/blob/main/crates/syncforge/CHANGELOG.md).
+
 ## License
 
 MIT OR Apache-2.0.

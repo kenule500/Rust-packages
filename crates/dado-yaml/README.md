@@ -109,6 +109,13 @@ levels, and error messages never echo scalar values.
 From `1.0.0` the crate follows semver: a breaking change waits for a major
 release, and the frozen surface is recorded in `api/1.0.0/dado-yaml.txt`.
 
+## Upgrading
+
+From `0.1.0`: the guide is
+[`MIGRATING.md`](https://github.com/kenule500/Rust-packages/blob/main/MIGRATING.md);
+the per-release record is
+[`CHANGELOG.md`](https://github.com/kenule500/Rust-packages/blob/main/crates/dado-yaml/CHANGELOG.md).
+
 ## Licence
 
 MIT OR Apache-2.0. See

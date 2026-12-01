@@ -37,3 +37,8 @@ path = "tests/api-freeze-audit-and-1-0-release/enforcement.rs"
 [[test]]
 name = "security_surface"
 path = "tests/api-freeze-audit-and-1-0-release/security_surface.rs"
+
+# BP-032: the 0.1.0 to 1.0.0 migration guide and the READMEs that point at it.
+[[test]]
+name = "guide"
+path = "tests/migration-guide-0-x-to-1-0/guide.rs"

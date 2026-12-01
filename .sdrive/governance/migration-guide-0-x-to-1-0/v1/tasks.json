@@ -252,6 +252,31 @@
             "AC-009"
           ],
           "completed": true
+        },
+        {
+          "id": "T6.2",
+          "title": "Reword the Step 6 no-removals sentence to match the diff",
+          "description": "Review round 2 (F1): MIGRATING.md:205-207 says the 0.1.0 to 1.0.0 diff \"removes zero lines\", while the same Step 6 states \"12 removed and 12 added\" and the baselines confirm exactly that. Reword the sentence so it says no item name disappears from the surface, and keep the 12/12 figure the acceptance test asserts. Owned by /sdrive:apply.",
+          "linkedRequirements": [
+            "FR-007",
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T6.3",
+          "title": "Make the guide acceptance test rustfmt- and clippy-clean",
+          "description": "Review round 2 (F2): crates/api-freeze-audit-and-1-0-release/tests/migration-guide-0-x-to-1-0/guide.rs is not rustfmt-clean (two diffs) and trips clippy manual_is_multiple_of under -D warnings, so the repository code-quality gates fail. Reformat and replace the modulo check with is_multiple_of without weakening any assertion. Owned by /sdrive:test.",
+          "linkedRequirements": [
+            "FR-007"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-007"
+          ],
+          "completed": false
         }
       ]
     }

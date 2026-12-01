@@ -79,9 +79,9 @@ record is the crate's `CHANGELOG.md`, linked in each section.
 - **Changed:** twelve provider enums are now `#[non_exhaustive]`, so a `match` on
   one of them needs a wildcard arm. This is the one change in the release that
   can stop a `0.1.0` consumer from compiling; step 3 covers each enum.
-- **Unchanged:** every other item and signature, every provider module, and
-  every feature name. `adp` is still declared without a module, exactly as in
-  `0.1.0`.
+- **Unchanged:** every other item and signature (8,305 items: 12 rewritten with
+  the attribute, none removed, none added), every provider module, and every
+  feature name. `adp` is still declared without a module, exactly as in `0.1.0`.
 - **Record:** [`crates/wirekit/CHANGELOG.md`](https://github.com/kenule500/Rust-packages/blob/main/crates/wirekit/CHANGELOG.md).
 
 ### `platform-core` 1.0.0

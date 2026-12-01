@@ -1321,7 +1321,7 @@
       "versions": [
         {
           "id": "v1",
-          "phase": "backlog",
+          "phase": "ongoing",
           "currentStep": "implementation",
           "gates": {
             "specification": "approved",
@@ -1349,6 +1349,11 @@
               "event": "Gate 2 approved: plan and tasks accepted; 5 phases, 14 tasks; proposal finalized",
               "by": "kenule500",
               "timestamp": "2026-11-30T17:30:00Z"
+            },
+            {
+              "event": "Lifecycle transition: moved from specs/backlog to specs/ongoing; phase ongoing",
+              "by": "SpecDrive",
+              "timestamp": "2026-11-30T17:45:00Z"
             }
           ]
         }

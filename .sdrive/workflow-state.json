@@ -1326,7 +1326,7 @@
           "gates": {
             "specification": "approved",
             "planning": "approved",
-            "implementation": "pending",
+            "implementation": "approved",
             "review": "pending"
           },
           "history": [
@@ -1359,6 +1359,13 @@
               "event": "Implementation complete on feature/BP-032: MIGRATING.md, docs page, upgrading.md link, README links; verify PASS, 342 tests passed; T4.2 decided to keep the enum list in upgrading.md because BP-031 acceptance tests pin those strings",
               "by": "SpecDrive",
               "timestamp": "2026-12-01T10:30:00Z"
+            },
+            {
+              "event": "implementation_approved",
+              "by": "kenule500",
+              "actor": "kenule500",
+              "previousValue": "pending",
+              "timestamp": "2026-12-01T10:32:34.754Z"
             }
           ]
         }

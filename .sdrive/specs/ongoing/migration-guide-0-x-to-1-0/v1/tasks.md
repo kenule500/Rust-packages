@@ -34,4 +34,4 @@
 
 ## Phase P6: Fix from review round 1
 
-- [ ] T6.1 Author the guide's acceptance tests and record the test report — no criterion has a test, so coverage is 0% and CON-404 blocks the release. Assert the artifacts the guide cites: enum names and module paths against `api/classification.json`, per-crate item counts against `api/1.0.0/*.txt`, the seven README links, the `SUMMARY.md` entry, the `{{#include}}` target, the checklist commands, and placeholder-only examples; then link the tests in `traceability.json` and write the test report.
+- [x] T6.1 Author the guide's acceptance tests and record the test report — no criterion has a test, so coverage is 0% and CON-404 blocks the release. Assert the artifacts the guide cites: enum names and module paths against `api/classification.json`, per-crate item counts against `api/1.0.0/*.txt`, the seven README links, the `SUMMARY.md` entry, the `{{#include}}` target, the checklist commands, and placeholder-only examples; then link the tests in `traceability.json` and write the test report.

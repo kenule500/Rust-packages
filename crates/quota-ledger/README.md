@@ -125,7 +125,7 @@ synthetic success.
 
 ## Upgrading
 
-From `0.1.0`: the guide is
+From an earlier `0.x` release: the guide is
 [`MIGRATING.md`](https://github.com/kenule500/Rust-packages/blob/main/MIGRATING.md);
 the per-release record is
 [`CHANGELOG.md`](https://github.com/kenule500/Rust-packages/blob/main/crates/quota-ledger/CHANGELOG.md).

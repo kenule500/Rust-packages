@@ -1322,7 +1322,7 @@
         {
           "id": "v1",
           "phase": "ongoing",
-          "currentStep": "implementation",
+          "currentStep": "review",
           "gates": {
             "specification": "approved",
             "planning": "approved",
@@ -1354,6 +1354,11 @@
               "event": "Lifecycle transition: moved from specs/backlog to specs/ongoing; phase ongoing",
               "by": "SpecDrive",
               "timestamp": "2026-11-30T17:45:00Z"
+            },
+            {
+              "event": "Implementation complete on feature/BP-032: MIGRATING.md, docs page, upgrading.md link, README links; verify PASS, 342 tests passed; T4.2 decided to keep the enum list in upgrading.md because BP-031 acceptance tests pin those strings",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-01T10:30:00Z"
             }
           ]
         }

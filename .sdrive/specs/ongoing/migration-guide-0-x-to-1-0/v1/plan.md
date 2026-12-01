@@ -56,15 +56,7 @@ Snippets are minimal and name only items present in `api/1.0.0/<crate>.txt`. The
 
 ## Data Model
 
-No runtime data. The guide is a document with a fixed section order; the plan records it as an entity so `sdrive verify` can confirm the sections exist.
-
-| Entity | Action | Fields |
-|---|---|---|
-| `MIGRATING.md` | create | `scope` (string), `dependencyForms` (array), `crateSections` (array), `breakList` (array), `checklist` (array) |
-| `docs/src/migrating.md` | create | `include` (string) |
-| `docs/src/upgrading.md` | update | `breakList` (array, removed) |
-| `docs/src/SUMMARY.md` | update | `migratingEntry` (string) |
-| `README.md` | update | `migrationLink` (string) |
+No data model, and no entity: this feature stores nothing and defines no type. `plan.json` therefore records `dataModel.flowDescription` only, because a document is not a code entity and listing the guide's sections as entities would make `sdrive verify` look for types that must never exist. The document's required sections are specified in `MIGRATING.md`'s own structure and checked by the guide-vs-artifact read-through (T5.3), not by a schema.
 
 ## API Contracts
 

@@ -203,8 +203,9 @@ These statements are about `1.0.0` and are checked against committed artifacts,
 not recalled:
 
 - **No public item was removed.** The six `api/0.1.0/*.txt` and
-  `api/1.0.0/*.txt` baselines hold 10,880 items between them, and the diff
-  removes zero lines.
+  `api/1.0.0/*.txt` baselines hold 10,880 items between them, and no item name
+  is missing from the `1.0.0` surface: every name declared by `0.1.0` is still
+  declared.
 - **No signature changed, and no feature was renamed or re-defaulted.** The only
   differing lines are the twelve `wirekit` enums that gained
   `#[non_exhaustive]`: 12 removed and 12 added, nothing else.

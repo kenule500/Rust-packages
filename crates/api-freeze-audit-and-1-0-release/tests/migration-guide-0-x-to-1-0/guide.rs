@@ -67,7 +67,7 @@ fn with_thousands(value: usize) -> String {
     let digits = value.to_string();
     let mut out = String::new();
     for (index, ch) in digits.chars().enumerate() {
-        if index > 0 && (digits.len() - index) % 3 == 0 {
+        if index > 0 && (digits.len() - index).is_multiple_of(3) {
             out.push(',');
         }
         out.push(ch);
@@ -92,7 +92,9 @@ fn ac_001_guide_opens_with_scope_and_both_dependency_forms() {
     // repository at a tracked commit, and the registry once published.
     for krate in CRATES {
         assert!(
-            guide.contains(&format!(r#"{krate} = {{ path = "../Rust-packages/crates/{krate}"#)),
+            guide.contains(&format!(
+                r#"{krate} = {{ path = "../Rust-packages/crates/{krate}"#
+            )),
             "{krate} has no path stanza"
         );
     }
@@ -443,7 +445,8 @@ fn ac_009_examples_contain_no_secret_shaped_literal() {
         if !in_block {
             continue;
         }
-        for token in line.split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '-')) {
+        for token in line.split(|ch: char| !(ch.is_ascii_alphanumeric() || ch == '_' || ch == '-'))
+        {
             assert!(
                 token.len() < 32,
                 "a credential-shaped literal sits in a code block: {token}"

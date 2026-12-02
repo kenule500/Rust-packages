@@ -277,7 +277,8 @@
           "linkedAcceptanceCriteria": [
             "AC-007"
           ],
-          "completed": false
+          "completed": true,
+          "completedAt": "2026-12-02T10:54:07.820Z"
         }
       ]
     }

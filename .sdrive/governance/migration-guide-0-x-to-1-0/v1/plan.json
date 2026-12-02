@@ -1,0 +1,212 @@
+{
+  "feature": "migration-guide-0-x-to-1-0",
+  "version": 1,
+  "architecture": {
+    "approach": "Treat the guide as derived content: every factual statement is written against api/classification.json, api/1.0.0/<crate>.txt, STABILITY.md or a crate CHANGELOG.md, so the guide is reviewable by diffing it against those files. One document is canonical, MIGRATING.md at the root; docs/src/migrating.md includes it with {{#include ../../MIGRATING.md}} so both renderings are the same bytes, and docs/src/upgrading.md drops its duplicated break table and links the guide. Per-crate sections are ordered by dependency depth, and the twelve #[non_exhaustive] enums are grouped by provider module with their import path.",
+    "components": [
+      {
+        "name": "MIGRATING.md",
+        "action": "create",
+        "description": "Canonical guide: publish state, dependency stanzas, per-crate sections, twelve breaks, features, MSRV, checklist"
+      },
+      {
+        "name": "docs/src/migrating.md",
+        "action": "create",
+        "description": "mdBook page that includes the root guide"
+      },
+      {
+        "name": "docs/src/upgrading.md",
+        "action": "modify",
+        "description": "Point at the guide and drop the duplicated break table"
+      },
+      {
+        "name": "docs/src/SUMMARY.md",
+        "action": "modify",
+        "description": "List the Migrating page"
+      },
+      {
+        "name": "README.md",
+        "action": "modify",
+        "description": "Link the migration guide"
+      },
+      {
+        "name": "crates/dado-yaml/README.md",
+        "action": "modify",
+        "description": "Link the guide"
+      },
+      {
+        "name": "crates/wirekit/README.md",
+        "action": "modify",
+        "description": "Link the guide and its changelog"
+      },
+      {
+        "name": "crates/platform-core/README.md",
+        "action": "modify",
+        "description": "Link the guide"
+      },
+      {
+        "name": "crates/quota-ledger/README.md",
+        "action": "modify",
+        "description": "Link the guide"
+      },
+      {
+        "name": "crates/hookgate/README.md",
+        "action": "modify",
+        "description": "Link the guide"
+      },
+      {
+        "name": "crates/syncforge/README.md",
+        "action": "modify",
+        "description": "Link the guide"
+      },
+      {
+        "name": "STABILITY.md",
+        "action": "reuse",
+        "description": "Evidence for the semver, MSRV and feature statements"
+      },
+      {
+        "name": "api/classification.json",
+        "action": "reuse",
+        "description": "Evidence for the twelve decisions and the zero removals"
+      },
+      {
+        "name": "api/1.0.0/dado-yaml.txt",
+        "action": "reuse",
+        "description": "Baseline for the dado-yaml snippets"
+      },
+      {
+        "name": "api/1.0.0/wirekit.txt",
+        "action": "reuse",
+        "description": "Baseline for the twelve enum snippets and the feature stanza"
+      },
+      {
+        "name": "api/1.0.0/platform-core.txt",
+        "action": "reuse",
+        "description": "Baseline for the platform-core section"
+      },
+      {
+        "name": "api/1.0.0/quota-ledger.txt",
+        "action": "reuse",
+        "description": "Baseline for the quota-ledger section"
+      },
+      {
+        "name": "api/1.0.0/hookgate.txt",
+        "action": "reuse",
+        "description": "Baseline for the hookgate section"
+      },
+      {
+        "name": "api/1.0.0/syncforge.txt",
+        "action": "reuse",
+        "description": "Baseline for the syncforge section"
+      },
+      {
+        "name": "crates/dado-yaml/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the dado-yaml section"
+      },
+      {
+        "name": "crates/wirekit/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the wirekit section"
+      },
+      {
+        "name": "crates/platform-core/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the platform-core section"
+      },
+      {
+        "name": "crates/quota-ledger/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the quota-ledger section"
+      },
+      {
+        "name": "crates/hookgate/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the hookgate section"
+      },
+      {
+        "name": "crates/syncforge/CHANGELOG.md",
+        "action": "reuse",
+        "description": "Per-release record linked from the syncforge section"
+      }
+    ],
+    "referencedRequirementIds": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-004",
+      "FR-005",
+      "FR-006",
+      "FR-007",
+      "FR-008",
+      "FR-009",
+      "FR-010",
+      "NFR-001",
+      "NFR-002",
+      "NFR-003",
+      "NFR-004",
+      "NFR-005",
+      "NFR-006"
+    ]
+  },
+  "dataModel": {
+    "flowDescription": "The guide is authored once at the repository root. docs/src/migrating.md includes it at build time, docs/src/upgrading.md links it instead of duplicating the break table, and the READMEs link it. No runtime data flows; the only transform is mdBook expanding the include into the rendered page.",
+    "entities": []
+  },
+  "apiContracts": [],
+  "securityConsiderations": [
+    {
+      "requirementId": "NFR-005",
+      "description": "Every example uses placeholders and no real credential is added; the review inspects each example (CON-505, CON-519)."
+    }
+  ],
+  "performanceConsiderations": [
+    {
+      "requirementId": "NFR-006",
+      "strategy": "Reuse the existing mdBook build and docs-check.js: the page adds no runtime path, no new dependency and no new CI step, so the docs pipeline budget is unchanged.",
+      "description": "The guide renders in the existing mdBook build and adds no runtime path; docs-check and the build stay green."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "mdBook",
+      "type": "external",
+      "action": "no_change",
+      "notes": "Renders the new page through {{#include}}; version unchanged."
+    },
+    {
+      "name": "scripts/docs-check.js",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Verifies links and SUMMARY membership; no change to the script."
+    },
+    {
+      "name": "crate READMEs",
+      "type": "internal",
+      "action": "update",
+      "notes": "Each published crate links the guide or its changelog."
+    }
+  ],
+  "risks": [
+    {
+      "description": "The guide drifts from the baselines and becomes a second, wrong source of truth.",
+      "mitigation": "Every claim cites an artifact; the review reads api/classification.json beside the guide."
+    },
+    {
+      "description": "A future minor release makes a snippet stale.",
+      "mitigation": "The guide is scoped to 0.1.0 to 1.0.0, snippets stay minimal, and the changelog remains the record for later versions."
+    },
+    {
+      "description": "The break list ends up in two places and they disagree.",
+      "mitigation": "docs/src/upgrading.md stops owning the list and points at the guide (FR-005, NFR-003)."
+    },
+    {
+      "description": "The guide over-promises because nothing is published and the registry stanza is aspirational.",
+      "mitigation": "EC-003 states the publish state explicitly and ties the registry stanza to RELEASING.md."
+    },
+    {
+      "description": "Documentation-only work is under-verified and a snippet does not compile.",
+      "mitigation": "NFR-001 and AC-003 require snippets to match the baselines, and the review spot-checks the twelve enum snippets."
+    }
+  ]
+}

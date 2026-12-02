@@ -41,6 +41,12 @@ waiting for a third party to adopt it.
 
 ## Upgrading from `0.1.0` to `1.0.0`
 
+The guide for the move is [`MIGRATING.md`](https://github.com/kenule500/Rust-packages/blob/main/MIGRATING.md),
+rendered here as [Migrating from 0.x to 1.0](migrating.md): per-crate sections,
+the twelve enums with their module paths, the feature and MSRV steps, and a
+verification checklist. This page keeps the release narrative and the list of
+what changed; the procedure lives in the guide.
+
 The 1.0 audit removed nothing and changed no signature. One change can break a
 consumer.
 
@@ -85,25 +91,7 @@ that has never been released has no published API to break.
 ## Upgrading a provider dependency
 
 `wirekit` provider modules are additive Cargo features: enabling one never
-enables another (CON-204), and the default feature set enables none of them. An
-upgrade never has to reason about a provider you did not ask for.
-
-```toml
-wirekit = { version = "1.0", features = ["twilio", "sendgrid"] }
-```
-
-If a provider feature disappears, the change is a break and is listed in the
-`wirekit` changelog.
-
-## Checklist for an upgrade
-
-1. Read the changelog entry for the version you are moving to, and the entries
-   for every version in between. A `0.x` minor could break in several places at
-   once; from `1.0` on, only a major may, and a break is listed there first.
-2. Build with the same feature set you shipped. A provider you did not enable
-   cannot break you; a provider you did enable is the one to test.
-3. Search your code for the stable error codes you match on. Those do not
-   change, so a match arm that stops compiling means the code was renamed by
-   mistake — report it rather than working around it.
-4. Run your own test suite. This repository's suite proves the crate, not your
-   call sites.
+enables another (CON-204), and the default feature set enables none of them. The
+feature table and the dependency stanzas are in
+[Migrating from 0.x to 1.0](migrating.md). If a provider feature disappears, the
+change is a break and is listed in the `wirekit` changelog.

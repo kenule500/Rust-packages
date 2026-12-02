@@ -1,0 +1,274 @@
+{
+  "feature": "migration-guide-0-x-to-1-0",
+  "title": "Migration guide 0.x to 1.0",
+  "version": 1,
+  "overview": {
+    "problemStatement": "The workspace is at 1.0.0 and the freeze is mechanical, but the upgrade path is not written down as a path. docs/src/upgrading.md explains what changed between the 0.1.0 tree and this one, yet it is a page about the release rather than a guide for a person holding a 0.1.0 consumer: it does not go crate by crate, its twelve #[non_exhaustive] enums are listed without the module a reader needs to import, it has no copy-pasteable dependency stanzas, and there is no ordered checklist with the commands that prove the migration worked. Nothing is published to crates.io, so a reader's first question - whether the guide describes a released version or a repository state - is not answered at all. BP-032 exists because the backlog says a 0.x user must be able to upgrade without guessing.",
+    "proposedSolution": "Write one canonical migration guide, MIGRATING.md at the repository root, covering 0.1.0 to 1.0.0. It opens with the state of the world (nothing published; both dependency stanzas), gives every published crate its own section (its 1.0.0 version, the version requirement for each internal path dependency, what changed and what did not), lists each of the twelve #[non_exhaustive] enums with crate, module path, enum name and a compiling before/after snippet, states the feature and MSRV policy with a copy-pasteable feature stanza, records what did not change with the evidence that proves it, and ends with an ordered checklist of exact commands and their expected results. docs/src/upgrading.md stops owning the break list and points at the guide; a docs/src/migrating.md page includes the root document so the mdBook renders the same bytes; the root README and the six crate READMEs link it. The feature is documentation only: no crate code, version, or frozen surface changes.",
+    "targetAudience": "External Rust developers who have a 0.1.0 consumer and want 1.0.0 without guessing; maintainers answering upgrade questions who need one canonical document and a checklist they can paste into an issue.",
+    "assumptions": [
+      "The six published crates are the migration surface: dado-yaml, wirekit, platform-core, quota-ledger, hookgate, syncforge. design-partner-program-docs and public-docs-site-and-provider-matrix are publish = false acceptance-test shells and are excluded.",
+      "The only breaking change between the 0.1.0 tree and 1.0.0 is the twelve #[non_exhaustive] provider enums recorded by BP-031; no item was removed, no feature renamed, and the MSRV is still 1.87.",
+      "Nothing is published to crates.io. The guide documents the repository/git dependency form as the one that works today and the registry form as the one that becomes valid after the human publish step in RELEASING.md.",
+      "The frozen inventory (api/classification.json, api/1.0.0/*.txt) and STABILITY.md are the sources of truth the guide cites; the guide MUST NOT introduce a fact those artifacts cannot back.",
+      "No external research was performed: the guide documents this repository, and the semver framing it reuses is already cited in the constitution and STABILITY.md."
+    ]
+  },
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Upgrade a 0.1.0 consumer in one pass",
+      "role": "external Rust developer",
+      "want": "a single guide that takes me from 0.1.0 to 1.0.0",
+      "benefit": "I do not have to reconstruct the move from changelogs",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-001",
+          "text": "Given a consumer on the 0.1.0 tree, when the repository is checked out at 1.0.0, then MIGRATING.md exists at the repository root, states the workspace version and the fact that nothing is published yet, and can be followed from dependency stanza to verification checklist without opening another document."
+        },
+        {
+          "id": "AC-002",
+          "text": "Given the guide, when a reader reaches a published crate, then that crate has its own section naming its 1.0.0 version, the version requirement for each internal path dependency it pulls in, and a changed/unchanged summary for that crate."
+        },
+        {
+          "id": "AC-003",
+          "text": "Given the twelve #[non_exhaustive] provider enums, when the reader reaches them, then each is listed with its crate, module path, enum name, and a before/after snippet whose wildcard arm compiles against 1.0.0."
+        }
+      ]
+    },
+    {
+      "id": "US-002",
+      "title": "Find the same guide from the docs and the READMEs",
+      "role": "developer reading the published docs or a crate page",
+      "want": "the migration guide reachable from where I already am",
+      "benefit": "I do not have to know it lives at the repository root",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-004",
+          "text": "Given a consumer who enables provider features, when the guide states the feature policy, then it states that the default feature set is empty, that features are additive-only (CON-204), and gives a copy-pasteable dependency stanza with the feature list a reader can edit."
+        },
+        {
+          "id": "AC-005",
+          "text": "Given docs/src/, when the docs are built, then a migrating page renders the canonical guide, docs/src/upgrading.md points at it instead of owning a second copy of the break list, and node scripts/docs-check.js passes with the page present in SUMMARY.md."
+        },
+        {
+          "id": "AC-006",
+          "text": "Given the root README.md and each published crate's README.md, when a reader looks for upgrade instructions, then the root README links the guide, and every crate README links the guide or its CHANGELOG.md."
+        }
+      ]
+    },
+    {
+      "id": "US-003",
+      "title": "Trust every claim in the guide",
+      "role": "maintainer reviewing an upgrade question",
+      "want": "every claim in the guide to be backed by a committed artifact",
+      "benefit": "a support answer and the guide cannot disagree",
+      "acceptanceCriteria": [
+        {
+          "id": "AC-007",
+          "text": "Given any claim in the guide, when it is checked against api/classification.json, api/1.0.0/*.txt, STABILITY.md and the crate CHANGELOG.md files, then the claim is either identical to those artifacts or explicitly cites them, and the no-removals / no-renames / stable-error-code statements match the frozen inventory."
+        },
+        {
+          "id": "AC-008",
+          "text": "Given a reader at the end of the guide, when they work through the checklist, then it lists exact commands (workspace build and test, a per-crate feature build, the MSRV check) in order, with the expected result of each and the 1.87 toolchain step."
+        },
+        {
+          "id": "AC-009",
+          "text": "Given every example in the guide, when it is inspected for credentials, then no real key, token, or password appears and every secret-shaped value is a placeholder (CON-505)."
+        }
+      ]
+    }
+  ],
+  "functionalRequirements": [
+    {
+      "id": "FR-001",
+      "text": "A MIGRATING.md at the repository root MUST be the canonical 0.1.0 to 1.0.0 migration guide and MUST be self-contained from dependency stanza to verification checklist.",
+      "linkedAcceptanceCriteria": [
+        "AC-001"
+      ]
+    },
+    {
+      "id": "FR-002",
+      "text": "The guide MUST give each of the six published crates its own section, naming the crate's 1.0.0 version, the version requirement for every internal path dependency, and what changed versus what did not.",
+      "linkedAcceptanceCriteria": [
+        "AC-002"
+      ]
+    },
+    {
+      "id": "FR-003",
+      "text": "The guide MUST list every #[non_exhaustive] type recorded by BP-031 with its module path and a before/after snippet whose wildcard arm compiles against 1.0.0.",
+      "linkedAcceptanceCriteria": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "FR-004",
+      "text": "The guide MUST state that Cargo features are additive-only and the default set is empty, and MUST provide a copy-pasteable dependency stanza per dependency form in use.",
+      "linkedAcceptanceCriteria": [
+        "AC-004"
+      ]
+    },
+    {
+      "id": "FR-005",
+      "text": "docs/src/upgrading.md MUST stop duplicating the break list and point at the canonical guide, and a docs/src/migrating.md page MUST render the guide and appear in SUMMARY.md.",
+      "linkedAcceptanceCriteria": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "FR-006",
+      "text": "The root README.md MUST link the guide, and each published crate's README.md MUST link the guide or its CHANGELOG.md.",
+      "linkedAcceptanceCriteria": [
+        "AC-006"
+      ]
+    },
+    {
+      "id": "FR-007",
+      "text": "Every factual claim in the guide MUST be backed by api/classification.json, an api/1.0.0/<crate>.txt baseline, STABILITY.md, or a CHANGELOG.md, and MUST NOT contradict them.",
+      "linkedAcceptanceCriteria": [
+        "AC-007"
+      ]
+    },
+    {
+      "id": "FR-008",
+      "text": "The guide MUST end with an ordered verification checklist of exact commands and their expected results, including the toolchain step.",
+      "linkedAcceptanceCriteria": [
+        "AC-008"
+      ]
+    },
+    {
+      "id": "FR-009",
+      "text": "Every example in the guide MUST use placeholders for secret-shaped values and MUST NOT contain a credential (CON-505).",
+      "linkedAcceptanceCriteria": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "FR-010",
+      "text": "The guide MUST state the things that did not change (no public item removed, no feature renamed, stable error codes unchanged) and MUST cite the artifact that proves each statement.",
+      "linkedAcceptanceCriteria": [
+        "AC-007"
+      ]
+    }
+  ],
+  "nonFunctionalRequirements": [
+    {
+      "id": "NFR-001",
+      "text": "Every Rust snippet in the guide MUST be valid against the 1.0.0 surface as recorded in the baselines; no snippet may call an item the baselines do not contain.",
+      "linkedAcceptanceCriteria": [
+        "AC-003"
+      ]
+    },
+    {
+      "id": "NFR-002",
+      "text": "Every page MUST render correctly in both mdBook and GitHub Markdown, using relative links and no HTML-only construct.",
+      "linkedAcceptanceCriteria": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "NFR-003",
+      "text": "The guide MUST remain the single source for the break list: docs/src/upgrading.md and the docs page MUST reference it rather than restate it, while CHANGELOG.md stays the per-release record.",
+      "linkedAcceptanceCriteria": [
+        "AC-005"
+      ]
+    },
+    {
+      "id": "NFR-004",
+      "text": "The feature MUST be documentation-only: no crate source, version, or frozen surface changes, and node scripts/api-surface.js MUST stay green.",
+      "linkedAcceptanceCriteria": [
+        "AC-007"
+      ]
+    },
+    {
+      "id": "NFR-005",
+      "text": "The feature MUST NOT add or expose credentials; examples use placeholders and callers remain responsible for supplying configuration (CON-505, CON-519).",
+      "linkedAcceptanceCriteria": [
+        "AC-009"
+      ]
+    },
+    {
+      "id": "NFR-006",
+      "text": "The existing docs checks MUST pass: node scripts/docs-check.js resolves every link and finds every page in SUMMARY.md, and the mdBook build succeeds.",
+      "linkedAcceptanceCriteria": [
+        "AC-005"
+      ]
+    }
+  ],
+  "edgeCases": [
+    {
+      "id": "EC-001",
+      "description": "A reader's match has no wildcard arm, so cargo build fails with E0004.",
+      "expectedBehavior": "The guide shows the compiler error, the wildcard arm, and the reason the enum is #[non_exhaustive]."
+    },
+    {
+      "id": "EC-002",
+      "description": "A reader depends on one of the two publish = false shells.",
+      "expectedBehavior": "The guide names both and states they are acceptance-test crates that are neither published nor part of the migration."
+    },
+    {
+      "id": "EC-003",
+      "description": "A reader expects a crates.io version.",
+      "expectedBehavior": "The guide states nothing is published, gives the repository/git dependency form that works today, and gives the registry form that becomes valid after the RELEASING.md publish step."
+    },
+    {
+      "id": "EC-004",
+      "description": "An existing crate README already has an upgrading paragraph.",
+      "expectedBehavior": "The guide is linked from it rather than duplicated; the README keeps only the link and its changelog reference."
+    },
+    {
+      "id": "EC-005",
+      "description": "docs-check rejects a link from docs/src/ to a file outside docs/src/.",
+      "expectedBehavior": "The docs page uses the include mechanism or a repository URL, and the check stays green."
+    },
+    {
+      "id": "EC-006",
+      "description": "A future 1.x minor adds an item.",
+      "expectedBehavior": "The guide is scoped to 0.1.0 to 1.0.0 and says so in its first paragraph."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "mdBook pipeline and scripts/docs-check.js",
+      "type": "internal",
+      "notes": "Rendered into the existing docs site; docs-check must stay green."
+    },
+    {
+      "name": "docs/src/upgrading.md, docs/src/SUMMARY.md, README.md and the six crate READMEs",
+      "type": "internal",
+      "notes": "Modified; upgrading.md stops owning the break list."
+    },
+    {
+      "name": "api/classification.json, api/1.0.0/*.txt, STABILITY.md, crate CHANGELOG.md files",
+      "type": "internal",
+      "notes": "Reused as the evidence the guide cites; not edited."
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "The guide drifts from the baselines and becomes a second, wrong source of truth.",
+      "mitigation": "Every claim cites an artifact (FR-007) and the review reads api/classification.json beside the guide."
+    },
+    {
+      "id": "RISK-002",
+      "description": "A future minor release makes a snippet stale.",
+      "mitigation": "The guide is scoped to 0.1.0 to 1.0.0, snippets stay minimal, and the changelog remains the record for later versions."
+    },
+    {
+      "id": "RISK-003",
+      "description": "The break list ends up in two places and they disagree.",
+      "mitigation": "docs/src/upgrading.md stops owning the list and points at the guide (FR-005, NFR-003)."
+    },
+    {
+      "id": "RISK-004",
+      "description": "The guide over-promises because nothing is published and the registry stanza is aspirational.",
+      "mitigation": "EC-003 states the publish state explicitly and ties the registry stanza to RELEASING.md."
+    },
+    {
+      "id": "RISK-005",
+      "description": "Documentation-only work is under-tested and a snippet does not compile.",
+      "mitigation": "NFR-001 and AC-003 require snippets to match the baselines, and the review spot-checks the twelve enum snippets."
+    }
+  ]
+}

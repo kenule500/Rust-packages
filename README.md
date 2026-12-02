@@ -179,5 +179,7 @@ audited, not because a third party signed off.
 
 The audit's decisions, including the twelve provider enums that became
 `#[non_exhaustive]`, are in the
-[freeze inventory](docs/src/api-freeze-inventory.md).
+[freeze inventory](docs/src/api-freeze-inventory.md). The move from `0.1.0` to
+`1.0.0` — per crate, with the twelve enums and a verification checklist — is in
+[`MIGRATING.md`](MIGRATING.md).
 

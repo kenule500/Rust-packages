@@ -64,6 +64,13 @@ assert!(registry.get(&ProviderId::new("example")).is_some());
 - [Workspace README](../../README.md) - package table, status, and reading
   order.
 
+## Upgrading
+
+From an earlier `0.x` release: the guide is
+[`MIGRATING.md`](https://github.com/kenule500/Rust-packages/blob/main/MIGRATING.md);
+the per-release record is
+[`CHANGELOG.md`](https://github.com/kenule500/Rust-packages/blob/main/crates/platform-core/CHANGELOG.md).
+
 ## License
 
 MIT OR Apache-2.0.

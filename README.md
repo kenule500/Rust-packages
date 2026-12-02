@@ -7,11 +7,8 @@ to crates.io.
 
 ## Where this lives
 
-```
-C:\Users\KENULE-NWINEE\Documents\vscode-projs\Projects\Packages
-```
-
-Package docs, implementation, releases, and crates.io publishing happen here.
+This repository is the whole project: package docs, implementation, releases,
+and crates.io publishing happen here.
 Other projects — including GIA and OmniStream — consume the crates; they do not
 build them in their own repositories. The Cargo workspace and crates live at the
 repository root; `catalogue/` holds only the provider and design Markdown docs.
@@ -74,7 +71,7 @@ They are **wirekit modules**, not separate crates. Twilio, SendGrid, Meta,
 NOAA, EagleView, QuickBooks, and the rest ship behind wirekit feature flags:
 
 ```toml
-wirekit = { version = "0.1", features = ["twilio", "sendgrid", "quickbooks"] }
+wirekit = { version = "1.0.0", features = ["twilio", "sendgrid", "quickbooks"] }
 ```
 
 Stripe is the one exception: it is documented as a community crate

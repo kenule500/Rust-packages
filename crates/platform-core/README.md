@@ -1,11 +1,21 @@
 # platform-core
 
+[![crates.io](https://img.shields.io/crates/v/platform-core.svg)](https://crates.io/crates/platform-core) [![docs.rs](https://docs.rs/platform-core/badge.svg)](https://docs.rs/platform-core)
+
 Tenant and provider identity, capabilities, an explicit provider registry, and
 a token-store contract for multi-tenant Rust services.
 
 `platform-core` is a **trait crate**. It ships no product vocabulary, no OAuth
 implementation, no quota client, and no webhook client. Those belong to the
 consuming product's adapter crate.
+
+## Install
+
+```sh
+cargo add platform-core
+```
+
+The default features enable the provider registry and the in-memory token store.
 
 ## Features
 
@@ -50,7 +60,7 @@ assert!(registry.get(&ProviderId::new("example")).is_some());
 - No global mutable provider registry.
 - No token encryption; `TokenStore` leaves storage and KMS integration to the
   adapter.
-- No `sqlx` or `axum` features in 0.1.
+- No `sqlx` or `axum` features.
 - No dependency on `wirekit` in this version.
 
 ## Related crates

@@ -1,11 +1,26 @@
 # quota-ledger
 
+[![crates.io](https://img.shields.io/crates/v/quota-ledger.svg)](https://crates.io/crates/quota-ledger) [![docs.rs](https://docs.rs/quota-ledger/badge.svg)](https://docs.rs/quota-ledger)
+
 Per-tenant, per-provider quota reservations with commit, release, exhaustion
 policies, and an optional Postgres ledger.
 
 `quota-ledger` answers one question before an outbound call: may this tenant
 spend one more unit of this provider's quota right now, and what happens if
 they cannot?
+
+## Install
+
+```sh
+cargo add quota-ledger
+```
+
+Add a persistent backend when you need one:
+
+```sh
+cargo add quota-ledger --features postgres
+cargo add quota-ledger --features redis
+```
 
 ## Features
 
@@ -39,8 +54,8 @@ caller's chosen result.
 
 - No process-local rate limiting; that remains the `wirekit` token bucket.
 - No billing, invoicing, currency conversion, or tax logic.
-- No Redis backend in 0.1; the `redis` feature arrives in 0.2.
-- No `no_std` core in 0.1.
+- No backend beyond the in-memory store and the optional `postgres` and `redis` stores.
+- No `no_std` core.
 
 ## Postgres
 

@@ -1,8 +1,18 @@
 # wirekit
 
+[![crates.io](https://img.shields.io/crates/v/wirekit.svg)](https://crates.io/crates/wirekit) [![docs.rs](https://docs.rs/wirekit/badge.svg)](https://docs.rs/wirekit)
+
 **One HTTP client for many providers.** A shared error type, retry policy, rate
 limiter, auth layer, tracing story, and request pipeline — so an application
 that talks to four APIs contains one HTTP client, not four.
+
+## Install
+
+```sh
+cargo add wirekit --features noaa,twilio,sendgrid,slack
+```
+
+Or pin it in `Cargo.toml`:
 
 ```toml
 [dependencies]
@@ -331,6 +341,10 @@ published crate.
 ## Minimum supported Rust version
 
 Rust 1.87, edition 2021.
+
+## Documentation
+
+The full API is documented at [docs.rs/wirekit](https://docs.rs/wirekit).
 
 ## Upgrading
 

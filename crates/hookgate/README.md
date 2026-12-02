@@ -1,11 +1,22 @@
 # hookgate
 
+[![crates.io](https://img.shields.io/crates/v/hookgate.svg)](https://crates.io/crates/hookgate) [![docs.rs](https://docs.rs/hookgate/badge.svg)](https://docs.rs/hookgate)
+
 Inbound webhook verification on raw bytes, replay windows, durable
 deduplication, an outbox, and dead-letter replay.
 
 `hookgate` owns the part of webhook handling that must survive a restart: the
 delivery record, the idempotency key, the replay window, and the handoff to a
 queue.
+
+## Install
+
+```sh
+cargo add hookgate
+```
+
+The default features include the provider presets; disable them with
+`default-features = false` to supply your own verifiers.
 
 ## Features
 
@@ -67,9 +78,9 @@ id.
 ## Non-goals
 
 - No provider client and no outbound HTTP.
-- No HTTP server or `axum` integration in 0.1.
-- No SendGrid ECDSA verifier in 0.1.
-- No standalone binary in 0.1.
+- No HTTP server or `axum` integration.
+- No SendGrid ECDSA verifier.
+- No standalone binary.
 
 ## Related crates
 

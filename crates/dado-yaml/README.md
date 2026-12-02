@@ -1,8 +1,18 @@
 # dado-yaml
 
+[![crates.io](https://img.shields.io/crates/v/dado-yaml.svg)](https://crates.io/crates/dado-yaml) [![docs.rs](https://docs.rs/dado-yaml/badge.svg)](https://docs.rs/dado-yaml)
+
 **The base layer for config-driven tools.** A strict YAML parser, a diagnostics
 renderer, a dependency graph, a code emitter, and a glob matcher — one crate,
 five feature flags, zero dependencies by default.
+
+## Install
+
+```sh
+cargo add dado-yaml --features yaml
+```
+
+Or pin it in `Cargo.toml`:
 
 ```toml
 [dependencies]
@@ -108,6 +118,10 @@ levels, and error messages never echo scalar values.
 `yaml` is a strict subset parser rather than a complete YAML 1.2 implementation.
 From `1.0.0` the crate follows semver: a breaking change waits for a major
 release, and the frozen surface is recorded in `api/1.0.0/dado-yaml.txt`.
+
+## Documentation
+
+The full API is documented at [docs.rs/dado-yaml](https://docs.rs/dado-yaml).
 
 ## Upgrading
 

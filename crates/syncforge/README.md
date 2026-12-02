@@ -1,14 +1,22 @@
 # syncforge
 
+[![crates.io](https://img.shields.io/crates/v/syncforge.svg)](https://crates.io/crates/syncforge) [![docs.rs](https://docs.rs/syncforge/badge.svg)](https://docs.rs/syncforge)
+
 A durable action queue with UUID v7 idempotency, per-action batch results, and
 explicit conflict strategies for offline-first Rust clients.
 
 The action is persisted before it is acknowledged, replayed in order, and
 settled per action so one poison or retrying action cannot block the rest.
 
+## Install
+
+```sh
+cargo add syncforge
+```
+
 ## Features
 
-This crate has no optional features in 0.1. `Storage` and `Transport` are
+This crate has no optional features. `Storage` and `Transport` are
 traits; `MemoryStorage` and `MockTransport` are the reference implementations.
 Both are injected explicitly, so there is no ambient global queue.
 
@@ -82,7 +90,7 @@ With a `tracing` subscriber installed, the engine emits:
 
 ## Non-goals
 
-- No SQLite storage or HTTP transport in 0.1.
+- No SQLite storage or HTTP transport.
 - No connectivity detection and no WASM packaging.
 - No server-side conflict database; the consumer supplies server state.
 - No automatic merge application; the resolution is returned to the caller.
@@ -97,6 +105,10 @@ With a `tracing` subscriber installed, the engine emits:
   and the outbox that can feed a sync queue.
 - [Workspace README](../../README.md) - package table, status, and reading
   order.
+
+## Documentation
+
+The full API is documented at [docs.rs/syncforge](https://docs.rs/syncforge).
 
 ## Upgrading
 

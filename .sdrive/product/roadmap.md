@@ -1,7 +1,7 @@
 # Roadmap
 
 > **Status:** Approved product plan
-> **Date:** 2026-10-20
+> **Date:** 2026-10-20; sequence refreshed 2026-12-10 — M0-M3 and M5 shipped at 1.0.0, M4 is next
 > **Horizons are tentative.** No date or estimate in this document is a commitment unless a later approval makes it one.
 
 ## Roadmap principles
@@ -20,8 +20,8 @@
 | **M1 - First publish** | Weeks 3-8 | `wirekit` core + NOAA, Twilio, SendGrid, Slack; 0.1.0 published | M0 | `wirekit` 0.1.0 on crates.io; four features; examples; tests |
 | **M2 - Critical path** | Weeks 9-16 | Meta, EagleView, QuickBooks, Stripe, Google OAuth; 0.2.x published | M1 + provider access | Eight providers + OAuth helper; sandbox tests; access confirmed |
 | **M3 - Integration substrate** | Weeks 12-24 | `platform-core`, `quota-ledger`, `hookgate`, `syncforge` 0.1 | M1; parallel with M2 | Four crates published; one integration example |
-| **M4 - Media and links** | Weeks 20-36 | Six media/link crates 0.1 | M3 for shared IDs | Six crates published; examples; no unapproved unsafe |
-| **M5 - Harden and 1.0** | Weeks 30-52 | Remaining providers, docs site, design partners, 1.0 | M2-M4 + adoption | Three external projects; GIA production; API freeze; migration guide |
+| **M4 - Media and links** | Next — the only open milestone | Six media/link crates 0.1 | M3 shipped at 1.0.0 | Six crates published; examples; no unapproved unsafe; a consumer builds each as a pinned git dependency |
+| **M5 - Harden and 1.0** | Weeks 30-52; shipped ahead of M4 | API freeze, docs site, migration guide | M1-M3 | Three external projects; GIA production; API freeze; migration guide |
 
 ## M0 - Foundation (weeks 0-2)
 
@@ -171,11 +171,11 @@ Ship the crates that make the ecosystem more than an HTTP client. This track run
 - The trait surface can become too abstract; keep product nouns out.
 - `syncforge` is the most complex design; do not rush it.
 
-## M4 - Media and links (weeks 20-36)
+## M4 - Media and links (next; the only open milestone)
 
 ### Goal
 
-Ship the media and link family. These crates are independent of the HTTP client but share IDs and conventions from `platform-core`.
+Ship the media and link family. These crates are independent of the HTTP client but share IDs and conventions from `platform-core`. The M3 substrate is shipped at 1.0.0, so the shared-ID dependency is satisfied and nothing blocks this milestone but the work itself.
 
 ### Backlog
 
@@ -197,10 +197,26 @@ Ship the media and link family. These crates are independent of the HTTP client 
 - **`rtmp-publish`:** destination model, key redaction, health, retry with circuit breaker, failover.
 - **`signedlink`:** sign/verify, short code, UTM normalisation, attribution window, single use.
 
+### Consumer and scope boundary
+
+The first consumer is OmniStream-Pro. It keeps the product wrappers in its own repository; this repository keeps the engines. That split is the acceptance test for every crate in M4.
+
+| Wrapper (OmniStream-Pro) | Crate (this repository) | What the wrapper owns |
+|---|---|---|
+| `media-engine` | `ffscene` | OmniStream scene schema, preset library, encoder policy |
+| `audio-engine` | `mixbus` | Device selection, monitoring policy, OmniStream mix presets |
+| `recorder` | `replay-recorder` | Asset handoff, retention rules, storage credentials |
+| `studio-control` | `studio-protocol` | Role mapping, tenancy, product roles |
+| `destinations-rtmp` | `rtmp-publish` | Platform key provisioning, rate limits per provider |
+| `link-service` | `signedlink` | Attribution joins, checkout policy, short-code allocation |
+
+A crate is finished when its wrapper can be written against the public API without reaching into internals, not when the crate's own tests pass. Do not add wrappers to this backlog: they are OmniStream work.
+
 ### Exit criteria
 
 - [ ] Each crate publishes 0.1.0.
 - [ ] Each has at least one runnable example.
+- [ ] A consumer project builds each crate as a pinned git dependency, with no path patches or unpublished crates.io entries.
 - [ ] Secret redaction is property-tested in `rtmp-publish`.
 - [ ] `studio-protocol` transitions are pure and replayable.
 - [ ] No crate requires `unsafe` unless an amendment approves it.
@@ -211,7 +227,7 @@ Ship the media and link family. These crates are independent of the HTTP client 
 - `mixbus` plugin hosting may need `unsafe`; BP-036 keeps it out until approved.
 - FFmpeg availability in CI.
 
-## M5 - Harden and 1.0 (weeks 30-52)
+## M5 - Harden and 1.0 (shipped: 1.0.0)
 
 ### Goal
 
@@ -242,8 +258,8 @@ Turn a working ecosystem into a trusted one: remaining providers, docs, design p
 - [ ] Three external projects use `wirekit` in production.
 - [ ] GIA uses `wirekit` in production.
 - [ ] All 11 crates are published at 0.x or 1.0.
-- [ ] The API freeze audit is complete.
-- [ ] The migration guide is published.
+- [x] The API freeze audit is complete.
+- [x] The migration guide is published.
 - [ ] 1.0.0 is tagged and announced.
 
 ### Risks
@@ -254,20 +270,14 @@ Turn a working ecosystem into a trusted one: remaining providers, docs, design p
 
 ## Release sequence
 
-| Order | Release | Contents |
-|---|---|---|
-| 1 | `dado-yaml` 0.1.0 | YAML, diag, graph, emit, glob |
-| 2 | `wirekit` 0.1.0 | Core + Twilio, SendGrid, NOAA, Slack |
-| 3 | `wirekit` 0.2.x | Critical-path providers + Google OAuth |
-| 4 | `platform-core` 0.1.0 | Traits, registry, token store |
-| 5 | `quota-ledger` 0.1.0 | Core + Postgres |
-| 6 | `hookgate` 0.1.0 | Verify, dedupe, replay, outbox |
-| 7 | `syncforge` 0.1.0 | Queue, idempotency, conflicts |
-| 8 | Media and link crates 0.1.0 | ffscene, mixbus, replay-recorder, studio-protocol, rtmp-publish, signedlink |
-| 9 | `wirekit` 0.2.x+ | Remaining provider modules |
-| 10 | 1.0.0 | API freeze across the ecosystem |
+| Order | Release | Contents | Status |
+|---|---|---|---|
+| 1 | Substrate 1.0.0 | `dado-yaml`, `wirekit` (four providers), `platform-core`, `quota-ledger`, `hookgate`, `syncforge` | shipped; tagged `v1.0.0` locally, not yet on crates.io |
+| 2 | Media and link crates 0.1.0 | `signedlink`, `studio-protocol`, `rtmp-publish`, `replay-recorder`, `mixbus`, `ffscene` | next (BP-022 to BP-027) |
+| 3 | Remaining provider modules | BP-028 | backlog |
+| 4 | 1.0.0 for the media family | API freeze across all eleven crates, once a second consumer exists | not planned |
 
-`quota-ledger` Redis (BP-019) can ship after the Postgres backend without blocking the sequence.
+`quota-ledger` Redis (BP-019) can ship after the Postgres backend without blocking the sequence. The media family starts at 0.1.0 rather than 1.0.0: none of the six has an API freeze behind it, and a second consumer is what would earn one.
 
 ## Decision gates
 

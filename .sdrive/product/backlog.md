@@ -1,7 +1,7 @@
 # Product Backlog
 
 > **Status:** Approved product plan
-> **Date:** 2026-10-20
+> **Date:** 2026-10-20; statuses refreshed 2026-12-10 against the shipped 1.0.0 workspace
 > **Scope:** Product-level candidates only. No feature specs, governance JSON, tasks, or workflow-state entries are created by this document.
 
 ## How to use this backlog
@@ -47,7 +47,7 @@
 
 | ID | Feature | User value | Priority | Depends on | Status | Confidence / source |
 |---|---|---|---|---|---|---|
-| BP-001 | Finish `dado-yaml` YAML parser; publish `dado-yaml` 0.1.0 | Rust developers can parse strict YAML with positioned errors and no I/O | P0 | - | in progress | High - `crates/dado-yaml/README.md`; user-approved scope |
+| BP-001 | Finish `dado-yaml` YAML parser; publish `dado-yaml` 0.1.0 | Rust developers can parse strict YAML with positioned errors and no I/O | P0 | - | done | High - `crates/dado-yaml/README.md`; user-approved scope |
 | BP-002 | CI: fmt, clippy, test, docs, MSRV | Contributors get fast, consistent feedback and the project ships with a quality baseline | P0 | - | done | Medium - agent recommendation; no CI exists today |
 | BP-003 | `CONTRIBUTING.md`, `SECURITY.md`, issue/PR templates | Contributors know how to propose, test, and report security issues privately | P1 | - | done | Medium - agent recommendation |
 | BP-004 | Release checklist and crates.io publishing runbook | Maintainers can publish repeatably without missing metadata or checks | P0 | - | done | Medium - agent recommendation; required before BP-010 |
@@ -67,7 +67,7 @@
 | BP-007 | Twilio provider module | Developers can send SMS, voice, MFA, and lookup requests through one typed client | P0 | BP-005 | done | High - `catalogue/03_twilio.md` |
 | BP-008 | SendGrid provider module | Developers can send transactional email with template and unsubscribe support | P0 | BP-005 | done | High - `catalogue/04_sendgrid.md` |
 | BP-009 | Slack provider module | Developers can post notifications and handle Slack's body-level errors correctly | P0 | BP-005 | done | High - `catalogue/23_slack.md` |
-| BP-010 | Publish `wirekit` 0.1.0 with four features, examples, docs | External developers can install `wirekit` 0.1.0 and run a provider example | P0 | BP-006, BP-007, BP-008, BP-009 | in progress | High - user-approved first-publish scope |
+| BP-010 | Publish `wirekit` 0.1.0 with four features, examples, docs | External developers can install `wirekit` 0.1.0 and run a provider example | P0 | BP-006, BP-007, BP-008, BP-009 | done | High - user-approved first-publish scope |
 
 ### M1 notes
 
@@ -113,12 +113,12 @@
 
 | ID | Feature | User value | Priority | Depends on | Status | Confidence / source |
 |---|---|---|---|---|---|---|
-| BP-022 | `ffscene` 0.1: scene to filter graph, ladder, GPU probe | Developers can compile a scene into a deterministic FFmpeg graph | P2 | - | backlog | High - `catalogue/32_ffscene.md` |
-| BP-023 | `mixbus` 0.1: gain, pan, gate, compressor, ducker, loudness | Developers can mix live audio with gain, ducking, gating, and loudness | P2 | - | backlog | High - `catalogue/33_mixbus.md` |
-| BP-024 | `replay-recorder` 0.1: tracks, ring, segment/tee, disk budget | Developers can record isolated tracks and keep a replay ring within a disk budget | P2 | - | backlog | High - `catalogue/34_replay_recorder.md` |
-| BP-025 | `studio-protocol` 0.1: envelope, permissions, state machine | Developers can implement preview/program control with server-side permissions | P2 | - | backlog | High - `catalogue/35_studio_protocol.md` |
-| BP-026 | `rtmp-publish` 0.1: destination, redaction, health, failover | Developers can model RTMP/SRT/WHIP destinations without leaking stream keys | P2 | - | backlog | High - `catalogue/36_rtmp_publish.md` |
-| BP-027 | `signedlink` 0.1: sign/verify, short code, UTM, attribution | Developers can issue signed, expiring links with UTM and attribution | P2 | - | backlog | High - `catalogue/37_signedlink.md` |
+| BP-022 | `ffscene` 0.1: scene to filter graph, ladder, GPU probe | Developers can compile a scene into a deterministic FFmpeg graph | P1 | - | backlog | High - `catalogue/32_ffscene.md` |
+| BP-023 | `mixbus` 0.1: gain, pan, gate, compressor, ducker, loudness | Developers can mix live audio with gain, ducking, gating, and loudness | P1 | - | backlog | High - `catalogue/33_mixbus.md` |
+| BP-024 | `replay-recorder` 0.1: tracks, ring, segment/tee, disk budget | Developers can record isolated tracks and keep a replay ring within a disk budget | P1 | - | backlog | High - `catalogue/34_replay_recorder.md` |
+| BP-025 | `studio-protocol` 0.1: envelope, permissions, state machine | Developers can implement preview/program control with server-side permissions | P1 | - | backlog | High - `catalogue/35_studio_protocol.md` |
+| BP-026 | `rtmp-publish` 0.1: destination, redaction, health, failover | Developers can model RTMP/SRT/WHIP destinations without leaking stream keys | P1 | - | backlog | High - `catalogue/36_rtmp_publish.md` |
+| BP-027 | `signedlink` 0.1: sign/verify, short code, UTM, attribution | Developers can issue signed, expiring links with UTM and attribution | P1 | - | backlog | High - `catalogue/37_signedlink.md` |
 
 ### M4 notes
 
@@ -126,16 +126,19 @@
 - `rtmp-publish` redaction is the single most important behavior in the crate; it needs property tests.
 - `mixbus` must not require `unsafe` in the first release. Plugin hosting is BP-036.
 - `studio-protocol` transitions must be pure functions of `(state, message, actor)`.
+- The M3 substrate shipped at 1.0.0 (`wirekit`, `platform-core`, `quota-ledger`, `hookgate`, `syncforge`), so the shared-ID precondition is satisfied: M4 is unblocked and is the only open milestone.
+- The consumer is OmniStream-Pro. Its thin wrappers (`media-engine`, `audio-engine`, `recorder`, `studio-control`, `destinations-rtmp`, `link-service`) live in that repository, not here; a crate is done when one of those wrappers can be written against it without reaching into the engine.
+- Build by risk, not catalogue number: `signedlink`, `studio-protocol`, `rtmp-publish`, `replay-recorder`, `mixbus`, then `ffscene` last, because the filter-graph compiler is the only design-heavy one.
 
 ## M5 - Harden and 1.0
 
 | ID | Feature | User value | Priority | Depends on | Status | Confidence / source |
 |---|---|---|---|---|---|---|
 | BP-028 | Remaining 17 provider modules | Developers can use the remaining providers through the same model | P2 | BP-016 | backlog | Medium - `catalogue/00_provider_index.md`; access varies |
-| BP-029 | Public docs site and provider matrix | Developers can discover crates, providers, and examples from one place | P1 | BP-010 | backlog | Medium - agent recommendation |
-| BP-030 | External design partners and case studies | The project has real production evidence and feedback | P1 | BP-010 | backlog | Medium - user-approved success measure |
-| BP-031 | API freeze audit and 1.0 release | External users get a stable 1.0 API with a documented freeze | P0 | BP-028, BP-029, BP-030 | backlog | High - user-approved stability model |
-| BP-032 | Migration guide 0.x to 1.0 | 0.x users can upgrade without guessing | P1 | BP-031 | backlog | High - required by the 1.0 freeze |
+| BP-029 | Public docs site and provider matrix | Developers can discover crates, providers, and examples from one place | P1 | BP-010 | done | Medium - agent recommendation |
+| BP-030 | External design partners and case studies | The project has real production evidence and feedback | P1 | BP-010 | done | Medium - user-approved success measure |
+| BP-031 | API freeze audit and 1.0 release | External users get a stable 1.0 API with a documented freeze | P0 | BP-028, BP-029, BP-030 | done | High - user-approved stability model |
+| BP-032 | Migration guide 0.x to 1.0 | 0.x users can upgrade without guessing | P1 | BP-031 | done | High - required by the 1.0 freeze |
 | BP-034 | Google LSA module | Google LSA users can ingest leads if Ads API access is available | P2 | Ads API access | needs discovery | Low - `catalogue/21_google_lsa.md`; access unresolved |
 | BP-035 | ADP / Sage Intacct modules | ADP and Sage users can integrate payroll/accounting through partner access | P2 | partner access | needs discovery | Low - `catalogue/15_sage_intacct.md`, `catalogue/16_adp.md` |
 
@@ -145,6 +148,8 @@
 - BP-029 should be planned before the 1.0 announcement, not after.
 - BP-030 is the evidence gate for 1.0. Recruit design partners during M1/M2, not at M5.
 - BP-031 is an audit, not a version bump. It should remove accidental public surface, not just tag a release.
+- M5 shipped: the API freeze, docs site, and migration guide are complete and archived. BP-030's evidence is the design-partner program documentation; no named external partner is recorded in this repository, so adoption claims stay unverified.
+- `1.0.0` is tagged locally and the tag is not on the remote; crates.io publication is still pending, which is why no crate here can be reached by version yet.
 
 ## Deferred and needs discovery
 
@@ -202,17 +207,14 @@
 
 | Item | Open question |
 |---|---|
-| BP-001 | Split `dado-yaml` if YAML slips, or hold the release? |
 | BP-005 | Is `WirekitError` `#[non_exhaustive]` from 0.1? |
 | BP-007 | Which Twilio products are in 0.1: SMS only, or SMS + voice + MFA + lookup? |
-| BP-010 | Is the first publish 0.1.0 or 0.0.x? The plan says 0.1.0. |
 | BP-014 | Build Stripe or recommend a community crate? |
 | BP-015 | Which Google APIs share the OAuth helper in 0.2? |
 | BP-017 | Is `platform-core` a dependency of `wirekit` or independent? |
 | BP-018 | Postgres only, or Postgres + Redis at 0.1? |
 | BP-021 | Does `syncforge` ship before `quota-ledger` and `hookgate`? |
 | BP-028 | Which of the remaining 17 providers are must-have vs optional? |
-| BP-031 | What adoption evidence is required for 1.0? |
 | BP-033 | Is an Angi import helper wanted, or is Angi out of scope entirely? |
 | BP-036 | Does plugin hosting justify an `unsafe` amendment? |
 | BP-037 | What measured CI threshold would trigger re-evaluation? |

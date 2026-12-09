@@ -1385,6 +1385,70 @@
           ]
         }
       ]
+    },
+    {
+      "name": "signedlink-0-1-sign-verify-short-code-utm-attribution",
+      "branch": "feature/signedlink",
+      "base": "main",
+      "productItems": [
+        "BP-027"
+      ],
+      "currentVersion": "v1",
+      "versions": [
+        {
+          "id": "v1",
+          "phase": "backlog",
+          "currentStep": "specification",
+          "gates": {
+            "specification": "approved",
+            "planning": "approved",
+            "implementation": "pending",
+            "review": "pending"
+          },
+          "history": [
+            {
+              "event": "Proposed from product plan item BP-027 (signedlink 0.1), salvaged from feature/m4-media-links prior art instead of resuming the stale 255-behind branch",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:33:59Z"
+            },
+            {
+              "event": "Feature branch feature/BP-027 created from main",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:33:59Z"
+            },
+            {
+              "event": "Specification and traceability drafted; Gate 1 awaiting human approval",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:33:59Z"
+            },
+            {
+              "event": "Branch renamed to feature/signedlink at the user's request before any work landed",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:39:52Z"
+            },
+            {
+              "event": "Gate 1 approved: specification and traceability (18 criteria, 23 requirements)",
+              "by": "kenule500",
+              "timestamp": "2026-12-09T23:44:40Z"
+            },
+            {
+              "event": "Technical plan and execution tasks drafted (7 phases, 18 tasks); coverage audit green; Gate 2 awaiting human approval",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:44:40Z"
+            },
+            {
+              "event": "Gate 2 approved: technical plan and execution tasks",
+              "by": "kenule500",
+              "timestamp": "2026-12-09T23:50:57Z"
+            },
+            {
+              "event": "Finalized: specification, plan, tasks, and traceability complete; implementation awaits /sdrive:apply",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-09T23:50:57Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

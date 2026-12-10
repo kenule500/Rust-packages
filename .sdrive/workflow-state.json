@@ -1397,8 +1397,8 @@
       "versions": [
         {
           "id": "v1",
-          "phase": "backlog",
-          "currentStep": "specification",
+          "phase": "ongoing",
+          "currentStep": "implementation",
           "gates": {
             "specification": "approved",
             "planning": "approved",
@@ -1445,6 +1445,11 @@
               "event": "Finalized: specification, plan, tasks, and traceability complete; implementation awaits /sdrive:apply",
               "by": "SpecDrive",
               "timestamp": "2026-12-09T23:50:57Z"
+            },
+            {
+              "event": "Lifecycle transition: spec moved from backlog to ongoing; implementation started (crate ported from feature/m4-media-links and adapted to platform-core tenant, query-token redirect)",
+              "by": "SpecDrive",
+              "timestamp": "2026-12-10T00:09:45Z"
             }
           ]
         }

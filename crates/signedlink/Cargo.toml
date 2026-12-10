@@ -1,0 +1,44 @@
+[package]
+name = "signedlink"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+description = "HMAC-SHA256 signed short links with base62 codes, UTM normalisation, store-backed revocation, and an optional axum redirect."
+keywords = ["signed-url", "hmac", "short-link", "utm", "axum"]
+categories = ["web-programming", "authentication"]
+include = [
+    "Cargo.toml",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE-MIT",
+    "LICENSE-APACHE",
+    "src/**",
+    "examples/**",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[features]
+default = []
+# Serialise claims and the UTM set. Keys and tokens never serialise.
+serde = ["dep:serde", "url/serde"]
+# The redirect handler. Adds no store or network client.
+axum = ["dep:axum", "serde"]
+
+[dependencies]
+# Declared directly: the workspace has no [workspace.dependencies], so each
+# version lives with the crate that needs it, as `hookgate` does.
+base64 = "0.22.1"
+getrandom = "0.2.17"
+hmac = "0.12.1"
+# Tenant identity is consumed, not redefined.
+platform-core = { path = "../platform-core", version = "1.0.0" }
+sha2 = "0.10.9"
+url = "2.5.9"
+uuid = { version = "1", features = [] }
+serde = { version = "1.0.229", features = ["derive"], optional = true }
+axum = { version = "0.8.9", optional = true }

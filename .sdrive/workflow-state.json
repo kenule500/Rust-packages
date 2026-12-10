@@ -1402,7 +1402,7 @@
           "gates": {
             "specification": "approved",
             "planning": "approved",
-            "implementation": "pending",
+            "implementation": "approved",
             "review": "pending"
           },
           "history": [
@@ -1450,6 +1450,13 @@
               "event": "Lifecycle transition: spec moved from backlog to ongoing; implementation started (crate ported from feature/m4-media-links and adapted to platform-core tenant, query-token redirect)",
               "by": "SpecDrive",
               "timestamp": "2026-12-10T00:09:45Z"
+            },
+            {
+              "event": "implementation_approved",
+              "by": "kenule500",
+              "actor": "kenule500",
+              "previousValue": "pending",
+              "timestamp": "2026-12-10T01:01:05.391Z"
             }
           ]
         }

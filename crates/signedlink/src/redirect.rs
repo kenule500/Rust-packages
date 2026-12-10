@@ -10,7 +10,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use axum::extract::{Path, Query, State};
 use axum::http::{header, HeaderValue, StatusCode};
-use axum::response::{IntoResponse, Redirect, Response};
+use axum::response::{IntoResponse, Response};
 use axum::routing::get;
 use axum::Router;
 use serde::Deserialize;
@@ -88,7 +88,11 @@ where
             if let Some(hook) = state.on_click {
                 hook(&code);
             }
-            let mut response = Redirect::temporary(claims.target.as_str()).into_response();
+            let location = match HeaderValue::from_str(claims.target.as_str()) {
+                Ok(location) => location,
+                Err(_) => return error_response(StatusCode::BAD_REQUEST),
+            };
+            let mut response = (StatusCode::FOUND, [(header::LOCATION, location)]).into_response();
             let headers = response.headers_mut();
             headers.insert(
                 header::REFERRER_POLICY,

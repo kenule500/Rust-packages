@@ -33,7 +33,10 @@ pub trait LinkStore: Send + Sync {
     /// Returns the active claims, or `None` for missing, revoked, or consumed
     /// codes. Use [`LinkStore::is_revoked`] and [`LinkStore::is_consumed`] to
     /// distinguish the three cases.
-    fn get(&self, code: &Code) -> impl Future<Output = Result<Option<SignedPayload>, LinkError>> + Send;
+    fn get(
+        &self,
+        code: &Code,
+    ) -> impl Future<Output = Result<Option<SignedPayload>, LinkError>> + Send;
 
     /// Revokes a code. Returns whether the code existed or is now revoked.
     fn revoke(&self, code: &Code) -> impl Future<Output = Result<bool, LinkError>> + Send;

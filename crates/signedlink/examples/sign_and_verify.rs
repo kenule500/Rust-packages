@@ -8,8 +8,8 @@ use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 use signedlink::{
-    generate, SignedPayload, Code, LinkError, LinkStore, MemoryLinkStore, SignedToken, SignedUrl, Signer,
-    SigningKey, TenantId, Utm,
+    generate, Code, LinkError, LinkStore, MemoryLinkStore, SignedPayload, SignedToken, SignedUrl,
+    Signer, SigningKey, TenantId, Utm,
 };
 use url::Url;
 

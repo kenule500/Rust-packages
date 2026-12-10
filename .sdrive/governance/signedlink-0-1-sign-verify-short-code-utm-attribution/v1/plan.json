@@ -1,0 +1,293 @@
+{
+ "feature": "signedlink-0-1-sign-verify-short-code-utm-attribution",
+ "version": 1,
+ "architecture": {
+  "approach": "Port the crate from feature/m4-media-links and adapt it to 1.0 conventions: platform-core::TenantId instead of a private tenant type, direct dependency declarations instead of workspace inheritance, and the current lint, doc, and packaging rules. Keep the prior art's shape: versioned canonical payload, two-segment token, native impl Future store methods, feature-gated axum.",
+  "components": [
+   {
+    "name": "crates/signedlink/Cargo.toml",
+    "action": "create",
+    "description": "Package metadata, serde and axum features, direct dependency versions."
+   },
+   {
+    "name": "crates/signedlink/src/lib.rs",
+    "action": "create",
+    "description": "Lints, module map, crate docs for token format and the stateless/store boundary, public re-exports."
+   },
+   {
+    "name": "src/error.rs",
+    "action": "create",
+    "description": "LinkError with stable codes, Display, Error, redaction."
+   },
+   {
+    "name": "src/claims.rs",
+    "action": "create",
+    "description": "Claims, platform-core tenant encoding, bounded attribution window and campaign."
+   },
+   {
+    "name": "src/signer.rs",
+    "action": "create",
+    "description": "SigningKey, Signer, SignedToken, SignedUrl, canonical codec, HMAC sign, constant-time verify, expiry and skew."
+   },
+   {
+    "name": "src/utm.rs",
+    "action": "create",
+    "description": "Closed five-key UTM set with stable order and named rejection."
+   },
+   {
+    "name": "src/code.rs",
+    "action": "create",
+    "description": "Code validation and base62 generation with bounded collision retry."
+   },
+   {
+    "name": "src/store.rs",
+    "action": "create",
+    "description": "LinkStore trait with native futures, MemoryLinkStore, verify_with_store enforcement."
+   },
+   {
+    "name": "src/redirect.rs",
+    "action": "create",
+    "description": "Feature-gated axum handler with click hook and no-referrer policy."
+   },
+   {
+    "name": "examples/sign_and_verify.rs",
+    "action": "create",
+    "description": "Mint, verify, revoke walkthrough."
+   },
+   {
+    "name": "README.md and CHANGELOG.md",
+    "action": "create",
+    "description": "crates.io surface that states the store boundary first."
+   },
+   {
+    "name": "Cargo.toml workspace",
+    "action": "modify",
+    "description": "Confirm the crates/* glob admits the member and the lockfile records it."
+   }
+  ],
+  "referencedRequirementIds": [
+   "FR-001",
+   "FR-002",
+   "FR-003",
+   "FR-004",
+   "FR-005",
+   "FR-006",
+   "FR-007",
+   "FR-008",
+   "FR-009",
+   "FR-010",
+   "FR-011",
+   "FR-012",
+   "FR-013",
+   "FR-014",
+   "NFR-001",
+   "NFR-002",
+   "NFR-003",
+   "NFR-004",
+   "NFR-005",
+   "NFR-006",
+   "NFR-007",
+   "NFR-008",
+   "NFR-009"
+  ]
+ },
+ "dataModel": {
+  "entities": [
+   {
+    "name": "Signed payload",
+    "action": "create",
+    "fields": [
+     {
+      "name": "format_version",
+      "type": "string",
+      "action": "add"
+     },
+     {
+      "name": "target",
+      "type": "url::Url",
+      "action": "add"
+     },
+     {
+      "name": "campaign",
+      "type": "string?",
+      "action": "add"
+     },
+     {
+      "name": "tenant",
+      "type": "platform-core::TenantId",
+      "action": "add"
+     },
+     {
+      "name": "utm",
+      "type": "Utm",
+      "action": "add"
+     },
+     {
+      "name": "attribution_window",
+      "type": "u64 seconds",
+      "action": "add"
+     },
+     {
+      "name": "single_use",
+      "type": "bool",
+      "action": "add"
+     },
+     {
+      "name": "issued_at",
+      "type": "i64 unix seconds",
+      "action": "add"
+     },
+     {
+      "name": "expires_at",
+      "type": "i64 unix seconds",
+      "action": "add"
+     }
+    ]
+   },
+   {
+    "name": "Link record (store)",
+    "action": "create",
+    "fields": [
+     {
+      "name": "code",
+      "type": "Code",
+      "action": "add"
+     },
+     {
+      "name": "claims",
+      "type": "Claims",
+      "action": "add"
+     },
+     {
+      "name": "revoked",
+      "type": "bool",
+      "action": "add"
+     },
+     {
+      "name": "consumed",
+      "type": "bool",
+      "action": "add"
+     }
+    ]
+   }
+  ],
+  "flowDescription": "Mint parses the target, builds Claims, encodes the canonical payload, signs it with HMAC-SHA256, and appends the token to the URL. Verify splits the token, checks the signature in constant time, then version, expiry, and skew. verify_with_store additionally reads the code's record, refuses a revoked code, and atomically consumes a single-use code before returning claims."
+ },
+ "apiContracts": [
+  {
+   "method": "GET",
+   "path": "/l/{code}",
+   "action": "create",
+   "authenticationRequired": false,
+   "linkedRequirements": [
+    "FR-011",
+    "NFR-003",
+    "NFR-007"
+   ]
+  }
+ ],
+ "securityConsiderations": [
+  {
+   "requirementId": "NFR-001",
+   "description": "Keys are caller-supplied, bounded, held in a redacting wrapper, and never serialized."
+  },
+  {
+   "requirementId": "NFR-002",
+   "description": "The tenant is inside the signed payload, so swapping it breaks the signature; store access is per code."
+  },
+  {
+   "requirementId": "NFR-003",
+   "description": "No network I/O; the handler's docs assign rate limiting to the caller's server."
+  },
+  {
+   "requirementId": "NFR-004",
+   "description": "Every parse has a byte ceiling and returns a typed error before allocating attacker-sized buffers."
+  },
+  {
+   "requirementId": "NFR-005",
+   "description": "No SQL or command language; MemoryLinkStore is a map behind a mutex."
+  },
+  {
+   "requirementId": "NFR-006",
+   "description": "No environment reads, no key files, no key persistence."
+  },
+  {
+   "requirementId": "NFR-007",
+   "description": "HTTPS is required at mint time, no-referrer on redirect, HSTS documented at the edge."
+  }
+ ],
+ "performanceConsiderations": [
+  {
+   "requirementId": "NFR-004",
+   "strategy": "Bounds are checked before buffer sizing, so allocation never scales with unvalidated input."
+  },
+  {
+   "requirementId": "NFR-008",
+   "strategy": "One HMAC and one constant-time compare per verification; no per-request threads or global state."
+  }
+ ],
+ "dependencies": [
+  {
+   "name": "platform-core",
+   "type": "internal",
+   "action": "add",
+   "notes": "Tenant identity; encoded as canonical UUID text."
+  },
+  {
+   "name": "hmac",
+   "type": "library",
+   "action": "add",
+   "notes": "Already resolved by hookgate."
+  },
+  {
+   "name": "sha2",
+   "type": "library",
+   "action": "add",
+   "notes": "SHA-256 digest."
+  },
+  {
+   "name": "base64",
+   "type": "library",
+   "action": "add",
+   "notes": "URL-safe unpadded token encoding."
+  },
+  {
+   "name": "url",
+   "type": "library",
+   "action": "add",
+   "notes": "Target parsing and query preservation."
+  },
+  {
+   "name": "uuid",
+   "type": "library",
+   "action": "add",
+   "notes": "Parsing tenant UUID text back into TenantId."
+  },
+  {
+   "name": "serde",
+   "type": "library",
+   "action": "add",
+   "notes": "Optional feature; never applied to keys or tokens."
+  },
+  {
+   "name": "axum",
+   "type": "library",
+   "action": "add",
+   "notes": "Optional feature; redirect handler only."
+  }
+ ],
+ "risks": [
+  {
+   "description": "The store is optional and a caller may assume revocation applies after stateless verify.",
+   "mitigation": "AC-013, crate docs, and verify_with_store as the documented path for revocable links."
+  },
+  {
+   "description": "The prior art's private TenantId could survive the port and create two identity types.",
+   "mitigation": "The payload encodes platform-core::TenantId and the port drops the duplicate type."
+  },
+  {
+   "description": "Feature drift between serde, axum, and default builds.",
+   "mitigation": "T5.2 and T7.1 run the feature matrix on 1.87."
+  }
+ ]
+}

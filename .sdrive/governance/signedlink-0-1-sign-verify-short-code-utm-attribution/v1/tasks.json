@@ -1,0 +1,345 @@
+{
+ "feature": "signedlink-0-1-sign-verify-short-code-utm-attribution",
+ "version": 1,
+ "phases": [
+  {
+   "phaseId": "P1",
+   "name": "Crate scaffold and public surface",
+   "dependencies": [],
+   "tasks": [
+    {
+     "id": "T1.1",
+     "title": "Create the crate manifest",
+     "description": "Cargo.toml with version 0.1.0, metadata, include list, serde and axum features, and direct dependency declarations.",
+     "linkedRequirements": [
+      "FR-001",
+      "NFR-008"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-015"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T1.2",
+     "title": "Write lib.rs lints and public surface",
+     "description": "forbid(unsafe_code), deny(missing_docs), module map, crate docs on token format and the stateless/store boundary, re-exports.",
+     "linkedRequirements": [
+      "FR-001",
+      "NFR-008",
+      "NFR-009"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-001",
+      "AC-013",
+      "AC-015"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T1.3",
+     "title": "Implement LinkError",
+     "description": "Typed error with stable codes, Display, Error, and redacting Debug.",
+     "linkedRequirements": [
+      "FR-012",
+      "NFR-001",
+      "NFR-004"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-016",
+      "AC-017"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P2",
+   "name": "Claims and canonical payload",
+   "dependencies": [
+    "P1"
+   ],
+   "tasks": [
+    {
+     "id": "T2.1",
+     "title": "Implement Claims and tenant encoding",
+     "description": "Claims fields, platform-core TenantId as canonical UUID text, bounded campaign and attribution window.",
+     "linkedRequirements": [
+      "FR-002",
+      "FR-006",
+      "NFR-002"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-003",
+      "AC-005"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T2.2",
+     "title": "Implement the canonical payload codec",
+     "description": "Fixed field order, format-version prefix, sorted UTM pairs, strict bounded decode.",
+     "linkedRequirements": [
+      "FR-002",
+      "FR-003",
+      "NFR-004"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-003",
+      "AC-004",
+      "AC-017"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T2.3",
+     "title": "Implement the closed UTM set",
+     "description": "Five-key Utm with stable ordering and named rejection of unknown keys.",
+     "linkedRequirements": [
+      "FR-005",
+      "FR-014"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-009",
+      "AC-010"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P3",
+   "name": "Signing and verification",
+   "dependencies": [
+    "P2"
+   ],
+   "tasks": [
+    {
+     "id": "T3.1",
+     "title": "Implement SigningKey and SignerConfig",
+     "description": "Bounded caller-supplied key with redaction, TTL and skew configuration, no environment reads or persistence.",
+     "linkedRequirements": [
+      "FR-001",
+      "FR-013",
+      "NFR-001",
+      "NFR-006"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-016",
+      "AC-017"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T3.2",
+     "title": "Implement sign",
+     "description": "Validate and bound the target, enforce HTTPS, preserve the query string, append the signed token, return redacted SignedUrl.",
+     "linkedRequirements": [
+      "FR-002",
+      "FR-004",
+      "NFR-007"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-001",
+      "AC-002",
+      "AC-018"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T3.3",
+     "title": "Implement verify",
+     "description": "Split and bound the token, constant-time signature check, then version, expiry, and skew with distinct failure codes.",
+     "linkedRequirements": [
+      "FR-003",
+      "FR-004",
+      "NFR-004"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-003",
+      "AC-004",
+      "AC-005",
+      "AC-006",
+      "AC-017"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P4",
+   "name": "Codes and store enforcement",
+   "dependencies": [
+    "P3"
+   ],
+   "tasks": [
+    {
+     "id": "T4.1",
+     "title": "Implement Code and base62 generation",
+     "description": "Validation, alphabet, length bounds, bounded collision retry with exhaustion error.",
+     "linkedRequirements": [
+      "FR-007"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-007",
+      "AC-008"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T4.2",
+     "title": "Implement LinkStore and MemoryLinkStore",
+     "description": "Native-future trait methods put/get/revoke/consume/is_revoked/is_consumed and an in-memory implementation with one mutex.",
+     "linkedRequirements": [
+      "FR-008",
+      "FR-009",
+      "NFR-005"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-011",
+      "AC-012"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T4.3",
+     "title": "Implement verify_with_store",
+     "description": "Fail closed on revoked, atomically consume single-use claims, propagate store errors as typed failures.",
+     "linkedRequirements": [
+      "FR-010",
+      "NFR-002"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-011",
+      "AC-012",
+      "AC-013"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P5",
+   "name": "axum redirect",
+   "dependencies": [
+    "P4"
+   ],
+   "tasks": [
+    {
+     "id": "T5.1",
+     "title": "Implement the redirect handler",
+     "description": "RedirectState, verify, click hook, 302 with Location and Referrer-Policy: no-referrer, docs that rate limiting is the server's job.",
+     "linkedRequirements": [
+      "FR-011",
+      "NFR-003",
+      "NFR-007"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-014"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T5.2",
+     "title": "Prove feature isolation",
+     "description": "With axum off no HTTP types are exposed; the feature matrix builds on 1.87.",
+     "linkedRequirements": [
+      "FR-011",
+      "NFR-008"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-015"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P6",
+   "name": "Serialization, docs, and example",
+   "dependencies": [
+    "P5"
+   ],
+   "tasks": [
+    {
+     "id": "T6.1",
+     "title": "Wire the serde feature",
+     "description": "Serialize Claims and Utm only; keys and tokens never implement Serialize.",
+     "linkedRequirements": [
+      "FR-014"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-003",
+      "AC-016"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T6.2",
+     "title": "Write README and CHANGELOG",
+     "description": "Purpose, token format, store boundary on the first screen, minimal example.",
+     "linkedRequirements": [
+      "NFR-009"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-013"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T6.3",
+     "title": "Write the example",
+     "description": "Mint, verify, revoke through MemoryLinkStore, redirect shape.",
+     "linkedRequirements": [
+      "FR-011",
+      "NFR-009"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-011",
+      "AC-014"
+     ],
+     "completed": true
+    }
+   ]
+  },
+  {
+   "phaseId": "P7",
+   "name": "Packaging and quality gates",
+   "dependencies": [
+    "P6"
+   ],
+   "tasks": [
+    {
+     "id": "T7.1",
+     "title": "Run the workspace gates",
+     "description": "fmt check, clippy -D warnings with all features, doc, build on 1.87.",
+     "linkedRequirements": [
+      "NFR-008"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-015"
+     ],
+     "completed": true
+    },
+    {
+     "id": "T7.2",
+     "title": "Package with publish dry-run",
+     "description": "cargo publish --dry-run -p signedlink, confirm the include list and that 0.1.0 needs no API baseline.",
+     "linkedRequirements": [
+      "FR-001",
+      "NFR-008"
+     ],
+     "linkedAcceptanceCriteria": [
+      "AC-015"
+     ],
+     "completed": false,
+     "resolution": {
+      "kind": "deferred",
+      "reason": "cargo publish --dry-run cannot resolve platform-core 1.0.0 because the substrate crate is not on crates.io yet. Package contents were verified with cargo package --no-verify --offline: the include list ships only manifest, README, CHANGELOG, licences, sources, and the example. Re-run once platform-core 1.0.0 is published.",
+      "at": "2026-12-10"
+     }
+    }
+   ]
+  }
+ ]
+}

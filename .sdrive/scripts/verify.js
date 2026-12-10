@@ -292,6 +292,18 @@ function detectComponents(files) {
   return components;
 }
 
+// Plan models name a domain concept ("Signed payload", "Link record (store)"); a
+// Rust crate names the type (SignedPayload, LinkRecord). A trailing parenthetical
+// is a hint about where the concept lives, not part of the name. Normalising both
+// sides keeps a plan-named entity findable without renaming the code to match a
+// sentence.
+function normalizeModelName(name) {
+  return String(name || "")
+    .replace(/\s*\([^)]*\)\s*$/, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
+}
+
 function detectEndpoints(files) {
   const endpoints = [];
 
@@ -321,6 +333,20 @@ function detectEndpoints(files) {
       endpoints.push({
         method: match[1].toUpperCase(),
         path: match[2],
+        file: relative
+      });
+    }
+
+    // Rust web routers: axum/actix-style `.route("/path", get(handler))` and
+    // `(get|post|... )("/path", handler)` bridges.
+    const rustRouteMatches = content.matchAll(
+      /\.route\(\s*["']([^"']+)["']\s*,\s*(get|post|put|patch|delete)\s*\(/gi
+    );
+
+    for (const match of rustRouteMatches) {
+      endpoints.push({
+        method: match[2].toUpperCase(),
+        path: match[1],
         file: relative
       });
     }
@@ -671,18 +697,47 @@ function diffPlanAgainstCode(planItems, code) {
     return new RegExp(`^${source}$`);
   };
 
+  // A plan may name a crate's files relative to the crate root ("src/claims.rs")
+  // while the scanner sees the workspace path ("crates/signedlink/src/claims.rs").
+  // The roots the plan itself names scope that suffix match, so "src/error.rs"
+  // resolves inside the planned crate instead of claiming another crate's file.
+  const plannedRoots = planItems
+    .filter((item) => item.type === "component" && /^crates\/[^/]+\//.test(item.name))
+    .map((item) => item.name.split("/").slice(0, 2).join("/"));
+
   // A plan item matches a code component when the names are equal, when the
   // plan names the file path directly, when a brace glob expands to the file
   // path, or when a `*`/`**`/`<name>` pattern matches it.
-  const componentMatches = (item, c) =>
-    expandBraces(item.name).some((pattern) => {
+  const componentMatches = (item, c) => {
+    // Plans group documents in prose ("README.md and CHANGELOG.md") and add a
+    // qualifier after a filename ("Cargo.toml workspace"). Each filename in the
+    // name is a candidate path; the prose itself is not.
+    const candidates = expandBraces(item.name).flatMap((name) => {
+      const parts = name
+        .split(/\s+and\s+|,\s*/)
+        .map((part) => part.trim())
+        .filter(Boolean);
+      const fileNames = (name.match(/[A-Za-z0-9_./-]+\.(?:rs|toml|md|json|html|css|txt)/g) || [])
+        .map((file) => file.replace(/^\.\//, ""));
+
+      return [...new Set([name, ...parts, ...fileNames])];
+    });
+
+    return candidates.some((pattern) => {
       if (pattern === c.file || pattern === c.name) return true;
-      if (!/[*<]/.test(pattern)) return false;
+      if (!/[*<]/.test(pattern)) {
+        return (
+          c.isPath === true &&
+          (c.file.endsWith(`/${pattern}`) || c.file === pattern) &&
+          plannedRoots.some((root) => c.file.startsWith(`${root}/`))
+        );
+      }
 
       const matcher = globToRegExp(pattern);
 
       return matcher.test(c.file) || matcher.test(c.name);
     });
+  };
 
   planItems.forEach((item) => {
     // A descoped plan item is not missing work - it was decided not to exist. Reporting
@@ -748,7 +803,10 @@ function diffPlanAgainstCode(planItems, code) {
     }
 
     if (item.type === "entity") {
-      const found = codeEntities.find((e) => e.name === item.name);
+      const wanted = normalizeModelName(item.name);
+      const found = codeEntities.find(
+        (e) => e.name === item.name || normalizeModelName(e.name) === wanted
+      );
       // Some plans model a data document rather than a language type, naming it
       // by path (api/classification.json). The document itself is the evidence:
       // it exists, and its own records are checked field by field below.
@@ -814,8 +872,11 @@ function diffPlanAgainstCode(planItems, code) {
           missing.push(item);
         }
       } else {
+        const wantedEntity = normalizeModelName(item.entity);
         const found = codeFields.find(
-          (f) => f.entity === item.entity && f.name === item.name
+          (f) =>
+            (f.entity === item.entity || normalizeModelName(f.entity) === wantedEntity) &&
+            f.name === item.name
         );
 
         if (found) {

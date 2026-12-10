@@ -8,7 +8,7 @@ use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 use signedlink::{
-    generate, Claims, Code, LinkError, LinkStore, MemoryLinkStore, SignedToken, SignedUrl, Signer,
+    generate, SignedPayload, Code, LinkError, LinkStore, MemoryLinkStore, SignedToken, SignedUrl, Signer,
     SigningKey, TenantId, Utm,
 };
 use url::Url;
@@ -36,7 +36,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ("utm_medium", "email"),
         ("utm_campaign", "launch"),
     ])?;
-    let claims = Claims::new(
+    let claims = SignedPayload::new(
         Url::parse("https://example.com/landing")?,
         TenantId::generate(),
         Duration::from_secs(86_400),

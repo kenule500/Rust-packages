@@ -14,7 +14,7 @@ use hmac::{Hmac, Mac};
 use sha2::Sha256;
 use url::Url;
 
-use crate::claims::Claims;
+use crate::claims::SignedPayload;
 use crate::code::Code;
 use crate::error::LinkError;
 use crate::store::LinkStore;
@@ -147,7 +147,7 @@ impl Signer {
     ///
     /// The signer sets `issued_at` and `expires_at`; any caller-supplied values
     /// are replaced. The returned token is redacted by `Debug` and `Display`.
-    pub fn sign(&self, claims: &Claims, now: i64) -> Result<SignedToken, LinkError> {
+    pub fn sign(&self, claims: &SignedPayload, now: i64) -> Result<SignedToken, LinkError> {
         claims.validate()?;
         if claims.target.scheme() != "https" && !self.allow_insecure_targets {
             return Err(LinkError::InvalidTarget {
@@ -181,7 +181,7 @@ impl Signer {
     /// This is stateless: it checks the MAC, format, issue instant, and expiry,
     /// but not revocation or single use. Use [`Self::verify_with_store`] for
     /// those.
-    pub fn verify(&self, token: &str, now: i64) -> Result<Claims, LinkError> {
+    pub fn verify(&self, token: &str, now: i64) -> Result<SignedPayload, LinkError> {
         if token.is_empty() || token.len() > MAX_TOKEN_BYTES {
             return Err(LinkError::InvalidToken {
                 detail: "token is empty or too long".to_string(),
@@ -226,7 +226,7 @@ impl Signer {
         let payload = String::from_utf8(payload).map_err(|_| LinkError::InvalidToken {
             detail: "payload is not UTF-8".to_string(),
         })?;
-        let claims = Claims::parse_canonical(&payload)?;
+        let claims = SignedPayload::parse_canonical(&payload)?;
 
         let skew = self.clock_skew.as_secs() as i64;
         if now.saturating_add(skew) < claims.issued_at {
@@ -254,7 +254,7 @@ impl Signer {
         code: &Code,
         now: i64,
         store: &S,
-    ) -> Result<Claims, LinkError> {
+    ) -> Result<SignedPayload, LinkError> {
         let claims = self.verify(token, now)?;
         if store.is_revoked(code).await? {
             return Err(LinkError::Revoked);
@@ -289,7 +289,7 @@ impl Signer {
 /// A signed token whose formatting is redacted.
 pub struct SignedToken {
     token: String,
-    claims: Claims,
+    claims: SignedPayload,
 }
 
 impl SignedToken {
@@ -301,7 +301,7 @@ impl SignedToken {
 
     /// Returns the signed claims, including the signer-set instants.
     #[must_use]
-    pub fn claims(&self) -> &Claims {
+    pub fn claims(&self) -> &SignedPayload {
         &self.claims
     }
 }

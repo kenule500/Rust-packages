@@ -1,4 +1,4 @@
-//! Claims, tenant identifiers, and the canonical payload encoding.
+//! SignedPayload, tenant identifiers, and the canonical payload encoding.
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::time::Duration;
@@ -51,7 +51,9 @@ fn tenant_from_text(value: &str) -> Result<TenantId, LinkError> {
 /// The signed payload of a short link.
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(Serialize, Deserialize))]
-pub struct Claims {
+pub struct SignedPayload {
+    /// Payload format version, carried verbatim in the token.
+    pub format_version: String,
     /// Destination URL.
     pub target: Url,
     /// Optional campaign label.
@@ -73,7 +75,10 @@ pub struct Claims {
     pub utm: Utm,
 }
 
-impl Claims {
+/// The signed payload, under its historical name.
+pub type Claims = SignedPayload;
+
+impl SignedPayload {
     /// Creates claims with a fresh nonce.
     ///
     /// `attribution_window` is explicit; this constructor never invents one.
@@ -83,6 +88,7 @@ impl Claims {
         attribution_window: Duration,
     ) -> Result<Self, LinkError> {
         let claims = Self {
+            format_version: CLAIM_FORMAT_VERSION.to_string(),
             target,
             campaign: None,
             tenant,
@@ -127,6 +133,11 @@ impl Claims {
 
     /// Re-validates every field.
     pub fn validate(&self) -> Result<(), LinkError> {
+        if self.format_version != CLAIM_FORMAT_VERSION {
+            return Err(LinkError::InvalidToken {
+                detail: format!("unsupported format version {}", self.format_version),
+            });
+        }
         if !matches!(self.target.scheme(), "http" | "https") {
             return Err(LinkError::InvalidTarget {
                 detail: "target scheme must be http or https".to_string(),
@@ -172,7 +183,7 @@ impl Claims {
     #[must_use]
     pub fn canonical(&self) -> String {
         let mut serializer = url::form_urlencoded::Serializer::new(String::new());
-        serializer.append_pair("v", CLAIM_FORMAT_VERSION);
+        serializer.append_pair("v", &self.format_version);
         serializer.append_pair("target", self.target.as_str());
         serializer.append_pair("tenant", &self.tenant.to_string());
         serializer.append_pair(
@@ -275,6 +286,7 @@ impl Claims {
         }
 
         let claims = Self {
+            format_version: version,
             target,
             campaign,
             tenant,

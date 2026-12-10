@@ -54,7 +54,8 @@ mod utm;
 pub mod redirect;
 
 pub use claims::{
-    Claims, TenantId, CLAIM_FORMAT_VERSION, MAX_ATTRIBUTION_WINDOW_SECS, MAX_TARGET_BYTES,
+    Claims, SignedPayload, TenantId, CLAIM_FORMAT_VERSION, MAX_ATTRIBUTION_WINDOW_SECS,
+    MAX_TARGET_BYTES,
 };
 pub use code::{
     generate, generate_with, Code, CODE_ALPHABET, DEFAULT_CODE_ATTEMPTS, DEFAULT_CODE_LENGTH,
@@ -65,5 +66,5 @@ pub use signer::{
     SignedToken, SignedUrl, Signer, SigningKey, MAX_CLOCK_SKEW_SECS, MAX_KEY_BYTES,
     MAX_TOKEN_BYTES, MAX_TTL_SECS, MIN_KEY_BYTES,
 };
-pub use store::{LinkStore, MemoryLinkStore};
+pub use store::{LinkRecord, LinkStore, MemoryLinkStore};
 pub use utm::{Utm, UTM_KEYS};

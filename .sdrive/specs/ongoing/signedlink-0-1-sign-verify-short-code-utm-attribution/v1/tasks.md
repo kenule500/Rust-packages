@@ -47,5 +47,5 @@ Seven phases, ordered so that every later phase builds on bytes it can already v
 
 ## P7 - Packaging and quality gates
 
-- [ ] **T7.1** Run the workspace gates: `cargo fmt --check`, `cargo clippy --workspace --all-features -- -D warnings`, `cargo doc --no-deps`, `cargo build --workspace --all-features` on 1.87. Refs: NFR-008.
-- [ ] **T7.2** Package the crate: `cargo publish --dry-run -p signedlink`, confirm the `include` list ships only manifest, docs, sources, and the example, and record that the crate stays `0.1.0` with no API baseline. Refs: FR-001, NFR-008.
+- [x] **T7.1** Run the workspace gates: `cargo fmt --check`, `cargo clippy --workspace --all-features -- -D warnings`, `cargo doc --no-deps`, `cargo build --workspace --all-features` on 1.87. Refs: NFR-008.
+- [ ] **T7.2** (deferred: platform-core 1.0.0 is not published; package contents verified offline) Package the crate: `cargo publish --dry-run -p signedlink`, confirm the `include` list ships only manifest, docs, sources, and the example, and record that the crate stays `0.1.0` with no API baseline. Refs: FR-001, NFR-008.

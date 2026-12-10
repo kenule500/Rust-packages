@@ -319,7 +319,7 @@
      "linkedAcceptanceCriteria": [
       "AC-015"
      ],
-     "completed": false
+     "completed": true
     },
     {
      "id": "T7.2",
@@ -332,7 +332,12 @@
      "linkedAcceptanceCriteria": [
       "AC-015"
      ],
-     "completed": false
+     "completed": false,
+     "resolution": {
+      "kind": "deferred",
+      "reason": "cargo publish --dry-run cannot resolve platform-core 1.0.0 because the substrate crate is not on crates.io yet. Package contents were verified with cargo package --no-verify --offline: the include list ships only manifest, README, CHANGELOG, licences, sources, and the example. Re-run once platform-core 1.0.0 is published.",
+      "at": "2026-12-10"
+     }
     }
    ]
   }

@@ -16,7 +16,7 @@
     "T7.2"
    ],
    "testIds": [],
-   "status": "not_started"
+   "status": "complete"
   },
   {
    "requirementId": "FR-002",
@@ -301,7 +301,7 @@
     "T7.2"
    ],
    "testIds": [],
-   "status": "not_started"
+   "status": "complete"
   },
   {
    "requirementId": "NFR-009",

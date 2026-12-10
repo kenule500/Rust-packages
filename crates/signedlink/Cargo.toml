@@ -42,3 +42,11 @@ url = "2.5.9"
 uuid = { version = "1", features = [] }
 serde = { version = "1.0.229", features = ["derive"], optional = true }
 axum = { version = "0.8.9", optional = true }
+
+[dev-dependencies]
+# The acceptance suite drives the async store and the axum handler.
+axum = "0.8.9"
+http = "1.5"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+url = "2.5.9"

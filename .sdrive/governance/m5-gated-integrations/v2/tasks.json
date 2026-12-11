@@ -17,7 +17,7 @@
           "linkedAcceptanceCriteria": [
             "AC-001"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T1.2",

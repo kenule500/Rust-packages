@@ -16,7 +16,7 @@
         "T1.5"
       ],
       "testIds": [],
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "requirementId": "FR-002",
@@ -44,7 +44,7 @@
         "T2.2"
       ],
       "testIds": [],
-      "status": "in_progress"
+      "status": "complete"
     },
     {
       "requirementId": "FR-004",
@@ -56,7 +56,7 @@
         "T1.7"
       ],
       "testIds": [],
-      "status": "not_started"
+      "status": "complete"
     },
     {
       "requirementId": "NFR-001",

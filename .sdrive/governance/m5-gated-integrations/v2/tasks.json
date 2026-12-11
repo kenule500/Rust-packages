@@ -114,7 +114,7 @@
             "AC-007",
             "AC-008"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T2.2",
@@ -126,7 +126,7 @@
           "linkedAcceptanceCriteria": [
             "AC-004"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T2.3",
@@ -138,7 +138,7 @@
           "linkedAcceptanceCriteria": [
             "AC-009"
           ],
-          "completed": false
+          "completed": true
         }
       ]
     }

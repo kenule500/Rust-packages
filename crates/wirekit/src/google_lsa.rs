@@ -25,7 +25,8 @@
 //! # Example
 //!
 //! Build the page a report is requested over, and wire up a client. Nothing is
-//! sent here: the constructor performs no I/O, and the token is a placeholder.
+//! sent here: the constructor performs no I/O, and the access token is a
+//! placeholder, so no credential is required to run this.
 //!
 //! ```
 //! use wirekit::google_lsa::{ApiDate, GoogleLsaClient, LSA_BASE_URL, SearchPage};

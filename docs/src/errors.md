@@ -86,6 +86,17 @@ listed, in source order. Regenerate with `node scripts/docs-errors.js`;
 | `QL-RESERVATION-NOT-FOUND` | The reservation identifier is unknown. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/quota-ledger/src/error.rs) |
 | `QL-UNKNOWN-BUDGET` | no ledger for {0} | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/quota-ledger/src/error.rs) |
 
+## `signedlink`
+
+| Code | Meaning | Source |
+|---|---|---|
+| `SL-004` | The tenant identifier is malformed. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+| `SL-008` | OS entropy was unavailable. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+| `SL-012` | The payload or MAC was modified. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+| `SL-015` | The store reports the code as revoked. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+| `SL-016` | The single-use nonce was already consumed. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+| `SL-017` | The store has no active link for the code. | [`src/error.rs`](https://github.com/kenule500/Rust-packages/blob/main/crates/signedlink/src/error.rs) |
+
 ## `syncforge`
 
 | Code | Meaning | Source |
@@ -121,4 +132,4 @@ These crates declare no stable error code in their `src/`:
 - `design-partner-program-docs`
 - `public-docs-site-and-provider-matrix`
 
-Total: 60 stable codes across 6 crate(s).
+Total: 66 stable codes across 7 crate(s).

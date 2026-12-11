@@ -5,8 +5,8 @@
 //! pages, an explicit account-not-approved error for HTTP 403, and per-page
 //! pagination.
 //!
-//! Non-goals, and this is deliberate: changing a lead's status, reporting a
-//! booking, and receiving notifications. The published `localservices:v1`
+//! Non-goals: changing a lead's status, reporting a booking, and receiving
+//! notifications. The published `localservices:v1`
 //! discovery document defines exactly two resources, `accountReports` and
 //! `detailedLeadReports`, both with a single `:search` method and the single OAuth
 //! scope `https://www.googleapis.com/auth/adwords`. There is no mutate endpoint to

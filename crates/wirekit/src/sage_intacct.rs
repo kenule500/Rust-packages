@@ -27,7 +27,7 @@
 //! constructor sends nothing, and `Debug` redacts the sender password:
 //!
 //! ```
-//! use wirekit::sage_intacct::{SageIntacctClient, SageIntacctConfig};
+//! use wirekit::sage_intacct::{IntacctOutcome, SageIntacctClient, SageIntacctConfig};
 //! use wirekit::{Secret, WirekitClient};
 //!
 //! let config = SageIntacctConfig {
@@ -41,6 +41,28 @@
 //! let gateway = WirekitClient::new("https://api.intacct.com").expect("the host parses");
 //! let client = SageIntacctClient::new(config, gateway);
 //! # let _ = client;
+//!
+//! // Success is the gateway's `status`, never the HTTP status: a failure also
+//! // arrives with HTTP 200.
+//! let ok = IntacctOutcome {
+//!     status: String::from("success"),
+//!     errorno: None,
+//!     description: None,
+//!     key: Some(String::from("C-1")),
+//!     fields: vec![(String::from("RECORDNO"), String::from("C-1"))],
+//! };
+//! assert!(ok.is_success());
+//! assert_eq!(ok.field("RECORDNO"), Some("C-1"));
+//!
+//! let failed = IntacctOutcome {
+//!     status: String::from("failure"),
+//!     errorno: Some(String::from("BL01001986")),
+//!     description: Some(String::from("the record was rejected")),
+//!     key: None,
+//!     fields: Vec::new(),
+//! };
+//! assert!(!failed.is_success());
+//! assert_eq!(failed.errorno.as_deref(), Some("BL01001986"));
 //! ```
 
 use std::fmt;

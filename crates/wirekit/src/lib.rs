@@ -48,9 +48,9 @@
 //! Partner-gated providers - ATTOM, CoreLogic, BuildZoom, ADP, Gusto, Google
 //! Business, Jobber, Wisetack, and LeadPerfection - are out of scope: a route
 //! that cannot be verified against a contract is not shipped. `wirekit::adp` is
-//! the case worth naming, because its payroll models were specified: ADP partner
-//! access was never granted and the provider publishes no machine-readable API
-//! contract, so no route could be verified and the module has no code in this
+//! the case worth naming, because its payroll models were specified: partner
+//! access from ADP was withheld and the provider publishes no machine-readable
+//! API contract, so no route could be verified and the module has no code in this
 //! crate. Read the task record rather than assuming a hidden feature flag.
 //!
 //! # I/O boundary

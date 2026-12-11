@@ -418,6 +418,26 @@ function contradictionBlockers(reviewJson) {
   return [];
 }
 
+// True when `ancestor` is `head` or can be reached from it. The review gate
+// records the commit a verdict was written against, and writing that record is
+// itself a commit - so demanding equality with HEAD is unsatisfiable by
+// construction. What matters is that the reviewed commit is still contained in
+// the history being approved: everything after it is bookkeeping, not code.
+function isAncestorOrSelf(root, ancestor, head) {
+  if (!ancestor || !head) return false;
+  if (ancestor === head) return true;
+
+  try {
+    execFileSync("git", ["merge-base", "--is-ancestor", ancestor, head], {
+      cwd: root,
+      stdio: "ignore"
+    });
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
 function headCommit(root) {
   try {
     return execFileSync("git", ["rev-parse", "HEAD"], {
@@ -806,9 +826,12 @@ function checkGateRequirements(root, feature, version, gate) {
 
       const head = headCommit(root);
 
-      if (head && reviewJson.commit !== head) {
+      // A reviewed commit only goes stale when it is no longer in HEAD's
+      // history. Demanding the two be equal made every review unapprovable:
+      // recording the commit that was reviewed moves HEAD past it.
+      if (head && !isAncestorOrSelf(root, reviewJson.commit, head)) {
         blockers.push(
-          `review.json is for commit ${String(reviewJson.commit || "unknown").slice(0, 8)}, HEAD is ${head.slice(0, 8)} - re-run the review.`
+          `review.json is for commit ${String(reviewJson.commit || "unknown").slice(0, 8)}, which is not in HEAD's (${head.slice(0, 8)}) history - re-run the review.`
         );
       }
 

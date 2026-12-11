@@ -15,7 +15,11 @@
         "T1.3",
         "T1.5"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003"
+      ],
       "status": "complete"
     },
     {
@@ -28,7 +32,10 @@
       "taskIds": [
         "T2.1"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-006",
+        "TEST-007"
+      ],
       "status": "complete"
     },
     {
@@ -43,7 +50,9 @@
         "T1.6",
         "T2.2"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-004"
+      ],
       "status": "complete"
     },
     {
@@ -55,7 +64,9 @@
       "taskIds": [
         "T1.7"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-005"
+      ],
       "status": "complete"
     },
     {
@@ -67,7 +78,9 @@
       "taskIds": [
         "T2.1"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-007"
+      ],
       "status": "complete"
     },
     {
@@ -79,7 +92,9 @@
       "taskIds": [
         "T2.1"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-008"
+      ],
       "status": "complete"
     },
     {
@@ -91,7 +106,9 @@
       "taskIds": [
         "T2.2"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-004"
+      ],
       "status": "complete"
     },
     {
@@ -103,7 +120,9 @@
       "taskIds": [
         "T2.3"
       ],
-      "testIds": [],
+      "testIds": [
+        "TEST-009"
+      ],
       "status": "complete"
     }
   ]

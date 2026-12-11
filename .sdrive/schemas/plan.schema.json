@@ -50,6 +50,16 @@
             "pattern": "^(FR|NFR)-[0-9]{3}$"
           },
           "uniqueItems": true
+        },
+        "implementationRoots": {
+          "type": "array",
+          "description": "Implementation roots outside the project root, as slash-separated relative paths (for example ../SpecDrive-docs). sdrive verify scans each one in full and reports a root that is missing or unreadable as missing, failing the run instead of skipping it.",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?![A-Za-z]:[\\\\/])(?![\\\\/]).+$"
+          }
         }
       },
       "required": ["approach", "components", "referencedRequirementIds"]

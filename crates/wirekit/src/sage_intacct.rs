@@ -15,6 +15,33 @@
 //! caller's key in `<uniqueid>`, which is what makes
 //! [`create`](SageIntacctClient::create) safe to repeat instead of guessing
 //! whether an earlier attempt landed.
+//!
+//! Errors: the gateway's own `status` and `errorno` decide success, because a
+//! gateway failure can arrive with HTTP 200; an undecodable or oversized
+//! response is [`WirekitError::Decode`], and an HTTP-level failure is
+//! [`WirekitError::Api`] carrying the gateway error number as its code.
+//!
+//! # Example
+//!
+//! Build a company config and a client from placeholder credentials. The
+//! constructor sends nothing, and `Debug` redacts the sender password:
+//!
+//! ```
+//! use wirekit::sage_intacct::{SageIntacctClient, SageIntacctConfig};
+//! use wirekit::{Secret, WirekitClient};
+//!
+//! let config = SageIntacctConfig {
+//!     sender_id: String::from("sender-id-placeholder"),
+//!     sender_password: Secret::new(String::from("sender-password-placeholder")),
+//!     company_id: String::from("company-id-placeholder"),
+//!     user_id: String::from("user-id-placeholder"),
+//! };
+//! assert!(format!("{config:?}").contains("***"));
+//!
+//! let gateway = WirekitClient::new("https://api.intacct.com").expect("the host parses");
+//! let client = SageIntacctClient::new(config, gateway);
+//! # let _ = client;
+//! ```
 
 use std::fmt;
 use std::sync::atomic::{AtomicU64, Ordering};

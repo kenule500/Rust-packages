@@ -29,7 +29,7 @@
           "linkedAcceptanceCriteria": [
             "AC-004"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T1.3",
@@ -41,7 +41,7 @@
           "linkedAcceptanceCriteria": [
             "AC-002"
           ],
-          "completed": false
+          "completed": true
         },
         {
           "id": "T1.4",

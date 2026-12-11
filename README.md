@@ -160,8 +160,21 @@ so no client was written. Stripe is deliberately not wrapped; see the Payments
 section in [`crates/wirekit/README.md`](crates/wirekit/README.md).
 
 `ffscene`, `mixbus`, `replay-recorder`, `studio-protocol`, `rtmp-publish`, and
-`signedlink` remain blueprints. The media and link packages are public candidates
-whose APIs must freeze before publish.
+`signedlink` are the workspace's remaining design work. Their **product wrappers
+are not built here**: `media-engine`, `audio-engine`, `recorder`,
+`destinations-rtmp`, `link-service`, and `studio-control` live in the consumer's
+repository (`OmniStream-Pro`), which keeps the product policy — scene schema,
+device selection, retention rules, role mapping, key provisioning, attribution
+joins — and depends on this workspace for the engines. A package here is finished
+when one of those wrappers can be written against its public API without reaching
+into internals, not when its own tests pass. Do not add wrappers to this
+workspace; the split is deliberate and is what keeps the engines reusable.
+
+Those six were renamed before publish — `media_engine`, `audio-engine`, and
+`recorder` are taken on crates.io — so the wrapper keeps its product name while
+the crate ships as `ffscene`, `mixbus`, and `replay-recorder` respectively.
+`destinations-rtmp` wraps `rtmp-publish`, `link-service` wraps `signedlink`, and
+`studio-control` wraps `studio-protocol`.
 
 ## The 1.0 freeze
 

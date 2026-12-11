@@ -5,24 +5,24 @@
     "approach": "Documentation-only change to crates/wirekit: one runnable # Example doctest per gated module built from public constructors and in-memory sample values, a uniform Scope / Non-goals / Errors block in each module header, and a crate-level note recording that wirekit::adp is intentionally absent. No runtime code, public signature, feature flag, or dependency changes.",
     "components": [
       {
-        "name": "wirekit::angi module docs",
+        "name": "crates/wirekit/src/angi.rs",
         "action": "modify",
-        "description": "Module-level # Example parsing a sample lead and asserting the dedupe key, plus the Scope / Non-goals / Errors block (FR-001, FR-003)."
+        "description": "Module-level # Example parsing a sample lead and asserting the dedupe key, plus the Scope / Non-goals / Errors block (FR-001, FR-003). File: crates/wirekit/src/angi.rs"
       },
       {
-        "name": "wirekit::google_lsa module docs",
+        "name": "crates/wirekit/src/google_lsa.rs",
         "action": "modify",
-        "description": "Module-level # Example building a typed report request and asserting mapped values, plus the Scope / Non-goals / Errors block including the 403 mapping (FR-001, FR-003)."
+        "description": "Module-level # Example building a typed report request and asserting mapped values, plus the Scope / Non-goals / Errors block including the 403 mapping (FR-001, FR-003). File: crates/wirekit/src/google_lsa.rs"
       },
       {
-        "name": "wirekit::sage_intacct module docs",
+        "name": "crates/wirekit/src/sage_intacct.rs",
         "action": "modify",
-        "description": "Module-level # Example building config and client and asserting outcome reporting, plus the Scope / Non-goals / Errors block (FR-001, FR-003)."
+        "description": "Module-level # Example building config and client and asserting outcome reporting, plus the Scope / Non-goals / Errors block (FR-001, FR-003). File: crates/wirekit/src/sage_intacct.rs"
       },
       {
-        "name": "wirekit crate docs",
+        "name": "crates/wirekit/src/lib.rs",
         "action": "modify",
-        "description": "The gated-module list in lib.rs records the ADP deferral and its reason (FR-004)."
+        "description": "The gated-module list in lib.rs records the ADP deferral and its reason (FR-004). File: crates/wirekit/src/lib.rs"
       }
     ],
     "referencedRequirementIds": [

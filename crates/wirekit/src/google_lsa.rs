@@ -5,8 +5,8 @@
 //! pages, an explicit account-not-approved error for HTTP 403, and per-page
 //! pagination.
 //!
-//! Non-goals, and this is deliberate: changing a lead's status, reporting a
-//! booking, and receiving notifications. The published `localservices:v1`
+//! Non-goals: changing a lead's status, reporting a booking, and receiving
+//! notifications. The published `localservices:v1`
 //! discovery document defines exactly two resources, `accountReports` and
 //! `detailedLeadReports`, both with a single `:search` method and the single OAuth
 //! scope `https://www.googleapis.com/auth/adwords`. There is no mutate endpoint to
@@ -15,6 +15,34 @@
 //! Credentials: one OAuth2 access token with the `adwords` scope, supplied by the
 //! caller. Token acquisition belongs to `wirekit::google_oauth`; this module never
 //! mints or refreshes a token itself.
+//!
+//! Errors: every failure is a [`WirekitError`]. A missing manager customer ID is
+//! `InvalidConfig`; HTTP 403 becomes [`WirekitError::Api`] carrying
+//! [`CODE_ACCOUNT_NOT_APPROVED`], because an unlinked or unapproved account is
+//! the one failure a caller must distinguish from a transport fault; any other
+//! status stays `Api`, and an undecodable body is `Decode`.
+//!
+//! # Example
+//!
+//! Build the page a report is requested over, and wire up a client. Nothing is
+//! sent here: the constructor performs no I/O, and the access token is a
+//! placeholder, so no credential is required to run this.
+//!
+//! ```
+//! use wirekit::google_lsa::{ApiDate, GoogleLsaClient, LSA_BASE_URL, SearchPage};
+//! use wirekit::{Secret, WirekitClient};
+//!
+//! let page = SearchPage::between(ApiDate::new(2026, 1, 1), ApiDate::new(2026, 1, 31));
+//! assert_eq!(page.start.year, 2026);
+//! assert_eq!(page.end.day, 31);
+//!
+//! let transport = WirekitClient::new(LSA_BASE_URL).expect("the published host parses");
+//! let token = Secret::new(String::from("placeholder-access-token"));
+//! let client = GoogleLsaClient::new(transport, token);
+//!
+//! // `Debug` never renders the token.
+//! assert!(format!("{client:?}").contains("<static token>"));
+//! ```
 
 use serde::Deserialize;
 

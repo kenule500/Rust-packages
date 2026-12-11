@@ -9,6 +9,32 @@
 //! integration would be a lie (`catalogue/20_angi.md`). A malformed input is a
 //! validation failure, not an API failure, so it surfaces as [`ParseError`] - or
 //! as [`WirekitError::InvalidConfig`] once converted.
+//!
+//! Errors: a malformed input is a validation failure, not an API failure, so it
+//! surfaces as [`ParseError`] naming the field that could not be read. A CSV
+//! export with an absent mapped column, or larger than [`MAX_CSV_BYTES`], is
+//! refused before any row is parsed.
+//!
+//! # Example
+//!
+//! Parse a documented lead email and derive the key a caller dedupes on:
+//!
+//! ```
+//! use wirekit::angi::parse_email;
+//!
+//! let email = "Lead ID: A-1\nName: Dana Reed\nPhone: (555) 010-0199\nService: Roof repair";
+//! let lead = parse_email(email).expect("a documented template parses");
+//!
+//! assert_eq!(lead.source, "angi-email");
+//! assert_eq!(lead.contact_name.as_deref(), Some("Dana Reed"));
+//! assert_eq!(lead.dedupe_key(), "id:A-1");
+//!
+//! let unknown = parse_email("an email in no documented layout");
+//! assert_eq!(
+//!     unknown.err().map(|error| error.field),
+//!     Some(String::from("lead id"))
+//! );
+//! ```
 
 use std::fmt;
 

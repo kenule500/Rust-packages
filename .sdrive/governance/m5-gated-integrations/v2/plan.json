@@ -1,0 +1,80 @@
+{
+  "feature": "m5-gated-integrations",
+  "version": 2,
+  "architecture": {
+    "approach": "Documentation-only change to crates/wirekit: one runnable # Example doctest per gated module built from public constructors and in-memory sample values, a uniform Scope / Non-goals / Errors block in each module header, and a crate-level note recording that wirekit::adp is intentionally absent. No runtime code, public signature, feature flag, or dependency changes.",
+    "components": [
+      {
+        "name": "crates/wirekit/src/angi.rs",
+        "action": "modify",
+        "description": "Module-level # Example parsing a sample lead and asserting the dedupe key, plus the Scope / Non-goals / Errors block (FR-001, FR-003). File: crates/wirekit/src/angi.rs"
+      },
+      {
+        "name": "crates/wirekit/src/google_lsa.rs",
+        "action": "modify",
+        "description": "Module-level # Example building a typed report request and asserting mapped values, plus the Scope / Non-goals / Errors block including the 403 mapping (FR-001, FR-003). File: crates/wirekit/src/google_lsa.rs"
+      },
+      {
+        "name": "crates/wirekit/src/sage_intacct.rs",
+        "action": "modify",
+        "description": "Module-level # Example building config and client and asserting outcome reporting, plus the Scope / Non-goals / Errors block (FR-001, FR-003). File: crates/wirekit/src/sage_intacct.rs"
+      },
+      {
+        "name": "crates/wirekit/src/lib.rs",
+        "action": "modify",
+        "description": "The gated-module list in lib.rs records the ADP deferral and its reason (FR-004). File: crates/wirekit/src/lib.rs"
+      }
+    ],
+    "referencedRequirementIds": [
+      "FR-001",
+      "FR-002",
+      "FR-003",
+      "FR-004",
+      "NFR-001",
+      "NFR-002",
+      "NFR-003"
+    ]
+  },
+  "dataModel": {
+    "entities": [],
+    "flowDescription": "No data flow: this version adds documentation examples only. Sample values live as literals inside doc comments; nothing is captured, stored, transmitted, or written to disk."
+  },
+  "securityConsiderations": [
+    {
+      "requirementId": "NFR-002",
+      "description": "Example credentials must be unmistakable placeholders, so documentation cannot become a leak vector (CON-511, CON-214). Scanned in T2.1."
+    }
+  ],
+  "performanceConsiderations": [
+    {
+      "requirementId": "NFR-001",
+      "strategy": "Examples are compile-and-assert snippets with no I/O, so the doctest run stays offline and within the 10 second budget."
+    }
+  ],
+  "dependencies": [
+    {
+      "name": "wirekit",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Already on main; every example compiles against its existing public API. No new library, feature flag, or dev-dependency."
+    },
+    {
+      "name": "wirekit::trace",
+      "type": "internal",
+      "action": "no_change",
+      "notes": "Reused, not modified: wirekit::trace and client.rs already emit the redacted request start, finish-with-duration, retry, rate-limit, and error events the v1 cross-cutting contract asked for, so T6.2 needs no new code."
+    }
+  ],
+  "risks": [
+    {
+      "id": "RISK-001",
+      "description": "Examples drift from behaviour as the modules change.",
+      "mitigation": "Every example is a doctest that runs in the default test job, so drift breaks the build."
+    },
+    {
+      "id": "RISK-002",
+      "description": "An example needs a stub the public API does not expose.",
+      "mitigation": "Build values through public constructors; record the limitation in the task note instead of widening the API (NFR-003)."
+    }
+  ]
+}

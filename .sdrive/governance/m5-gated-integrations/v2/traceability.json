@@ -1,0 +1,129 @@
+{
+  "feature": "m5-gated-integrations",
+  "version": 2,
+  "rows": [
+    {
+      "requirementId": "FR-001",
+      "acceptanceCriteriaIds": [
+        "AC-001",
+        "AC-002",
+        "AC-003"
+      ],
+      "planSection": "Module Map",
+      "taskIds": [
+        "T1.1",
+        "T1.3",
+        "T1.5"
+      ],
+      "testIds": [
+        "TEST-001",
+        "TEST-002",
+        "TEST-003"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "FR-002",
+      "acceptanceCriteriaIds": [
+        "AC-006",
+        "AC-007"
+      ],
+      "planSection": "Approach",
+      "taskIds": [
+        "T2.1"
+      ],
+      "testIds": [
+        "TEST-006",
+        "TEST-007"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "FR-003",
+      "acceptanceCriteriaIds": [
+        "AC-004"
+      ],
+      "planSection": "Cross-Cutting Decisions",
+      "taskIds": [
+        "T1.2",
+        "T1.4",
+        "T1.6",
+        "T2.2"
+      ],
+      "testIds": [
+        "TEST-004"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "FR-004",
+      "acceptanceCriteriaIds": [
+        "AC-005"
+      ],
+      "planSection": "Module Map",
+      "taskIds": [
+        "T1.7"
+      ],
+      "testIds": [
+        "TEST-005"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "NFR-001",
+      "acceptanceCriteriaIds": [
+        "AC-007"
+      ],
+      "planSection": "Performance",
+      "taskIds": [
+        "T2.1"
+      ],
+      "testIds": [
+        "TEST-007"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "NFR-002",
+      "acceptanceCriteriaIds": [
+        "AC-008"
+      ],
+      "planSection": "Security Baseline Expansion",
+      "taskIds": [
+        "T2.1"
+      ],
+      "testIds": [
+        "TEST-008"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "NFR-003",
+      "acceptanceCriteriaIds": [
+        "AC-004"
+      ],
+      "planSection": "Cross-Cutting Decisions",
+      "taskIds": [
+        "T2.2"
+      ],
+      "testIds": [
+        "TEST-004"
+      ],
+      "status": "complete"
+    },
+    {
+      "requirementId": "NFR-004",
+      "acceptanceCriteriaIds": [
+        "AC-009"
+      ],
+      "planSection": "Approach",
+      "taskIds": [
+        "T2.3"
+      ],
+      "testIds": [
+        "TEST-009"
+      ],
+      "status": "complete"
+    }
+  ]
+}

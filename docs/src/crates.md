@@ -19,6 +19,7 @@ is stale.
 | [`platform-core`](https://github.com/kenule500/Rust-packages/tree/main/crates/platform-core) | 1.0.0 | crates.io | `registry`, `memory` | — | Tenant and provider identity, capabilities, an explicit provider registry, and a token-store contract for multi-provider Rust services. |
 | [`public-docs-site-and-provider-matrix`](https://github.com/kenule500/Rust-packages/tree/main/crates/public-docs-site-and-provider-matrix) | 0.1.0 | not published | — | — | Acceptance tests for the public docs site, provider matrix, and error reference (AC-001..AC-006). |
 | [`quota-ledger`](https://github.com/kenule500/Rust-packages/tree/main/crates/quota-ledger) | 1.0.0 | crates.io | — | `postgres`, `redis` | Per-tenant, per-provider quota reservations with commit, release, exhaustion policies, and an optional Postgres ledger. |
+| [`signedlink`](https://github.com/kenule500/Rust-packages/tree/main/crates/signedlink) | 0.1.0 | crates.io | — | `axum`, `serde` | HMAC-SHA256 signed short links with base62 codes, UTM normalisation, store-backed revocation, and an optional axum redirect. |
 | [`syncforge`](https://github.com/kenule500/Rust-packages/tree/main/crates/syncforge) | 1.0.0 | crates.io | — | — | A durable action queue with UUID v7 idempotency, per-action batch results, and explicit conflict strategies for offline-first Rust clients. |
 | [`wirekit`](https://github.com/kenule500/Rust-packages/tree/main/crates/wirekit) | 1.0.0 | crates.io | — | `accuweather`, `adp`, `angi`, `deepgram`, `eagleview`, `google-lsa`, `google-oauth`, `klarna`, `lob`, `meta`, `native-tls`, `noaa`, `pagerduty`, `quickbooks`, `sage-intacct`, `sendgrid`, `slack`, `twilio`, `yelp` | One HTTP client for many providers: a shared error type, retry policy, rate limiter, auth layer, and request pipeline. |
 
@@ -34,7 +35,6 @@ is the one that decides what you can depend on (EC-002).
 | `mixbus` | blueprint, not published | library, optional plugin-hosting feature | [`catalogue/33_mixbus.md`](https://github.com/kenule500/Rust-packages/blob/main/catalogue/33_mixbus.md) |
 | `replay-recorder` | blueprint, not published | library, optional `ffmpeg` feature | [`catalogue/34_replay_recorder.md`](https://github.com/kenule500/Rust-packages/blob/main/catalogue/34_replay_recorder.md) |
 | `rtmp-publish` | blueprint, not published | library, optional `reqwest` health probe | [`catalogue/36_rtmp_publish.md`](https://github.com/kenule500/Rust-packages/blob/main/catalogue/36_rtmp_publish.md) |
-| `signedlink` | blueprint, not published | library, optional `axum` redirect feature | [`catalogue/37_signedlink.md`](https://github.com/kenule500/Rust-packages/blob/main/catalogue/37_signedlink.md) |
 | `studio-protocol` | blueprint, not published | library: message types + state machine; optional `axum` transport | [`catalogue/35_studio_protocol.md`](https://github.com/kenule500/Rust-packages/blob/main/catalogue/35_studio_protocol.md) |
 
 ## Provider modules

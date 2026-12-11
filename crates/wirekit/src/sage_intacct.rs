@@ -15,6 +15,55 @@
 //! caller's key in `<uniqueid>`, which is what makes
 //! [`create`](SageIntacctClient::create) safe to repeat instead of guessing
 //! whether an earlier attempt landed.
+//!
+//! Errors: the gateway's own `status` and `errorno` decide success, because a
+//! gateway failure can arrive with HTTP 200; an undecodable or oversized
+//! response is [`WirekitError::Decode`], and an HTTP-level failure is
+//! [`WirekitError::Api`] carrying the gateway error number as its code.
+//!
+//! # Example
+//!
+//! Build a company config and a client from placeholder credentials. The
+//! constructor sends nothing, and `Debug` redacts the sender password:
+//!
+//! ```
+//! use wirekit::sage_intacct::{IntacctOutcome, SageIntacctClient, SageIntacctConfig};
+//! use wirekit::{Secret, WirekitClient};
+//!
+//! let config = SageIntacctConfig {
+//!     sender_id: String::from("sender-id-placeholder"),
+//!     sender_password: Secret::new(String::from("sender-password-placeholder")),
+//!     company_id: String::from("company-id-placeholder"),
+//!     user_id: String::from("user-id-placeholder"),
+//! };
+//! assert!(format!("{config:?}").contains("***"));
+//!
+//! let gateway = WirekitClient::new("https://api.intacct.com").expect("the host parses");
+//! let client = SageIntacctClient::new(config, gateway);
+//! # let _ = client;
+//!
+//! // Success is the gateway's `status`, never the HTTP status: a failure also
+//! // arrives with HTTP 200.
+//! let ok = IntacctOutcome {
+//!     status: String::from("success"),
+//!     errorno: None,
+//!     description: None,
+//!     key: Some(String::from("C-1")),
+//!     fields: vec![(String::from("RECORDNO"), String::from("C-1"))],
+//! };
+//! assert!(ok.is_success());
+//! assert_eq!(ok.field("RECORDNO"), Some("C-1"));
+//!
+//! let failed = IntacctOutcome {
+//!     status: String::from("failure"),
+//!     errorno: Some(String::from("BL01001986")),
+//!     description: Some(String::from("the record was rejected")),
+//!     key: None,
+//!     fields: Vec::new(),
+//! };
+//! assert!(!failed.is_success());
+//! assert_eq!(failed.errorno.as_deref(), Some("BL01001986"));
+//! ```
 
 use std::fmt;
 use std::sync::atomic::{AtomicU64, Ordering};

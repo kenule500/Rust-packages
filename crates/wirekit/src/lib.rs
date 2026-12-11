@@ -35,10 +35,23 @@
 //! | `klarna` | `wirekit::klarna` | Basic merchant credentials | `https://api.klarna.com` |
 //!
 //! Features are additive (CON-204): enabling one provider never enables or
-//! disables another. Enabling every feature costs one crate. Partner-gated
-//! providers (ATTOM, CoreLogic, BuildZoom, ADP, Gusto, Google Business, Jobber,
-//! Wisetack, and LeadPerfection) are out of scope: a route that cannot be
-//! verified against a contract is not shipped.
+//! disables another. Enabling every feature costs one crate.
+//!
+//! Gated modules follow the same rule: `angi` parses an export the caller already
+//! has, because Angi publishes no API; `google-lsa` covers the two read-only
+//! report searches the published `localservices:v1` discovery document defines;
+//! and `sage-intacct` posts the documented XML envelope and derives success from
+//! the gateway's own status rather than the HTTP status.
+//!
+//! # What is deliberately not shipped
+//!
+//! Partner-gated providers - ATTOM, CoreLogic, BuildZoom, ADP, Gusto, Google
+//! Business, Jobber, Wisetack, and LeadPerfection - are out of scope: a route
+//! that cannot be verified against a contract is not shipped. `wirekit::adp` is
+//! the case worth naming, because its payroll models were specified: partner
+//! access from ADP was withheld and the provider publishes no machine-readable
+//! API contract, so no route could be verified and the module has no code in this
+//! crate. Read the task record rather than assuming a hidden feature flag.
 //!
 //! # I/O boundary
 //!

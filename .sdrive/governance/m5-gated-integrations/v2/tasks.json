@@ -1,0 +1,146 @@
+{
+  "feature": "m5-gated-integrations",
+  "version": 2,
+  "phases": [
+    {
+      "phaseId": "P1",
+      "name": "Module documentation",
+      "dependencies": [],
+      "tasks": [
+        {
+          "id": "T1.1",
+          "title": "Add a runnable example to wirekit::angi docs",
+          "description": "Add a # Example to the angi module docs that parses a sample lead with the public parser and asserts its dedupe key, using no I/O or credentials.",
+          "linkedRequirements": [
+            "FR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-001"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.2",
+          "title": "Add the contract block to wirekit::angi docs",
+          "description": "State scope, non-goals, and the parse-failure mapping to ParseError / WirekitError in the module header, in that order.",
+          "linkedRequirements": [
+            "FR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.3",
+          "title": "Add a runnable example to wirekit::google_lsa docs",
+          "description": "Build a typed report request from public constructors and assert the mapped field values without sending a request.",
+          "linkedRequirements": [
+            "FR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-002"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.4",
+          "title": "Add the contract block to wirekit::google_lsa docs",
+          "description": "State scope, non-goals, and the 403 account-not-approved mapping through the public error-code constant, in that order.",
+          "linkedRequirements": [
+            "FR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.5",
+          "title": "Add a runnable example to wirekit::sage_intacct docs",
+          "description": "Build the public config and client and assert how an outcome reports success or an error, without sending a request.",
+          "linkedRequirements": [
+            "FR-001"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-003"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.6",
+          "title": "Add the contract block to wirekit::sage_intacct docs",
+          "description": "State scope, non-goals, and the gateway-status mapping to WirekitError, in that order.",
+          "linkedRequirements": [
+            "FR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T1.7",
+          "title": "Record the ADP deferral in the crate docs",
+          "description": "Name wirekit::adp as not provided in lib.rs, with partner access and the missing published contract as the reason.",
+          "linkedRequirements": [
+            "FR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-005"
+          ],
+          "completed": false
+        }
+      ]
+    },
+    {
+      "phaseId": "P2",
+      "name": "Verification",
+      "dependencies": [
+        "P1"
+      ],
+      "tasks": [
+        {
+          "id": "T2.1",
+          "title": "Run the doctests offline and scan for credentials",
+          "description": "Run cargo test --doc -p wirekit with no network, within the 10s budget, and confirm the diff contains only obviously fake placeholder credentials.",
+          "linkedRequirements": [
+            "FR-002",
+            "NFR-001",
+            "NFR-002"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-006",
+            "AC-007",
+            "AC-008"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T2.2",
+          "title": "Confirm the public API and vocabulary are unchanged",
+          "description": "Confirm git diff shows no new or changed pub item and the added prose uses provider-agnostic vocabulary.",
+          "linkedRequirements": [
+            "NFR-003"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-004"
+          ],
+          "completed": false
+        },
+        {
+          "id": "T2.3",
+          "title": "Confirm the cross-cutting tracing contract is delivered",
+          "description": "Locate the existing redacted started, finished-with-duration, retry, rate-limit, and error events in trace.rs / client.rs and record them as delivered; add no new tracing code.",
+          "linkedRequirements": [
+            "NFR-004"
+          ],
+          "linkedAcceptanceCriteria": [
+            "AC-009"
+          ],
+          "completed": false
+        }
+      ]
+    }
+  ]
+}

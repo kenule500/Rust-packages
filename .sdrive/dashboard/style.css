@@ -4391,6 +4391,15 @@ body.drawer-open {
   border-color: rgba(22, 163, 74, 0.22);
 }
 
+/* Resolved tasks were durably withdrawn for this version. They are neither done nor
+   outstanding, so they render muted with the reason that retired them. */
+.detail-task.descoped {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--line-2);
+  opacity: 0.85;
+}
+
 .detail-task-check {
   flex-shrink: 0;
   width: 18px;
@@ -4407,6 +4416,22 @@ body.drawer-open {
 .detail-task.done .detail-task-check {
   color: var(--green);
   background: rgba(22, 163, 74, 0.16);
+}
+
+.detail-task.descoped .detail-task-check {
+  color: var(--text-3);
+  background: var(--slate-soft);
+}
+
+.detail-task.descoped .detail-task-title {
+  color: var(--text-2);
+}
+
+.detail-task-resolution {
+  font-size: 11.5px;
+  color: var(--text-3);
+  line-height: 1.45;
+  font-style: italic;
 }
 
 .detail-task-body {

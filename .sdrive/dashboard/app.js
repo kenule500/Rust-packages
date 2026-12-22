@@ -3130,12 +3130,18 @@ function renderDetailSummary() {
 
   let total = 0;
   let done = 0;
+  let actionable = 0;
   detailData.versions.forEach(({ tasks }) => {
-    total += tasks.summary?.total || 0;
-    done += tasks.summary?.completed || 0;
+    const s = tasks.summary || {};
+    total += s.total || 0;
+    done += s.completed || 0;
+    // A resolved task was durably withdrawn for this version, so it is neither
+    // outstanding work nor a failure to finish it. Counting it in the progress
+    // denominator would strand a reduced-scope version below 100 percent.
+    actionable += (s.total || 0) - (s.descoped || 0);
   });
-  const pending = total - done;
-  const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+  const pending = Math.max(0, actionable - done);
+  const percent = actionable === 0 ? 0 : Math.round((done / actionable) * 100);
 
   container.innerHTML = `
     <div class="modal-stat">
@@ -3158,7 +3164,7 @@ function renderDetailSummary() {
 }
 
 function detailTaskMatches(task, filters) {
-  if (filters.status === "pending" && task.completed) return false;
+  if (filters.status === "pending" && (task.completed || task.descoped)) return false;
   if (filters.status === "completed" && !task.completed) return false;
   if (filters.query) {
     const haystack = `${task.id || ""} ${task.title || ""} ${task.description || ""}`.toLowerCase();
@@ -3193,20 +3199,21 @@ function renderDetailBody() {
 
       versionTaskCount += visible.length;
       const doneCount = visible.filter((t) => t.completed).length;
+      const resolvedCount = visible.filter((t) => t.descoped).length;
 
       phaseBlocks.push(`
         <div class="detail-phase">
           <div class="detail-phase-head">
             <span class="detail-phase-id">${escapeHtml(p.phaseId)}</span>
             <span class="detail-phase-name">${escapeHtml(p.name)}</span>
-            <span class="detail-phase-count">${doneCount}/${visible.length}</span>
+            <span class="detail-phase-count">${doneCount}/${visible.length - resolvedCount}</span>
           </div>
           <ul class="detail-task-list">
             ${visible
               .map(
                 (t) => `
-              <li class="detail-task ${t.completed ? "done" : "pending"}">
-                <span class="detail-task-check">${t.completed ? "✓" : "○"}</span>
+              <li class="detail-task ${t.completed ? "done" : t.descoped ? "descoped" : "pending"}">
+                <span class="detail-task-check">${t.completed ? "✓" : t.descoped ? "⊘" : "○"}</span>
                 <div class="detail-task-body">
                   <div class="detail-task-title">
                     <span class="detail-task-id">${escapeHtml(t.id)}</span>
@@ -3228,6 +3235,13 @@ function renderDetailBody() {
                             .map((a) => `<span class="chip slate">${escapeHtml(a)}</span>`)
                             .join("")}
                         </div>`
+                      : ""
+                  }
+                  ${
+                    t.descoped && t.resolution
+                      ? `<div class="detail-task-resolution">⊘ ${escapeHtml(
+                          t.resolution.kind
+                        )}: ${escapeHtml(t.resolution.reason || "")}</div>`
                       : ""
                   }
                 </div>
